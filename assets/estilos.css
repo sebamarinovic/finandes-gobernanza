@@ -281,4 +281,28 @@ body:has(dialog[open]){overflow:hidden}
 }
 @media(max-width:405px){.wrap{width:calc(100% - 22px)}.header-btn[data-do=metodo]{font-size:0;gap:0}.header-btn[data-do=full]{padding:7px}.hero,.paper{padding:17px 14px}.gauge .between{font-size:13px}.gauge .between span{font-size:11px}.gauge{padding:13px 11px}.meterrow{gap:6px;grid-template-columns:30px 1fr 53px}.axis{margin-left:36px;margin-right:59px}.switch button{padding-inline:7px}.gaugefoot{font-size:10px}.dumb{grid-template-columns:84px 1fr 73px}.actionrow{gap:6px 10px}.verdict{font-size:11px}.flow .legend{font-size:10px}.btn{flex-shrink:1}.rd .between{flex-wrap:wrap;gap:4px}}
 @media print{body,html{background:white;color:black}.wrap{width:100%}nav,.header-btn,#tour,.btn,.skip,footer .muted,.link,.on-dark{display:none!important}.brandbar,.hero,.heat,.gauge,.rail,*{print-color-adjust:exact;-webkit-print-color-adjust:exact}.hero,.paper,.prompt,.rail{break-inside:avoid;box-shadow:none}#main>.wrap{padding:12px 0}#main>.wrap>*+*{margin-top:12px}.tablewrap{overflow:visible}table{min-width:auto!important}.touring{padding-bottom:0}}
+/* Secuencia para proyección en una pantalla compartida. */
+@media screen and (min-width:971px){
+ .touring nav,.touring .header-btn[data-do=full],.touring .hero .eyebrow,.touring .gaugefoot,.touring .mission p,.touring .lead p,.touring .mainflow .eyebrow,.touring .lead .eyebrow{display:none}
+ .touring .brandbar .flex{height:48px}.touring .brand{font-size:22px}
+ .touring #main>.wrap{padding-top:13px}.touring #main>.wrap>*+*{margin-top:13px}
+ .touring .hero{padding:13px 26px}.touring .hero h1{font-size:32px;margin-bottom:13px}
+ .touring .gauge{padding:10px 23px}.touring .meter{margin-top:6px}.touring .gauge .between{font-size:14px}
+ .touring .paper{padding:16px 22px}.touring h2{font-size:25px}.touring .hrow{margin-bottom:10px}
+ .touring .flowplot{max-height:clamp(184px,calc(100dvh - 493px),305px);margin:0 auto 6px}
+ .touring .flow{max-width:660px;margin:auto;width:100%}
+ .touring .take{padding-left:7%}.touring .bigline strong{font-size:46px}.touring .bigline{margin:0 0 5px}
+ .touring .flowsum>div{padding:4px 0}.touring .take p{margin:8px 0 3px}.touring .lead{padding:0}.touring h1{font-size:31px}
+ .touring .heat{grid-template-rows:22px repeat(5,minmax(44px,1fr))}.touring .matrix{margin:10px 0}.touring .rd p{font-size:14px;margin:7px 0}
+ .touring .info{padding:6px 0}.touring .tint{padding:12px 15px;margin:10px 0}.touring .rd .between{margin-bottom:8px}.touring .rd dl+h3{margin-top:12px}
+ .touring .rtable th,.touring .rtable td{padding:3px 6px}.touring .rowbtn{padding:4px}.touring .raci{padding:3px}
+ .touring .rtable+.tint .two{gap:14px}.touring .rtable+.tint h3{font-size:15px}
+ .touring .paper>p{margin:7px 0}.touring .dumb{padding-block:9px}.touring .dumb.axes{padding-top:2px}
+ .touring .track:before,.touring .track:after{top:-25px;height:50px}
+ #tour{padding:13px 0}
+}
+@media screen and (max-width:760px){.touring .header-btn[data-do=full]{display:none}.touring #tour span{font-size:12px;max-height:4.6em;overflow:auto}}
+.proxybars{margin:14px 0;display:grid;grid-template-columns:95px 1fr 136px;gap:12px;align-items:center;font-size:14px}
+.proxybars>div{height:15px;background:#e6efed;border-radius:4px}.proxybars i{height:100%;display:block;background:#15836c;border-radius:4px}.proxybars>span:last-of-type{font-size:13px;text-align:right}
+@media(max-width:550px){.proxybars{grid-template-columns:79px 1fr 98px;gap:5px}.proxybars>span:last-of-type{font-size:11px}}
 

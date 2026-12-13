@@ -108,6 +108,14 @@ function matter(title,body,open=false){
  return `<details ${open?'open':''}><summary>${title}</summary><div class="detailbody">${body}</div></details>`
 }
 function result(r){return r<block?tag('Bloqueo','red'):r<alertLimit?tag('Revisión','gold'):tag('Sobre umbral','green')}
+function proxyBox(ref){
+ const bar=(t,group)=>{
+ const total=group.length,low=group.filter(r=>r[8]==='Baja').length;
+ return `<div class="proxybars"><b>${t}</b><div><i style="width:${100*low/total}%"></i></div><span>${low}/${total} · ${rate(low/total)}</span></div>`
+ };
+ return `<section class="paper">${eyebrow('Hipótesis de sesgo · D11 y R01')}<h2>¿Qué revela el teléfono sobre la zona?</h2>
+ <div class="split"><div><p>Proporción de teléfonos de gama baja en cada zona</p>${bar('Periferia',ref.L)}${bar('Centro',ref.R)}<p class="hint">Etiquetas ${st.raw?'originales':'normalizadas'} · ${num(ref.L.length+ref.R.length)} filas clasificadas</p></div><div><p>La gama del teléfono puede transmitir información territorial aunque el modelo no use la comuna. La asociación observada en esta simulación no identifica por sí sola la causa de cada rechazo.</p>${btn('risk:0','Examinar el control de R01')}</div></div></section>`;
+}
 function lab(){
  const c=compare(st.pair,st.raw),ref=compare(0,st.raw);
  return `${head('Avance 2 · MEASURE 2.11','Equidad en la aprobación','Compara las tasas de cada grupo con su referencia. Una razón de 1 indica igualdad de tasas.',btn('equiCSV','Exportar CSV','btn white','download'))}
@@ -129,7 +137,7 @@ function lab(){
  <section class="paper"><div class="between hrow"><h2>Aprobación e impago simulado</h2>${btn('metodo','Cómo se calcula','link','circle')}</div>
  ${table(['Base completa','Aprobadas','Impago entre aprobadas','Sin decisión'],[5,6].map(k=>{let ok=all.filter(x=>x[k]===1);return [k===5?'v2.3':'v2.4',`${ok.length}/1.000 · ${rate(ok.length/1000)}`,`${sum(ok,4)}/${ok.length} · ${rate(appr(ok,4))}`,all.filter(r=>r[k]==null).length]}))}
  <p class="hint">Con la v2.4 se retiran la gama del teléfono, la geolocalización y el tiempo de llenado. Estos resultados simulados no permiten prometer una mejora en cartera real.</p></section>
- ${simulation()}`;
+ ${simulation()}${proxyBox(ref)}`;
 }
 function scenarios(){
  const {L,R,post:m}=clean,p=L.length,c=R.length,a=m.x,b=m.y,t=st.simulation/100;
