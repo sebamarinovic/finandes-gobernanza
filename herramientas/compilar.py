@@ -74,11 +74,10 @@ def build():
     if '--portable' in sys.argv:
         target=ROOT.parent/'FinAndes_Panel_Grupo4_A2.html'
         encoded={path:base64.b64encode((ROOT/path).read_bytes()).decode() for _,path in FILES}
-        page=(ROOT/'index.html').read_text(encoding='utf8')
+        page=(ROOT/'index.html').read_text(encoding='utf8').replace('?v=98cb42f', '')
         page=page.replace('<link rel="stylesheet" href="assets/estilos.css">','<style>'+(static/'estilos.css').read_text(encoding='utf8')+'</style>')
         page=page.replace('<script src="assets/datos.js"></script>','<script>'+src+'const ADJUNTOS = '+js(encoded)+';</script>')
         page=page.replace('<script src="assets/panel.js"></script>','<script>'+(static/'panel.js').read_text(encoding='utf8')+'</script>')
         target.write_text(page,encoding='utf8')
         print('Panel autónomo',target.stat().st_size)
 if __name__=='__main__':build()
-
