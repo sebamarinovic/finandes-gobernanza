@@ -223,6 +223,7 @@ textarea{resize:vertical}
 .download{border-bottom:1px solid var(--line);color:var(--ink);gap:15px;padding:17px 4px;font-size:15px;overflow-wrap:anywhere}
 .download:hover{background:#f2f7f6;text-decoration:none}
 .download small{display:block;margin-top:3px;font-size:12px}
+.download .verified{color:var(--green);font-weight:650}
 .download svg{margin-left:auto;color:var(--green)}
 .docicon{height:38px;width:33px;border-radius:6px;display:grid;place-items:center;background:#e0eefc;color:#235580;font-weight:740;flex:none}
 .docicon.Excel{background:var(--light);color:var(--green)}

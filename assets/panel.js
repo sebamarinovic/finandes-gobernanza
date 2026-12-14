@@ -249,7 +249,10 @@ function committee(){
 }
 function docLink(n){
  const [t,f]=D.files[n],type=f.endsWith('xlsx')?'Excel':'Word';
- return `<a class="download" href="${esc(f)}" download="${f.split('/').at(-1)}" data-doc="${n}"><span class="docicon ${type}">${type==='Excel'?'X':'W'}</span><span><b>${esc(t)}</b><small>${type} · ${f.split('/').at(-1)}</small></span>${ic('download',20)}</a>`
+ const revision=D.revisions?.[n];
+ const url=revision&&/^https?:$/.test(location.protocol)?f+'?v='+revision:f;
+ const summary=n===5&&D.savedResults?'<small class="verified">Excel actualizado · '+num(D.savedResults)+' fórmulas con resultado guardado</small>':'';
+ return `<a class="download" href="${esc(url)}" download="${f.split('/').at(-1)}" data-doc="${n}"><span class="docicon ${type}">${type==='Excel'?'X':'W'}</span><span><b>${esc(t)}</b>${summary}<small>${type} · ${f.split('/').at(-1)}</small></span>${ic('download',20)}</a>`
 }
 function documents(){
  return `<div class="two"><section class="paper">${eyebrow('Avance 2 · 13 dic 2026')}<h2>Gobernanza y cumplimiento</h2><p>Informe, perfil NIST, datos, políticas, RACI y bitácora.</p>${docLink(4)}${docLink(5)}${navLink('gobierno','Explorar el marco')}</section>

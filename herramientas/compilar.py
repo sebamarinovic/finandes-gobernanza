@@ -1,6 +1,8 @@
 """Extrae las tablas del Grupo 4. Requiere python-docx y openpyxl. No escribe sobre las fuentes."""
 from pathlib import Path
-import json, sys, base64
+import json, sys, base64, hashlib, re
+from zipfile import ZipFile
+from xml.etree import ElementTree as ET
 from collections import Counter
 from docx import Document
 from openpyxl import load_workbook
@@ -23,6 +25,23 @@ def extract(n):
     tabs = {s.title:[list(row) for row in s.values] for s in book.worksheets}
     book.close()
     return tabs
+
+def verify_snapshot(path):
+    """Comprueba los resultados guardados sin volver a escribir el libro."""
+    count=0
+    with ZipFile(path) as z:
+        for name in z.namelist():
+            if not re.fullmatch(r'xl/worksheets/sheet[0-9]+\.xml',name):
+                continue
+            for c in ET.fromstring(z.read(name)).iterfind('.//{*}c'):
+                if c.find('{*}f') is None:
+                    continue
+                if not c.findtext('{*}v') or c.get('t')=='e':
+                    raise ValueError(f'{name} {c.get("r")}: revisar el resultado antes de publicar')
+                count+=1
+    if not count:
+        raise ValueError('El libro de A2 debe conservar sus fórmulas')
+    return count
 
 def compile_data():
     (t1,a1), inv, (_, mapa), riesgos, (t2,a2), a = [extract(n) for n in range(6)]
@@ -69,15 +88,25 @@ def js(value):
 def build():
     data=compile_data()
     static=ROOT/'assets'
+    data['revisions']=[hashlib.sha256((ROOT/f).read_bytes()).hexdigest()[:12] for _,f in FILES]
+    data['savedResults']=verify_snapshot(ROOT/FILES[5][1])
     src='const FA = '+js(data)+';\n'
-    (static/'datos.js').write_text(src,encoding='utf8')
+    (static/'datos.js').write_bytes(src.encode('utf8'))
+    page=(ROOT/'index.html').read_text(encoding='utf8')
+    for item in ('datos.js','panel.js','estilos.css'):
+        asset='assets/'+item
+        version=hashlib.sha256((ROOT/asset).read_bytes().replace(b'\\r\\n',b'\\n')).hexdigest()[:12]
+        page=re.sub(re.escape(asset)+r'(?:\?v=[a-f0-9]+)?',asset+'?v='+version,page)
+    (ROOT/'index.html').write_bytes(page.encode('utf8'))
     if '--portable' in sys.argv:
         target=ROOT.parent/'FinAndes_Panel_Grupo4_A2.html'
         encoded={path:base64.b64encode((ROOT/path).read_bytes()).decode() for _,path in FILES}
-        page=(ROOT/'index.html').read_text(encoding='utf8').replace('?v=98cb42f', '')
+        page=re.sub(r'\?v=[0-9a-f]{12}', '', page)
         page=page.replace('<link rel="stylesheet" href="assets/estilos.css">','<style>'+(static/'estilos.css').read_text(encoding='utf8')+'</style>')
         page=page.replace('<script src="assets/datos.js"></script>','<script>'+src+'const ADJUNTOS = '+js(encoded)+';</script>')
         page=page.replace('<script src="assets/panel.js"></script>','<script>'+(static/'panel.js').read_text(encoding='utf8')+'</script>')
-        target.write_text(page,encoding='utf8')
+        if 'const ADJUNTOS = ' not in page or 'src="assets/' in page:
+            raise ValueError('Revisar las rutas de la copia sin conexión')
+        target.write_bytes(page.encode('utf8'))
         print('Panel autónomo',target.stat().st_size)
 if __name__=='__main__':build()

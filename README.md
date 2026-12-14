@@ -23,6 +23,8 @@ FinAndes es una fintech ficticia. FinScore evalúa microcréditos de 3 a 50 UF. 
 
 ## Archivos del curso
 
+El libro del Avance 2 contiene los resultados guardados de sus 1.132 fórmulas. Para verificar la copia descargada, en **Resumen_Perfil** la fila 9 muestra 10 prácticas inexistentes, 2 parciales y 0 implementadas. En **Control_zona**, C8 muestra la razón territorial normalizada de 0,706 y C9 indica «Bloquea».
+
 ### Avance 2 · Marco de gobernanza y cumplimiento
 
 [Informe de gobernanza](entrega-2/CDD9018_A2_Grupo4_FinAndes.docx) · [Libro de análisis y controles](entrega-2/CDD9018_A2_Grupo4_FinAndes.xlsx)
@@ -71,4 +73,4 @@ python -m pip install python-docx openpyxl
 python herramientas/compilar.py --portable
 ```
 
-El comando también produce una copia HTML autónoma en la carpeta superior con los seis documentos integrados. Si cambian las hojas, la muestra o las políticas, corresponde revisar la interpretación de los textos del panel antes de publicar de nuevo.
+La compilación comprueba que las fórmulas del libro A2 tengan resultados guardados sin errores y actualiza los enlaces de descarga cuando cambia el contenido de un archivo. El comando también produce una copia HTML autónoma en la carpeta superior con los seis documentos integrados. Si cambian las hojas, la muestra o las políticas, corresponde revisar la interpretación de los textos del panel antes de publicar de nuevo.
