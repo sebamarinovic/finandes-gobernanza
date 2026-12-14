@@ -1,0 +1,480 @@
+@prefix : <https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#> .
+
+<https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes> rdf:type owl:Ontology ;
+                                                                         owl:versionIRI <https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes/1.0> .
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#afectaDato
+:afectaDato rdfs:label "afecta al dato"@es .
+:afectaDato rdf:type owl:ObjectProperty ;
+    rdfs:domain :Acceso ;
+    rdfs:range :Dato ;
+            rdfs:subPropertyOf owl:topObjectProperty .
+
+
+###  https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#aplicaPolitica
+:aplicaPolitica rdfs:label "aplica la política"@es .
+:aplicaPolitica rdf:type owl:ObjectProperty ;
+    rdfs:domain :SistemaIA ;
+    rdfs:range :Politica ;
+                rdfs:subPropertyOf owl:topObjectProperty .
+
+
+###  https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#decideSobreVersion
+:decideSobreVersion rdfs:label "decide sobre la versión"@es .
+:decideSobreVersion rdf:type owl:ObjectProperty ;
+    rdfs:domain :DecisionDespliegue ;
+    rdfs:range :VersionModelo ;
+                    rdfs:subPropertyOf owl:topObjectProperty .
+
+
+###  https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#estableceControl
+:estableceControl rdfs:label "establece el control"@es .
+:estableceControl rdf:type owl:ObjectProperty ;
+    rdfs:domain :Politica ;
+    rdfs:range :Control ;
+                  rdfs:subPropertyOf owl:topObjectProperty .
+
+
+###  https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#evaluaVersion
+:evaluaVersion rdfs:label "evalúa la versión"@es .
+:evaluaVersion rdf:type owl:ObjectProperty ;
+    rdfs:domain :Medicion ;
+    rdfs:range :VersionModelo ;
+               rdfs:subPropertyOf owl:topObjectProperty .
+
+
+###  https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#generaEvidencia
+:generaEvidencia rdfs:label "genera evidencia"@es .
+:generaEvidencia rdf:type owl:ObjectProperty ;
+    rdfs:domain :Control ;
+    rdfs:range :Evidencia ;
+                 rdfs:subPropertyOf owl:topObjectProperty .
+
+
+###  https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#mideIndicador
+:mideIndicador rdfs:label "mide el indicador"@es .
+:mideIndicador rdf:type owl:ObjectProperty ;
+    rdfs:domain :Medicion ;
+    rdfs:range :Indicador ;
+               rdfs:subPropertyOf owl:topObjectProperty .
+
+
+###  https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#mitigaRiesgo
+:mitigaRiesgo rdfs:label "mitiga el riesgo"@es .
+:mitigaRiesgo rdf:type owl:ObjectProperty ;
+    rdfs:domain :Control ;
+    rdfs:range :Riesgo ;
+              rdfs:subPropertyOf owl:topObjectProperty .
+
+
+###  https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#perteneceALote
+:perteneceALote rdfs:label "pertenece al lote"@es .
+:perteneceALote rdf:type owl:ObjectProperty ;
+    rdfs:domain :Solicitud ;
+    rdfs:range :Lote ;
+                rdfs:subPropertyOf owl:topObjectProperty .
+
+
+###  https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#provieneDe
+:provieneDe rdfs:label "proviene de"@es .
+:provieneDe rdf:type owl:ObjectProperty ;
+    rdfs:domain :Dato ;
+    rdfs:range :Fuente ;
+            rdfs:subPropertyOf owl:topObjectProperty .
+
+
+###  https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#requiereEvidencia
+:requiereEvidencia rdfs:label "requiere evidencia"@es .
+:requiereEvidencia rdf:type owl:ObjectProperty ;
+    rdfs:domain :Decision ;
+    rdfs:range :Evidencia ;
+                   rdfs:subPropertyOf owl:topObjectProperty .
+
+
+###  https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#revisaSolicitud
+:revisaSolicitud rdfs:label "revisa la solicitud"@es .
+:revisaSolicitud rdf:type owl:ObjectProperty ;
+    rdfs:domain :RevisionHumana ;
+    rdfs:range :Solicitud ;
+                 rdfs:subPropertyOf owl:topObjectProperty .
+
+
+###  https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#tieneFinalidad
+:tieneFinalidad rdfs:label "tiene finalidad"@es .
+:tieneFinalidad rdf:type owl:ObjectProperty ;
+    rdfs:domain :Fuente ;
+    rdfs:range :Finalidad ;
+                rdfs:subPropertyOf owl:topObjectProperty .
+
+
+###  https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#tieneMedicion
+:tieneMedicion rdfs:label "tiene medición"@es .
+:tieneMedicion rdf:type owl:ObjectProperty ;
+    rdfs:domain :VersionModelo ;
+    rdfs:range :Medicion ;
+               rdfs:subPropertyOf owl:topObjectProperty .
+
+
+###  https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#tieneResponsable
+:tieneResponsable rdfs:label "tiene como responsable"@es .
+:tieneResponsable rdf:type owl:ObjectProperty ;
+    rdfs:domain :Decision ;
+    rdfs:range :Rol ;
+                  rdfs:subPropertyOf owl:topObjectProperty .
+
+
+###  https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#tieneResultado
+:tieneResultado rdfs:label "tiene resultado"@es .
+:tieneResultado rdf:type owl:ObjectProperty ;
+    rdfs:domain :Solicitud ;
+    rdfs:range :ResultadoVersion ;
+                rdfs:subPropertyOf owl:topObjectProperty .
+
+
+###  https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#tieneRevision
+:tieneRevision rdfs:label "tiene revisión de calidad"@es .
+:tieneRevision rdf:type owl:ObjectProperty ;
+    rdfs:domain :Lote ;
+    rdfs:range :RevisionCalidad ;
+               rdfs:subPropertyOf owl:topObjectProperty .
+
+
+###  https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#tieneVersion
+:tieneVersion rdfs:label "tiene versión"@es .
+:tieneVersion rdf:type owl:ObjectProperty ;
+    rdfs:domain :SistemaIA ;
+    rdfs:range :VersionModelo ;
+              rdfs:subPropertyOf owl:topObjectProperty .
+
+
+###  https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#tieneZona
+:tieneZona rdfs:label "tiene zona"@es .
+:tieneZona rdf:type owl:ObjectProperty ;
+    rdfs:domain :Solicitud ;
+    rdfs:range :Zona ;
+           rdfs:subPropertyOf owl:topObjectProperty .
+
+
+###  https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#utilizaDato
+:utilizaDato rdfs:label "utiliza el dato"@es .
+:utilizaDato rdf:type owl:ObjectProperty ;
+    rdfs:domain :VersionModelo ;
+    rdfs:range :Dato ;
+             rdfs:subPropertyOf owl:topObjectProperty .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#estadoCumplimiento
+:estadoCumplimiento rdfs:label "estado de cumplimiento"@es .
+:estadoCumplimiento rdf:type owl:DatatypeProperty ;
+                    rdfs:subPropertyOf owl:topDataProperty ;
+    rdfs:domain :Medicion ;
+    rdfs:range xsd:string .
+
+
+###  https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#estadoDespliegue
+:estadoDespliegue rdfs:label "estado de despliegue"@es .
+:estadoDespliegue rdf:type owl:DatatypeProperty ;
+                  rdfs:subPropertyOf owl:topDataProperty ;
+    rdfs:domain :DecisionDespliegue ;
+    rdfs:range xsd:string .
+
+
+###  https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#fechaEvaluacion
+:fechaEvaluacion rdfs:label "fecha de evaluación"@es .
+:fechaEvaluacion rdf:type owl:DatatypeProperty ;
+                 rdfs:subPropertyOf owl:topDataProperty ;
+    rdfs:domain :Medicion ;
+    rdfs:range xsd:dateTime .
+
+
+###  https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#fechaRevision
+:fechaRevision rdfs:label "fecha de revisión"@es .
+:fechaRevision rdf:type owl:DatatypeProperty ;
+               rdfs:subPropertyOf owl:topDataProperty ;
+    rdfs:domain :Revision ;
+    rdfs:range xsd:dateTime .
+
+
+###  https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#identificador
+:identificador rdfs:label "identificador"@es .
+:identificador rdf:type owl:DatatypeProperty ;
+               rdfs:subPropertyOf owl:topDataProperty ;
+    rdfs:domain owl:Thing ;
+    rdfs:range xsd:string .
+
+
+###  https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#impacto
+:impacto rdfs:label "impacto"@es .
+:impacto rdf:type owl:DatatypeProperty ;
+         rdfs:subPropertyOf owl:topDataProperty ;
+    rdfs:domain :Riesgo ;
+    rdfs:range xsd:integer .
+
+
+###  https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#nivelRiesgo
+:nivelRiesgo rdfs:label "nivel de riesgo"@es .
+:nivelRiesgo rdf:type owl:DatatypeProperty ;
+             rdfs:subPropertyOf owl:topDataProperty ;
+    rdfs:domain :Riesgo ;
+    rdfs:range xsd:string .
+
+
+###  https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#nombre
+:nombre rdfs:label "nombre"@es .
+:nombre rdf:type owl:DatatypeProperty ;
+        rdfs:subPropertyOf owl:topDataProperty ;
+    rdfs:domain owl:Thing ;
+    rdfs:range xsd:string .
+
+
+###  https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#numeroVersion
+:numeroVersion rdfs:label "número de versión"@es .
+:numeroVersion rdf:type owl:DatatypeProperty ;
+               rdfs:subPropertyOf owl:topDataProperty ;
+               rdfs:domain :VersionModelo ;
+               rdfs:range xsd:string .
+
+
+###  https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#probabilidad
+:probabilidad rdfs:label "probabilidad"@es .
+:probabilidad rdf:type owl:DatatypeProperty ;
+              rdfs:subPropertyOf owl:topDataProperty ;
+    rdfs:domain :Riesgo ;
+    rdfs:range xsd:integer .
+
+
+###  https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#umbralMaximo
+:umbralMaximo rdfs:label "umbral máximo"@es .
+:umbralMaximo rdf:type owl:DatatypeProperty ;
+              rdfs:subPropertyOf owl:topDataProperty ;
+    rdfs:domain :Indicador ;
+    rdfs:range xsd:decimal .
+
+
+###  https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#umbralMinimo
+:umbralMinimo rdfs:label "umbral mínimo"@es .
+:umbralMinimo rdf:type owl:DatatypeProperty ;
+              rdfs:subPropertyOf owl:topDataProperty ;
+    rdfs:domain :Indicador ;
+    rdfs:range xsd:decimal .
+
+
+###  https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#unidadMedida
+:unidadMedida rdfs:label "unidad de medida"@es .
+:unidadMedida rdf:type owl:DatatypeProperty ;
+              rdfs:subPropertyOf owl:topDataProperty ;
+    rdfs:domain :Indicador ;
+    rdfs:range xsd:string .
+
+
+###  https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#valorMedido
+:valorMedido rdfs:label "valor medido"@es .
+:valorMedido rdf:type owl:DatatypeProperty ;
+             rdfs:subPropertyOf owl:topDataProperty ;
+    rdfs:domain :Medicion ;
+    rdfs:range xsd:decimal .
+
+
+###  https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#zonaOriginal
+:zonaOriginal rdfs:label "zona original"@es .
+:zonaOriginal rdf:type owl:DatatypeProperty ;
+              rdfs:subPropertyOf owl:topDataProperty ;
+    rdfs:domain :Solicitud ;
+    rdfs:range xsd:string .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#Acceso
+:Acceso rdfs:label "Acceso a datos"@es .
+:Acceso rdf:type owl:Class .
+
+
+###  https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#Acta
+:Acta rdfs:label "Acta"@es .
+:Acta rdf:type owl:Class ;
+      rdfs:subClassOf :Evidencia .
+
+
+###  https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#Control
+:Control rdfs:label "Control"@es .
+:Control rdf:type owl:Class .
+
+
+###  https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#Dato
+:Dato rdfs:label "Dato"@es .
+:Dato rdf:type owl:Class .
+
+
+###  https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#Decision
+:Decision rdfs:label "Decisión"@es .
+:Decision rdf:type owl:Class .
+
+
+###  https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#DecisionDespliegue
+:DecisionDespliegue rdfs:label "Decisión de despliegue"@es .
+:DecisionDespliegue rdf:type owl:Class ;
+                    rdfs:subClassOf :Decision .
+
+
+###  https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#Evidencia
+:Evidencia rdfs:label "Evidencia"@es .
+:Evidencia rdf:type owl:Class .
+
+
+###  https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#Finalidad
+:Finalidad rdfs:label "Finalidad del tratamiento"@es .
+:Finalidad rdf:type owl:Class .
+
+
+###  https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#Fuente
+:Fuente rdfs:label "Fuente de datos"@es .
+:Fuente rdf:type owl:Class .
+
+
+###  https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#Indicador
+:Indicador rdfs:label "Indicador"@es .
+:Indicador rdf:type owl:Class .
+
+
+###  https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#InformeEquidad
+:InformeEquidad rdfs:label "Informe de equidad"@es .
+:InformeEquidad rdf:type owl:Class ;
+                rdfs:subClassOf :Evidencia .
+
+
+###  https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#Lote
+:Lote rdfs:label "Lote de solicitudes"@es .
+:Lote rdf:type owl:Class .
+
+
+###  https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#Medicion
+:Medicion rdfs:label "Medición"@es .
+:Medicion rdf:type owl:Class .
+
+
+###  https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#Politica
+:Politica rdfs:label "Política"@es .
+:Politica rdf:type owl:Class .
+
+
+###  https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#RegistroAcceso
+:RegistroAcceso rdfs:label "Registro de acceso"@es .
+:RegistroAcceso rdf:type owl:Class ;
+                rdfs:subClassOf :Evidencia .
+
+
+###  https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#ResultadoVersion
+:ResultadoVersion rdfs:label "Resultado por versión"@es .
+:ResultadoVersion rdf:type owl:Class .
+
+
+###  https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#Revision
+:Revision rdfs:label "Revisión"@es .
+:Revision rdf:type owl:Class .
+
+
+###  https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#RevisionCalidad
+:RevisionCalidad rdfs:label "Revisión de calidad"@es .
+:RevisionCalidad rdf:type owl:Class ;
+                 rdfs:subClassOf :Revision ;
+                 owl:disjointWith :RevisionHumana .
+
+
+###  https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#RevisionHumana
+:RevisionHumana rdfs:label "Revisión humana"@es .
+:RevisionHumana rdf:type owl:Class ;
+                rdfs:subClassOf :Revision .
+
+
+###  https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#Riesgo
+:Riesgo rdfs:label "Riesgo"@es .
+:Riesgo rdf:type owl:Class .
+
+
+###  https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#Rol
+:Rol rdfs:label "Rol"@es .
+:Rol rdf:type owl:Class .
+
+
+###  https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#SistemaIA
+:SistemaIA rdfs:label "Sistema de inteligencia artificial"@es .
+:SistemaIA rdf:type owl:Class .
+
+
+###  https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#Solicitud
+:Solicitud rdfs:label "Solicitud de crédito"@es .
+:Solicitud rdf:type owl:Class .
+
+
+###  https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#VersionModelo
+:VersionModelo rdfs:label "Versión del modelo"@es .
+:VersionModelo rdf:type owl:Class .
+
+
+###  https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#Zona
+:Zona rdfs:label "Zona geográfica"@es .
+:Zona rdf:type owl:Class .
+
+
+#################################################################
+#    General axioms
+#################################################################
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :Acceso
+                :Control
+                :Dato
+                :Decision
+                :Evidencia
+                :Finalidad
+                :Fuente
+                :Indicador
+                :Lote
+                :Medicion
+                :Politica
+                :ResultadoVersion
+                :Revision
+                :Riesgo
+                :Rol
+                :SistemaIA
+                :Solicitud
+                :VersionModelo
+                :Zona
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :Acta
+                :InformeEquidad
+                :RegistroAcceso
+              )
+] .
+
+
+
+:tieneMedicion owl:inverseOf :evaluaVersion .
+<https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes>
+    rdfs:label "FinAndes · Gobernanza del sistema de evaluación crediticia"@es ;
+    rdfs:comment "Grupo 4 · CDD9018. Esquema para auditar el uso responsable de IA, la calidad de los datos y la privacidad en la evaluación de microcréditos."@es .
+:Indicador rdfs:comment "Define la unidad y los límites de referencia. Cada medición conserva el valor observado para una versión concreta."@es .
+:zonaOriginal rdfs:comment "Texto recibido antes de normalizar la zona de la solicitud. Se conserva para investigar errores de calidad."@es .
+:tieneZona rdfs:comment "Vincula la solicitud con la zona normalizada que se usa en el análisis de equidad."@es .
+:estadoDespliegue rdfs:comment "Registra la decisión de despliegue. La comparación entre el valor observado y el umbral se realiza por separado."@es .

@@ -6,6 +6,16 @@ Grupo 4 · CDD9018 · Taller de Ética, Compliance y Gobernanza de Datos
 Magíster en Data Science · Universidad de Las Américas · 13 de diciembre de 2026  
 Luis Gutiérrez González, Sebastián Marinovic Leiva y Ricardo Lizana
 
+## [Avance 3 · Gobernanza semántica](https://sebamarinovic.github.io/finandes-gobernanza/entrega-3/)
+
+**Semana 5 · Versión formativa del 14 de diciembre de 2026.** El [explorador](https://sebamarinovic.github.io/finandes-gobernanza/entrega-3/) relaciona diez preguntas de auditoría con las políticas P01, P02 y P03. Para el check-in, abrir PC01 y PC02. El selector de clases muestra las relaciones de entrada y salida, las subclases y los atributos.
+
+[Ontología Turtle](entrega-3/CDD9018_A3_Grupo4_FinAndes_v1_ontologia.ttl) · [Modelo conceptual](entrega-3/FinAndes_Modelo_Conceptual.png) · [Preguntas, validación y guion de la sesión 9](entrega-3/FinAndes_Sesion9_Grupo4.pdf)
+
+En Protégé, abrir el archivo con **File → Open** y ejecutar **Reasoner → HermiT → Start reasoner**. La versión 1.0 tiene 25 clases propias, 20 propiedades de objeto, 15 de datos y 239 axiomas. HermiT se ejecutó sin alertas de inconsistencia. El archivo todavía no contiene individuos. Los valores de ejemplo proceden del libro del Avance 2. Para controlar la paridad se utiliza la hoja `Control_zona` con 1.000 registros sintéticos conciliados.
+
+Queda por incorporar la población de datos y validar las consultas. Cada resultado individual necesita una relación con su versión y cada acceso requiere información de autorización para comprobar los permisos. El archivo `entrega-3/modelo.js` contiene una instantánea del esquema y la matriz de preguntas. Actualizarlo al modificar el esquema. Las descargas de esta sección se sirven desde GitHub Pages y requieren conexión.
+
 ## ¿Qué cambia al retirar tres señales del modelo?
 
 FinAndes es una fintech ficticia. FinScore evalúa microcréditos de 3 a 50 UF. La versión candidata excluye la gama del teléfono, la geolocalización y el tiempo de llenado. El grupo recomienda **mantener la v2.4 en validación**. Aun con la mejora, la razón territorial normalizada queda bajo el mínimo interno de 0,80.

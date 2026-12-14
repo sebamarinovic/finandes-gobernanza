@@ -36,8 +36,8 @@ let st={view:'dictamen',cohort:'total',raw:false,pair:0,simulation:80,level:0,ri
 let note={};try{note=JSON.parse(localStorage.getItem('finandes-acta-4')||'{}')||{}}catch{}
 const navLink=(v,t,c='link')=>`<a class="${c}" href="#${v}">${t}${ic('arrow')}</a>`;
 function frame(){
- $('mast').innerHTML=`<div class="brandbar"><div class="wrap flex"><a href="#dictamen" class="brand">${logo}FinAndes</a><span class="brandtag">Gobernanza del crédito</span><div class="grow"></div><span class="group">UDLA <b>·</b> CDD9018 <b>·</b> Grupo 4</span>${btn('metodo','Método','header-btn','circle')}${btn('full','<span>Presentar</span>','header-btn','expand')}</div></div><nav aria-label="Secciones"><div class="wrap flex">${navigation.map(([v,t,i])=>`<a href="#${v}" ${st.view===v?'aria-current="page"':''}>${ic(i)}${t}</a>`).join('')}<a href="${repo}" class="repo" target="_blank" rel="noopener">GitHub ${ic('out',15)}</a></div></nav>`;
- $('foot').innerHTML=`<div class="wrap"><div><b>Grupo 4 · Universidad de Las Américas</b><br>${esc(D.credit)}</div><div>Magíster en Data Science · CDD9018<br>Caso ficticio · Datos sintéticos · 13 dic 2026</div></div>`;
+ $('mast').innerHTML=`<div class="brandbar"><div class="wrap flex"><a href="#dictamen" class="brand">${logo}FinAndes</a><span class="brandtag">Gobernanza del crédito</span><div class="grow"></div><span class="group">UDLA <b>·</b> CDD9018 <b>·</b> Grupo 4</span>${btn('metodo','Método','header-btn','circle')}${btn('full','<span>Presentar</span>','header-btn','expand')}</div></div><nav aria-label="Secciones"><div class="wrap flex">${navigation.map(([v,t,i])=>`<a href="#${v}" ${st.view===v?'aria-current="page"':''}>${ic(i)}${t}</a>`).join('')}<a href="entrega-3/">${ic("gov")}Avance 3</a><a href="${repo}" class="repo" target="_blank" rel="noopener">GitHub ${ic('out',15)}</a></div></nav>`;
+ $('foot').innerHTML=`<div class="wrap"><div><b>Grupo 4 · Universidad de Las Américas</b><br>${esc(D.credit)}</div><div>Magíster en Data Science · CDD9018<br>Caso ficticio · Datos sintéticos · 14 dic 2026</div></div>`;
 }
 function topo(){
  let lines='';
@@ -255,7 +255,7 @@ function docLink(n){
  return `<a class="download" href="${esc(url)}" download="${f.split('/').at(-1)}" data-doc="${n}"><span class="docicon ${type}">${type==='Excel'?'X':'W'}</span><span><b>${esc(t)}</b>${summary}<small>${type} · ${f.split('/').at(-1)}</small></span>${ic('download',20)}</a>`
 }
 function documents(){
- return `<div class="two"><section class="paper">${eyebrow('Avance 2 · 13 dic 2026')}<h2>Gobernanza y cumplimiento</h2><p>Informe, perfil NIST, datos, políticas, RACI y bitácora.</p>${docLink(4)}${docLink(5)}${navLink('gobierno','Explorar el marco')}</section>
+ return `<div class="two"><section class="paper">${eyebrow('Avance 2 · 14 dic 2026')}<h2>Gobernanza y cumplimiento</h2><p>Informe, perfil NIST, datos, políticas, RACI y bitácora.</p>${docLink(4)}${docLink(5)}${navLink('gobierno','Explorar el marco')}</section>
  <section class="paper">${eyebrow('Avance 1 · Diagnóstico')}<h2>Ética y riesgos</h2>${[0,1,2,3].map(docLink).join('')}${navLink('riesgos','Explorar los riesgos')}</section></div>
  <section class="paper"><h2>Cómo se conectan las entregas</h2><p>Las primeras 20 columnas de las 1.000 filas coinciden entre ambos libros. A2 normaliza la zona en una columna adicional y precisa las tasas globales que A1 redondeaba al 38 %.</p>
  ${table(['Observación','Cambio realizado','Dónde comprobarlo'],D.feedback.map(r=>r.map(esc)))}</section>`
@@ -283,8 +283,8 @@ function credits(){
  <h3>Referencias del informe del Avance 2</h3><ul class="refs">${D.bibliography.map(s=>`<li>${esc(s).replace(/https?:\/\/[^\s]+/g,u=>`<a target="_blank" rel="noopener" href="${u}">${u}</a>`)}</li>`).join('')}</ul></section>`;
 }
 function archive(){
- return `${head('Expediente documental · Grupo 4','Las dos entregas','Descarga los archivos, revisa el caso y comprueba cómo se incorporó la retroalimentación del Avance 1.',`<a class="btn white" href="${repo}" target="_blank" rel="noopener">Repositorio ${ic('out')}</a>`)}
- <div class="toolbar">${tabs('topic',[['archivos','6 archivos'],['caso','Caso y dilemas'],['datos','Datos y calidad'],['fuentes','Bitácora y fuentes']],st.topic)}</div>
+ return `${head('Expediente documental · Grupo 4','Expediente de FinAndes','Descarga los archivos, revisa el caso y comprueba cómo se incorporó la retroalimentación del Avance 1.',`<a class="btn white" href="${repo}" target="_blank" rel="noopener">Repositorio ${ic('out')}</a>`)}
+ <p><a class="link" href="entrega-3/">Avance 3 · Explorar la ontología, las preguntas y los tres archivos ${ic("arrow")}</a></p><div class="toolbar">${tabs('topic',[['archivos','Avances 1 y 2 · 6 archivos'],['caso','Caso y dilemas'],['datos','Datos y calidad'],['fuentes','Bitácora y fuentes']],st.topic)}</div>
  ${{archivos:documents,caso:dossier,datos:inventory,fuentes:credits}[st.topic]()}`
 }
 
