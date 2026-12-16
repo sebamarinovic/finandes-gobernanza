@@ -1,0 +1,12 @@
+@prefix fa: <https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+fa:ZonaShape a sh:NodeShape ; sh:targetClass fa:Solicitud ;
+ sh:property [ sh:path fa:zonaOriginal ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path fa:tieneZona ; sh:in (fa:ZonaCentral fa:ZonaPeriferica) ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path fa:tieneResultado ; sh:minCount 2 ; sh:maxCount 2 ; sh:message "Se esperan dos resultados, uno por versión."@es ] .
+fa:ParidadShape a sh:NodeShape ; sh:targetSubjectsOf fa:mideIndicador ;
+ sh:property [ sh:path fa:valorMedido ; sh:datatype xsd:decimal ; sh:minCount 1 ; sh:minInclusive 0.80 ; sh:message "Paridad territorial inferior al mínimo interno."@es ] .
+fa:RaciShape a sh:NodeShape ; sh:targetClass fa:DecisionCritica ;
+ sh:property [ sh:path fa:rindeCuentas ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path fa:ejecuta ; sh:minCount 1 ] .

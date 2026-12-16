@@ -1,0 +1,4755 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix fa: <https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes> a owl:Ontology ;
+    rdfs:label "Ontología de gobernanza de FinScore · FinAndes"@es ;
+    dcterms:creator "Grupo 4 · CDD9018 · Sebastián Marinovic, Ricardo Lizana, Luis Gutiérrez" ;
+    rdfs:comment "FinAndes · Grupo 4. Datos sintéticos. Los indicadores agregados corresponden al lote completo, incluso en la muestra. Las evidencias requeridas no acreditan una actuación."@es ;
+    owl:versionIRI <https://sebamarinovic.github.io/finandes-gobernanza/ontology/finandes/2.0/aula> ;
+    owl:versionInfo "2.0 · aula" .
+
+fa:D01 a owl:NamedIndividual,
+        fa:DatoPersonal ;
+    rdfs:label "D01 RUT del solicitante"@es ;
+    fa:descripcion "Identificador único; se seudonimiza en el data lake y no entra al modelo" ;
+    fa:identificador "D01" ;
+    fa:posibleProxy "No" ;
+    fa:provieneDe fa:FuenteFormularioApp ;
+    fa:retencion "Vigencia del crédito + plazo legal (a validar con Legal)" ;
+    fa:tieneBaseLicitud fa:EjecucionDeContrato ;
+    fa:tieneResponsable fa:GerenciaOperaciones ;
+    fa:tieneUso fa:UsoNoSeUsaEnModelo ;
+    fa:titularDatos "Solicitante" .
+
+fa:D03 a owl:NamedIndividual,
+        fa:DatoPersonal ;
+    rdfs:label "D03 Sexo declarado"@es ;
+    fa:descripcion "Excluido del modelo; se usa solo para auditar equidad" ;
+    fa:equivalenteHomeCredit "CODE_GENDER" ;
+    fa:identificador "D03" ;
+    fa:posibleProxy "No" ;
+    fa:provieneDe fa:FuenteFormularioApp ;
+    fa:puedeRepresentarA fa:GrupoMujeres ;
+    fa:retencion "Entorno separado de auditoría; acceso restringido" ;
+    fa:tieneBaseLicitud fa:Consentimiento ;
+    fa:tieneResponsable fa:OficinaGobernanza ;
+    fa:tieneUso fa:UsoMonitoreoAuditoria ;
+    fa:titularDatos "Solicitante" .
+
+fa:D04 a owl:NamedIndividual,
+        fa:DatoPersonal ;
+    rdfs:label "D04 Nacionalidad / tipo de documento"@es ;
+    fa:descripcion "Excluido del modelo; se usa en KYC y en auditoría de equidad" ;
+    fa:identificador "D04" ;
+    fa:posibleProxy "Revisar" ;
+    fa:provieneDe fa:FuenteFormularioApp,
+        fa:ProveedorVerificacionIdentidad ;
+    fa:puedeRepresentarA fa:GrupoMigrantes ;
+    fa:retencion "Entorno separado de auditoría" ;
+    fa:tieneBaseLicitud fa:EjecucionDeContrato ;
+    fa:tieneResponsable fa:GerenciaOperaciones ;
+    fa:tieneUso fa:UsoMonitoreoAuditoria ;
+    fa:titularDatos "Solicitante" .
+
+fa:D15 a owl:NamedIndividual,
+        fa:DatoSensible ;
+    rdfs:label "D15 Selfie y biometría facial"@es ;
+    fa:descripcion "Verificación de identidad (KYC) al abrir la cuenta" ;
+    fa:identificador "D15" ;
+    fa:posibleProxy "No" ;
+    fa:provieneDe fa:ProveedorVerificacionIdentidad ;
+    fa:retencion "Dato sensible: no entra al modelo; retención mínima" ;
+    fa:tieneBaseLicitud fa:Consentimiento ;
+    fa:tieneResponsable fa:GerenciaOperaciones ;
+    fa:tieneUso fa:UsoNoSeUsaEnModelo ;
+    fa:titularDatos "Solicitante" .
+
+fa:D16 a owl:NamedIndividual,
+        fa:DatoSensible ;
+    rdfs:label "D16 Pertenencia a pueblo originario (autodeclarada)"@es ;
+    fa:descripcion "Pregunta voluntaria solo para auditoría de equidad" ;
+    fa:identificador "D16" ;
+    fa:posibleProxy "No" ;
+    fa:provieneDe fa:FuenteEncuestaApp ;
+    fa:puedeRepresentarA fa:GrupoPueblosOriginarios ;
+    fa:retencion "Entorno aislado; nunca se usa para decidir" ;
+    fa:tieneBaseLicitud fa:Consentimiento ;
+    fa:tieneResponsable fa:OficinaGobernanza ;
+    fa:tieneUso fa:UsoMonitoreoAuditoria ;
+    fa:titularDatos "Solicitante" .
+
+fa:D18 a owl:NamedIndividual,
+        fa:DatoAnonimizado ;
+    rdfs:label "D18 Tasa de mora agregada por comuna"@es ;
+    fa:descripcion "Estadística agregada para monitorear el desempeño" ;
+    fa:identificador "D18" ;
+    fa:posibleProxy "Revisar" ;
+    fa:provieneDe fa:FuenteCalculoInterno ;
+    fa:puedeRepresentarA fa:GrupoComunasPerifericas ;
+    fa:retencion "Verificar que no permita reidentificar (celdas con menos de 10 casos)" ;
+    fa:tieneBaseLicitud fa:NoAplicaNoPersonal ;
+    fa:tieneResponsable fa:GerenciaRiesgoCredito ;
+    fa:tieneUso fa:UsoMonitoreoAuditoria .
+
+fa:DatoBaseLicitudPorVerificar a owl:Class ;
+    rdfs:label "Dato con base de licitud por verificar"@es ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( fa:Dato [ a owl:Restriction ;
+                        owl:hasValue fa:PorVerificar ;
+                        owl:onProperty fa:tieneBaseLicitud ] ) ] .
+
+fa:DatoProxyEnUso a owl:Class ;
+    rdfs:label "Dato proxy que entra al modelo"@es ;
+    rdfs:comment "Dato que reconstruye un grupo vulnerable y que alguna versión usa como entrada."@es ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( fa:Dato [ a owl:Restriction ;
+                        owl:onProperty fa:esProxyDe ;
+                        owl:someValuesFrom fa:GrupoVulnerable ] [ a owl:Restriction ;
+                        owl:onProperty fa:esEntradaDe ;
+                        owl:someValuesFrom fa:VersionModelo ] ) ] .
+
+fa:DatoSensibleEnModelo a owl:Class ;
+    rdfs:label "Dato sensible que entra al modelo"@es ;
+    rdfs:comment "Debería quedar vacía: ningún dato sensible entra al modelo."@es ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( fa:DatoSensible [ a owl:Restriction ;
+                        owl:onProperty fa:esEntradaDe ;
+                        owl:someValuesFrom fa:VersionModelo ] ) ] .
+
+fa:DatoSinBaseLicitaClara a owl:Class ;
+    rdfs:label "Dato sin base de licitud clara"@es ;
+    rdfs:comment "Dato sin base identificada (las de «Por verificar» se clasifican aparte)."@es ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( fa:Dato [ a owl:Restriction ;
+                        owl:hasValue fa:SinBaseIdentificada ;
+                        owl:onProperty fa:tieneBaseLicitud ] ) ] .
+
+fa:Decision1 a owl:NamedIndividual,
+        fa:DecisionCritica ;
+    rdfs:label "Aprobar finalidad, fuentes y nuevas variables"@es ;
+    fa:ejecuta fa:DataStewardRiesgo,
+        fa:EquipoDataScience ;
+    fa:evidencia "Ficha de versión y justificación de variables" ;
+    fa:requiereSoporte fa:Requisito_Decision1 ;
+    fa:rindeCuentas fa:GerenciaRiesgoCredito ;
+    fa:seConsultaA fa:ComiteIA,
+        fa:DPO,
+        fa:IngenieriaDatos,
+        fa:OficinaGobernanza,
+        fa:ValidadorIndependiente ;
+    fa:seInformaA fa:OperacionCredito .
+
+fa:Decision2 a owl:NamedIndividual,
+        fa:DecisionCritica ;
+    rdfs:label "Aprobar reglas de calidad y liberar lotes"@es ;
+    fa:ejecuta fa:DataStewardRiesgo,
+        fa:IngenieriaDatos ;
+    fa:evidencia "Registro de lote y excepciones" ;
+    fa:requiereSoporte fa:Requisito_Decision2 ;
+    fa:rindeCuentas fa:GerenciaRiesgoCredito ;
+    fa:seConsultaA fa:DPO,
+        fa:EquipoDataScience,
+        fa:OficinaGobernanza ;
+    fa:seInformaA fa:ComiteIA,
+        fa:OperacionCredito,
+        fa:ValidadorIndependiente .
+
+fa:Decision3 a owl:NamedIndividual,
+        fa:DecisionCritica ;
+    rdfs:label "Autorizar tratamiento y accesos para auditoría"@es ;
+    fa:ejecuta fa:DPO,
+        fa:IngenieriaDatos ;
+    fa:evidencia "Finalidad, revisión del DPO y registro de accesos" ;
+    fa:requiereSoporte fa:Requisito_Decision3 ;
+    fa:rindeCuentas fa:GerenciaRiesgoCredito ;
+    fa:seConsultaA fa:DataStewardRiesgo,
+        fa:OficinaGobernanza ;
+    fa:seInformaA fa:ComiteIA,
+        fa:EquipoDataScience,
+        fa:OperacionCredito,
+        fa:ValidadorIndependiente .
+
+fa:Decision4 a owl:NamedIndividual,
+        fa:DecisionCritica ;
+    rdfs:label "Ejecutar y aceptar validación independiente"@es ;
+    fa:ejecuta fa:EquipoDataScience,
+        fa:ValidadorIndependiente ;
+    fa:evidencia "Informe de equidad firmado" ;
+    fa:requiereSoporte fa:Requisito_Decision4 ;
+    fa:rindeCuentas fa:GerenciaRiesgoCredito ;
+    fa:seConsultaA fa:DPO,
+        fa:DataStewardRiesgo ;
+    fa:seInformaA fa:ComiteIA,
+        fa:IngenieriaDatos,
+        fa:OficinaGobernanza,
+        fa:OperacionCredito .
+
+fa:Decision5 a owl:NamedIndividual,
+        fa:DecisionCritica ;
+    rdfs:label "Autorizar o bloquear paso a producción"@es ;
+    fa:ejecuta fa:OficinaGobernanza ;
+    fa:evidencia "Acta y ficha de versión" ;
+    fa:requiereSoporte fa:Requisito_Decision5 ;
+    fa:rindeCuentas fa:ComiteIA ;
+    fa:seConsultaA fa:DPO,
+        fa:EquipoDataScience,
+        fa:GerenciaRiesgoCredito,
+        fa:ValidadorIndependiente ;
+    fa:seInformaA fa:DataStewardRiesgo,
+        fa:IngenieriaDatos,
+        fa:OperacionCredito .
+
+fa:Decision6 a owl:NamedIndividual,
+        fa:DecisionCritica ;
+    rdfs:label "Decidir contención y reversión"@es ;
+    fa:ejecuta fa:EquipoDataScience,
+        fa:IngenieriaDatos ;
+    fa:evidencia "Incidente, orden y registro de reversión" ;
+    fa:requiereSoporte fa:Requisito_Decision6 ;
+    fa:rindeCuentas fa:GerenciaRiesgoCredito ;
+    fa:seConsultaA fa:DPO,
+        fa:OficinaGobernanza,
+        fa:ValidadorIndependiente ;
+    fa:seInformaA fa:ComiteIA,
+        fa:DataStewardRiesgo,
+        fa:OperacionCredito .
+
+fa:Decision7 a owl:NamedIndividual,
+        fa:DecisionCritica ;
+    rdfs:label "Resolver revisión humana individual"@es ;
+    fa:ejecuta fa:OperacionCredito ;
+    fa:evidencia "Ticket, decisión y fecha de respuesta" ;
+    fa:requiereSoporte fa:Requisito_Decision7 ;
+    fa:rindeCuentas fa:OperacionCredito ;
+    fa:seConsultaA fa:DPO,
+        fa:GerenciaRiesgoCredito ;
+    fa:seInformaA fa:ComiteIA,
+        fa:DataStewardRiesgo,
+        fa:EquipoDataScience,
+        fa:IngenieriaDatos,
+        fa:OficinaGobernanza,
+        fa:ValidadorIndependiente .
+
+fa:Decision8 a owl:NamedIndividual,
+        fa:DecisionCritica ;
+    rdfs:label "Aprobar y actualizar políticas"@es ;
+    fa:ejecuta fa:OficinaGobernanza ;
+    fa:evidencia "Política versionada y acta de aprobación" ;
+    fa:requiereSoporte fa:Requisito_Decision8 ;
+    fa:rindeCuentas fa:ComiteIA ;
+    fa:seConsultaA fa:DPO,
+        fa:DataStewardRiesgo,
+        fa:EquipoDataScience,
+        fa:GerenciaRiesgoCredito,
+        fa:IngenieriaDatos,
+        fa:ValidadorIndependiente ;
+    fa:seInformaA fa:OperacionCredito .
+
+fa:DigitalOmnibus a owl:NamedIndividual,
+        fa:ReglamentoUE ;
+    rdfs:label "Reglamento (UE) 2026/1744 (Digital Omnibus)"@es ;
+    fa:obligaHoy false ;
+    fa:postergaA fa:AIAct .
+
+fa:Equidad_Edad_v2_3 a owl:NamedIndividual,
+        fa:ResultadoEquidad ;
+    rdfs:label "Razón por edad · v2.3"@es ;
+    fa:enVersion fa:FinScore_v2_3 ;
+    fa:frenteA fa:Grupo30a59 ;
+    fa:midePara fa:GrupoMayores60 ;
+    fa:razonImpactoDispar 0.46 ;
+    fa:tasaGrupo 0.194 ;
+    fa:tasaReferencia 0.422 .
+
+fa:Equidad_Edad_v2_4 a owl:NamedIndividual,
+        fa:ResultadoEquidad ;
+    rdfs:label "Razón por edad · v2.4"@es ;
+    fa:enVersion fa:FinScore_v2_4 ;
+    fa:frenteA fa:Grupo30a59 ;
+    fa:midePara fa:GrupoMayores60 ;
+    fa:razonImpactoDispar 1.15 ;
+    fa:tasaGrupo 0.459 ;
+    fa:tasaReferencia 0.398 .
+
+fa:Equidad_Nacionalidad_v2_3 a owl:NamedIndividual,
+        fa:ResultadoEquidad ;
+    rdfs:label "Razón por nacionalidad · v2.3"@es ;
+    fa:enVersion fa:FinScore_v2_3 ;
+    fa:frenteA fa:GrupoChilenos ;
+    fa:midePara fa:GrupoMigrantes ;
+    fa:razonImpactoDispar 0.47 ;
+    fa:tasaGrupo 0.198 ;
+    fa:tasaReferencia 0.422 .
+
+fa:Equidad_Nacionalidad_v2_4 a owl:NamedIndividual,
+        fa:ResultadoEquidad ;
+    rdfs:label "Razón por nacionalidad · v2.4"@es ;
+    fa:enVersion fa:FinScore_v2_4 ;
+    fa:frenteA fa:GrupoChilenos ;
+    fa:midePara fa:GrupoMigrantes ;
+    fa:razonImpactoDispar 0.96 ;
+    fa:tasaGrupo 0.369 ;
+    fa:tasaReferencia 0.386 .
+
+fa:Equidad_Sexo_v2_3 a owl:NamedIndividual,
+        fa:ResultadoEquidad ;
+    rdfs:label "Razón por sexo · v2.3"@es ;
+    fa:enVersion fa:FinScore_v2_3 ;
+    fa:frenteA fa:GrupoHombres ;
+    fa:midePara fa:GrupoMujeres ;
+    fa:razonImpactoDispar 0.95 ;
+    fa:tasaGrupo 0.371 ;
+    fa:tasaReferencia 0.391 .
+
+fa:Equidad_Sexo_v2_4 a owl:NamedIndividual,
+        fa:ResultadoEquidad ;
+    rdfs:label "Razón por sexo · v2.4"@es ;
+    fa:enVersion fa:FinScore_v2_4 ;
+    fa:frenteA fa:GrupoHombres ;
+    fa:midePara fa:GrupoMujeres ;
+    fa:razonImpactoDispar 0.87 ;
+    fa:tasaGrupo 0.356 ;
+    fa:tasaReferencia 0.408 .
+
+fa:Equidad_Zona_v2_3 a owl:NamedIndividual,
+        fa:ResultadoEquidad ;
+    rdfs:label "Razón por zona · v2.3"@es ;
+    fa:enVersion fa:FinScore_v2_3 ;
+    fa:frenteA fa:GrupoComunasCentrales ;
+    fa:midePara fa:GrupoComunasPerifericas ;
+    fa:razonImpactoDispar 0.44 ;
+    fa:tasaGrupo 0.250 ;
+    fa:tasaReferencia 0.572 .
+
+fa:Equidad_Zona_v2_4 a owl:NamedIndividual,
+        fa:ResultadoEquidad ;
+    rdfs:label "Razón por zona · v2.4"@es ;
+    fa:enVersion fa:FinScore_v2_4 ;
+    fa:frenteA fa:GrupoComunasCentrales ;
+    fa:midePara fa:GrupoComunasPerifericas ;
+    fa:razonImpactoDispar 0.71 ;
+    fa:tasaGrupo 0.329 ;
+    fa:tasaReferencia 0.463 .
+
+fa:FinAndes a owl:NamedIndividual,
+        fa:Organizacion ;
+    rdfs:label "FinAndes"@es ;
+    rdfs:comment "Fintech chilena de microcréditos de consumo (ficticia)."@es ;
+    fa:montoMaximoUF 50.0 ;
+    fa:montoMinimoUF 3.0 ;
+    fa:numeroClientes 180000 ;
+    fa:operaSistema fa:FinScore ;
+    fa:solicitudesMes 45000 .
+
+fa:FuncionPublica a owl:NamedIndividual,
+        fa:BaseDeLicitud ;
+    rdfs:label "Función pública"@es .
+
+fa:Hito02 a owl:NamedIndividual,
+        fa:HitoRegulatorio ;
+    rdfs:label "AI Act: prohibiciones y alfabetización en IA (art. 4)"@es ;
+    fa:efecto "Buena práctica: capacitar a analistas y Data Science" ;
+    fa:fecha "2025-02-02T00:00:00"^^xsd:dateTime ;
+    fa:serefiereA fa:AIAct .
+
+fa:Hito03 a owl:NamedIndividual,
+        fa:HitoRegulatorio ;
+    rdfs:label "AI Act: transparencia del art. 50"@es ;
+    fa:efecto "No aplica a FinScore" ;
+    fa:fecha "2026-08-02T00:00:00"^^xsd:dateTime ;
+    fa:serefiereA fa:AIAct .
+
+fa:Hito04 a owl:NamedIndividual,
+        fa:HitoRegulatorio ;
+    rdfs:label "Publicación de la Ley 21.855, que posterga la Ley 21.719"@es ;
+    fa:efecto "Corrige el Avance 1: la vigencia ya no está pendiente" ;
+    fa:fecha "2026-11-23T00:00:00"^^xsd:dateTime ;
+    fa:serefiereA fa:Ley21719,
+        fa:Ley21855 .
+
+fa:Hito05 a owl:NamedIndividual,
+        fa:HitoRegulatorio ;
+    rdfs:label "Plazo de indicaciones al proyecto de ley de IA en el Senado"@es ;
+    fa:efecto "Revisar la clasificación chilena con la indicación sustitutiva" ;
+    fa:fecha "2026-12-04T00:00:00"^^xsd:dateTime ;
+    fa:serefiereA fa:ProyectoLeyIAChile .
+
+fa:Hito06 a owl:NamedIndividual,
+        fa:HitoRegulatorio ;
+    rdfs:label "Entrega del Avance 2"@es ;
+    fa:efecto "Integrar ficha, perfil NIST, modelo DAMA, RACI y políticas" ;
+    fa:fecha "2026-12-13T00:00:00"^^xsd:dateTime .
+
+fa:Hito07 a owl:NamedIndividual,
+        fa:HitoRegulatorio ;
+    rdfs:label "Entra en vigencia la Ley 21.719; la Agencia puede sancionar"@es ;
+    fa:efecto "Plazo real: oposición a decisiones automatizadas, EIPD, seguridad y licitud" ;
+    fa:fecha "2027-10-15T00:00:00"^^xsd:dateTime ;
+    fa:serefiereA fa:Ley21719 .
+
+fa:Hito08 a owl:NamedIndividual,
+        fa:HitoRegulatorio ;
+    rdfs:label "AI Act: obligaciones de alto riesgo del Anexo III (Digital Omnibus)"@es ;
+    fa:efecto "Plazo de referencia para cerrar las brechas" ;
+    fa:fecha "2027-12-02T00:00:00"^^xsd:dateTime ;
+    fa:serefiereA fa:AIAct .
+
+fa:InteresLegitimo a owl:NamedIndividual,
+        fa:BaseDeLicitud ;
+    rdfs:label "Interés legítimo"@es .
+
+fa:InteresVital a owl:NamedIndividual,
+        fa:BaseDeLicitud ;
+    rdfs:label "Interés vital"@es .
+
+fa:Obligacion01 a owl:NamedIndividual,
+        fa:ObligacionRegulatoria ;
+    rdfs:label "Obligación (AI Act)"@es ;
+    fa:brecha "Brecha" ;
+    fa:derivaDe fa:AIAct ;
+    fa:situacionActual "Situación actual de FinAndes" .
+
+fa:Obligacion02 a owl:NamedIndividual,
+        fa:ObligacionRegulatoria ;
+    rdfs:label "Gestión de riesgos continua (art. 9)"@es ;
+    fa:brecha "Parcial" ;
+    fa:derivaDe fa:AIAct ;
+    fa:relacionadaConRiesgo fa:R01,
+        fa:R02,
+        fa:R03,
+        fa:R04,
+        fa:R05,
+        fa:R06,
+        fa:R07,
+        fa:R08,
+        fa:R09,
+        fa:R10,
+        fa:R11,
+        fa:R12,
+        fa:R13,
+        fa:R14,
+        fa:R15 ;
+    fa:respondidaPor fa:GV_1_1,
+        fa:MG_1_1 ;
+    fa:situacionActual "Matriz de 15 riesgos, hecha una vez" .
+
+fa:Obligacion03 a owl:NamedIndividual,
+        fa:ObligacionRegulatoria ;
+    rdfs:label "Gobernanza de datos y examen de sesgos (art. 10)"@es ;
+    fa:brecha "Grave" ;
+    fa:derivaDe fa:AIAct ;
+    fa:relacionadaConRiesgo fa:R01,
+        fa:R02,
+        fa:R06,
+        fa:R09,
+        fa:R11 ;
+    fa:respondidaPor fa:MS_2_11 ;
+    fa:situacionActual "Proxies de zona en producción; un error de calidad saca registros del análisis" .
+
+fa:Obligacion04 a owl:NamedIndividual,
+        fa:ObligacionRegulatoria ;
+    rdfs:label "Documentación técnica y registros (arts. 11 y 12)"@es ;
+    fa:brecha "Parcial" ;
+    fa:derivaDe fa:AIAct ;
+    fa:relacionadaConRiesgo fa:R03,
+        fa:R12 ;
+    fa:respondidaPor fa:MP_1_1,
+        fa:MP_2_2 ;
+    fa:situacionActual "Decisión y motivos se guardan 2 años (D17); no hay ficha de modelo" .
+
+fa:Obligacion05 a owl:NamedIndividual,
+        fa:ObligacionRegulatoria ;
+    rdfs:label "Transparencia y explicación de decisiones (arts. 13 y 86)"@es ;
+    fa:brecha "Grave" ;
+    fa:derivaDe fa:AIAct ;
+    fa:relacionadaConRiesgo fa:R03 ;
+    fa:respondidaPor fa:MS_2_9 ;
+    fa:situacionActual "Mensaje genérico en todos los rechazos" .
+
+fa:Obligacion06 a owl:NamedIndividual,
+        fa:ObligacionRegulatoria ;
+    rdfs:label "Supervisión humana (art. 14; art. 26 para quien despliega)"@es ;
+    fa:brecha "Grave" ;
+    fa:derivaDe fa:AIAct ;
+    fa:relacionadaConRiesgo fa:R04 ;
+    fa:respondidaPor fa:MG_4_1 ;
+    fa:situacionActual "Ninguna" .
+
+fa:Obligacion07 a owl:NamedIndividual,
+        fa:ObligacionRegulatoria ;
+    rdfs:label "Exactitud, robustez y ciberseguridad (art. 15)"@es ;
+    fa:brecha "Grave" ;
+    fa:derivaDe fa:AIAct ;
+    fa:relacionadaConRiesgo fa:R07,
+        fa:R08,
+        fa:R12 ;
+    fa:respondidaPor fa:GV_6_1,
+        fa:MS_2_4 ;
+    fa:situacionActual "Open Finance sin seudonimizar; sin monitoreo de deriva" .
+
+fa:Obligacion08 a owl:NamedIndividual,
+        fa:ObligacionRegulatoria ;
+    rdfs:label "Evaluación de impacto en derechos fundamentales (art. 27)"@es ;
+    fa:brecha "Grave" ;
+    fa:derivaDe fa:AIAct ;
+    fa:relacionadaConRiesgo fa:R01,
+        fa:R02,
+        fa:R03,
+        fa:R04,
+        fa:R05,
+        fa:R06,
+        fa:R14 ;
+    fa:respondidaPor fa:MP_5_1 ;
+    fa:situacionActual "No existe; tampoco la EIPD de la Ley 21.719" .
+
+fa:Obligacion09 a owl:NamedIndividual,
+        fa:ObligacionRegulatoria ;
+    rdfs:label "Gestión de calidad, conformidad y registro UE (arts. 17, 43 y 49)"@es ;
+    fa:brecha "Grave" ;
+    fa:derivaDe fa:AIAct ;
+    fa:respondidaPor fa:GV_2_1 ;
+    fa:situacionActual "No existe" .
+
+fa:Obligacion10 a owl:NamedIndividual,
+        fa:ObligacionRegulatoria ;
+    rdfs:label "Seguimiento poscomercialización e incidentes (arts. 72 y 73)"@es ;
+    fa:brecha "Grave" ;
+    fa:derivaDe fa:AIAct ;
+    fa:relacionadaConRiesgo fa:R12 ;
+    fa:respondidaPor fa:MG_2_4,
+        fa:MS_2_4 ;
+    fa:situacionActual "No existe" .
+
+fa:ObligacionLegal a owl:NamedIndividual,
+        fa:BaseDeLicitud ;
+    rdfs:label "Obligación legal"@es .
+
+fa:RiesgoDeJusticia a owl:Class ;
+    rdfs:label "Riesgo de justicia"@es ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( fa:Riesgo [ a owl:Restriction ;
+                        owl:hasValue fa:Justicia ;
+                        owl:onProperty fa:tensionaPrincipio ] ) ] .
+
+fa:RiesgoDePrivacidad a owl:Class ;
+    rdfs:label "Riesgo que vulnera la Ley 21.719"@es ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( fa:Riesgo [ a owl:Restriction ;
+                        owl:hasValue fa:Ley21719 ;
+                        owl:onProperty fa:vulneraNorma ] ) ] .
+
+fa:SolicitanteEdadInvalida a owl:Class ;
+    rdfs:label "Registro con edad fuera de rango (validez DAMA)"@es ;
+    rdfs:comment "Edad menor que 18 o mayor que 100: error de validez."@es ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( fa:Solicitante [ a owl:Class ;
+                        owl:unionOf ( [ a owl:Restriction ;
+                                    owl:onProperty fa:edad ;
+                                    owl:someValuesFrom [ a rdfs:Datatype ;
+                                            owl:onDatatype xsd:integer ;
+                                            owl:withRestrictions ( [ xsd:maxExclusive 18 ] ) ] ] [ a owl:Restriction ;
+                                    owl:onProperty fa:edad ;
+                                    owl:someValuesFrom [ a rdfs:Datatype ;
+                                            owl:onDatatype xsd:integer ;
+                                            owl:withRestrictions ( [ xsd:minExclusive 100 ] ) ] ] ) ] ) ] .
+
+fa:SolicitanteJoven a owl:Class ;
+    rdfs:label "Solicitante de 18 a 25 años"@es ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( fa:Solicitante [ a owl:Restriction ;
+                        owl:onProperty fa:edad ;
+                        owl:someValuesFrom [ a rdfs:Datatype ;
+                                owl:onDatatype xsd:integer ;
+                                owl:withRestrictions ( [ xsd:maxInclusive 25 ] ) ] ] ) ] .
+
+fa:SolicitanteMayor60 a owl:Class ;
+    rdfs:label "Solicitante de 60 años o más"@es ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( fa:Solicitante [ a owl:Restriction ;
+                        owl:onProperty fa:edad ;
+                        owl:someValuesFrom [ a rdfs:Datatype ;
+                                owl:onDatatype xsd:integer ;
+                                owl:withRestrictions ( [ xsd:minInclusive 60 ] ) ] ] ) ] .
+
+fa:SolicitantePctServiciosInvalido a owl:Class ;
+    rdfs:label "Registro con % de servicios fuera de 0-100 % (validez DAMA)"@es ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( fa:Solicitante [ a owl:Class ;
+                        owl:unionOf ( [ a owl:Restriction ;
+                                    owl:onProperty fa:pctServiciosAlDia ;
+                                    owl:someValuesFrom [ a rdfs:Datatype ;
+                                            owl:onDatatype xsd:decimal ;
+                                            owl:withRestrictions ( [ xsd:maxExclusive 0.0 ] ) ] ] [ a owl:Restriction ;
+                                    owl:onProperty fa:pctServiciosAlDia ;
+                                    owl:someValuesFrom [ a rdfs:Datatype ;
+                                            owl:onDatatype xsd:decimal ;
+                                            owl:withRestrictions ( [ xsd:minExclusive 1.0 ] ) ] ] ) ] ) ] .
+
+fa:SolicitantePeriferico a owl:Class ;
+    rdfs:label "Solicitante de comuna periférica"@es ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( fa:Solicitante [ a owl:Restriction ;
+                        owl:hasValue "Periférica" ;
+                        owl:onProperty fa:grupoZona ] ) ] .
+
+fa:SolicitanteSexoFueraDeDominio a owl:Class ;
+    rdfs:label "Registro con sexo fuera del dominio F/M (consistencia DAMA)"@es ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( fa:Solicitante [ a owl:Restriction ;
+                        owl:hasValue "Fem" ;
+                        owl:onProperty fa:sexo ] ) ] .
+
+fa:SolicitanteSinHistorial a owl:Class ;
+    rdfs:label "Solicitante sin historial en el buró (thin file)"@es ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( fa:Solicitante [ a owl:Restriction ;
+                        owl:hasValue 0 ;
+                        owl:onProperty fa:mesesHistorialBuro ] ) ] .
+
+fa:Solicitud_10 a owl:NamedIndividual,
+        fa:Solicitud ;
+    rdfs:label "S-0009 · fila 10"@es ;
+    fa:perteneceALote fa:LoteA2 ;
+    fa:presentadaPor fa:S_0009 ;
+    fa:tieneResultado fa:Ev_S_0009_v2_3,
+        fa:Ev_S_0009_v2_4 ;
+    fa:tieneZona fa:ZonaCentral ;
+    fa:zonaOriginal "Central" .
+
+fa:Solicitud_11 a owl:NamedIndividual,
+        fa:Solicitud ;
+    rdfs:label "S-0010 · fila 11"@es ;
+    fa:perteneceALote fa:LoteA2 ;
+    fa:presentadaPor fa:S_0010 ;
+    fa:tieneResultado fa:Ev_S_0010_v2_3,
+        fa:Ev_S_0010_v2_4 ;
+    fa:tieneZona fa:ZonaPeriferica ;
+    fa:zonaOriginal "Periférica" .
+
+fa:Solicitud_144 a owl:NamedIndividual,
+        fa:Solicitud ;
+    rdfs:label "S-0143 · fila 144"@es ;
+    fa:perteneceALote fa:LoteA2 ;
+    fa:presentadaPor fa:S_0143 ;
+    fa:tieneResultado fa:Ev_S_0143_v2_3,
+        fa:Ev_S_0143_v2_4 ;
+    fa:tieneZona fa:ZonaPeriferica ;
+    fa:zonaOriginal "Periférica" .
+
+fa:Solicitud_16 a owl:NamedIndividual,
+        fa:Solicitud ;
+    rdfs:label "S-0015 · fila 16"@es ;
+    fa:perteneceALote fa:LoteA2 ;
+    fa:presentadaPor fa:S_0015 ;
+    fa:tieneResultado fa:Ev_S_0015_v2_3,
+        fa:Ev_S_0015_v2_4 ;
+    fa:tieneZona fa:ZonaPeriferica ;
+    fa:zonaOriginal "Periférica" .
+
+fa:Solicitud_17 a owl:NamedIndividual,
+        fa:Solicitud ;
+    rdfs:label "S-0016 · fila 17"@es ;
+    fa:perteneceALote fa:LoteA2 ;
+    fa:presentadaPor fa:S_0016 ;
+    fa:tieneResultado fa:Ev_S_0016_v2_3,
+        fa:Ev_S_0016_v2_4 ;
+    fa:tieneZona fa:ZonaCentral ;
+    fa:zonaOriginal "Central" .
+
+fa:Solicitud_19 a owl:NamedIndividual,
+        fa:Solicitud ;
+    rdfs:label "S-0018 · fila 19"@es ;
+    fa:perteneceALote fa:LoteA2 ;
+    fa:presentadaPor fa:S_0018 ;
+    fa:tieneResultado fa:Ev_S_0018_v2_3,
+        fa:Ev_S_0018_v2_4 ;
+    fa:tieneZona fa:ZonaPeriferica ;
+    fa:zonaOriginal "Periférica" .
+
+fa:Solicitud_2 a owl:NamedIndividual,
+        fa:Solicitud ;
+    rdfs:label "S-0001 · fila 2"@es ;
+    fa:perteneceALote fa:LoteA2 ;
+    fa:presentadaPor fa:S_0001 ;
+    fa:tieneResultado fa:Ev_S_0001_v2_3,
+        fa:Ev_S_0001_v2_4 ;
+    fa:tieneZona fa:ZonaPeriferica ;
+    fa:zonaOriginal "Periférica" .
+
+fa:Solicitud_237 a owl:NamedIndividual,
+        fa:Solicitud ;
+    rdfs:label "S-0236 · fila 237"@es ;
+    fa:perteneceALote fa:LoteA2 ;
+    fa:presentadaPor fa:S_0236 ;
+    fa:tieneResultado fa:Ev_S_0236_v2_3,
+        fa:Ev_S_0236_v2_4 ;
+    fa:tieneZona fa:ZonaCentral ;
+    fa:zonaOriginal "Central" .
+
+fa:Solicitud_241 a owl:NamedIndividual,
+        fa:Solicitud ;
+    rdfs:label "S-0240 · fila 241"@es ;
+    fa:perteneceALote fa:LoteA2 ;
+    fa:presentadaPor fa:S_0240 ;
+    fa:tieneResultado fa:Ev_S_0240_v2_3,
+        fa:Ev_S_0240_v2_4 ;
+    fa:tieneZona fa:ZonaCentral ;
+    fa:zonaOriginal "Central" .
+
+fa:Solicitud_246 a owl:NamedIndividual,
+        fa:Solicitud ;
+    rdfs:label "S-0245 · fila 246"@es ;
+    fa:perteneceALote fa:LoteA2 ;
+    fa:presentadaPor fa:S_0245 ;
+    fa:tieneResultado fa:Ev_S_0245_v2_3,
+        fa:Ev_S_0245_v2_4 ;
+    fa:tieneZona fa:ZonaPeriferica ;
+    fa:zonaOriginal "Periférica" .
+
+fa:Solicitud_249 a owl:NamedIndividual,
+        fa:Solicitud ;
+    rdfs:label "S-0248 · fila 249"@es ;
+    fa:perteneceALote fa:LoteA2 ;
+    fa:presentadaPor fa:S_0248 ;
+    fa:tieneResultado fa:Ev_S_0248_v2_3,
+        fa:Ev_S_0248_v2_4 ;
+    fa:tieneZona fa:ZonaPeriferica ;
+    fa:zonaOriginal "Periférica" .
+
+fa:Solicitud_26 a owl:NamedIndividual,
+        fa:Solicitud ;
+    rdfs:label "S-0025 · fila 26"@es ;
+    fa:perteneceALote fa:LoteA2 ;
+    fa:presentadaPor fa:S_0025 ;
+    fa:tieneResultado fa:Ev_S_0025_v2_3,
+        fa:Ev_S_0025_v2_4 ;
+    fa:tieneZona fa:ZonaPeriferica ;
+    fa:zonaOriginal "Periférica" .
+
+fa:Solicitud_42 a owl:NamedIndividual,
+        fa:Solicitud ;
+    rdfs:label "S-0041 · fila 42"@es ;
+    fa:perteneceALote fa:LoteA2 ;
+    fa:presentadaPor fa:S_0041 ;
+    fa:tieneResultado fa:Ev_S_0041_v2_3,
+        fa:Ev_S_0041_v2_4 ;
+    fa:tieneZona fa:ZonaPeriferica ;
+    fa:zonaOriginal "Periférica" .
+
+fa:Solicitud_468 a owl:NamedIndividual,
+        fa:Solicitud ;
+    rdfs:label "S-0467 · fila 468"@es ;
+    fa:perteneceALote fa:LoteA2 ;
+    fa:presentadaPor fa:S_0467 ;
+    fa:tieneResultado fa:Ev_S_0467_v2_3,
+        fa:Ev_S_0467_v2_4 ;
+    fa:tieneZona fa:ZonaCentral ;
+    fa:zonaOriginal "Central" .
+
+fa:Solicitud_489 a owl:NamedIndividual,
+        fa:Solicitud ;
+    rdfs:label "S-0488 · fila 489"@es ;
+    fa:perteneceALote fa:LoteA2 ;
+    fa:presentadaPor fa:S_0488 ;
+    fa:tieneResultado fa:Ev_S_0488_v2_3,
+        fa:Ev_S_0488_v2_4 ;
+    fa:tieneZona fa:ZonaCentral ;
+    fa:zonaOriginal "Central " .
+
+fa:Solicitud_5 a owl:NamedIndividual,
+        fa:Solicitud ;
+    rdfs:label "S-0004 · fila 5"@es ;
+    fa:perteneceALote fa:LoteA2 ;
+    fa:presentadaPor fa:S_0004 ;
+    fa:tieneResultado fa:Ev_S_0004_v2_3,
+        fa:Ev_S_0004_v2_4 ;
+    fa:tieneZona fa:ZonaCentral ;
+    fa:zonaOriginal "Central" .
+
+fa:Solicitud_514 a owl:NamedIndividual,
+        fa:Solicitud ;
+    rdfs:label "S-0513 · fila 514"@es ;
+    fa:perteneceALote fa:LoteA2 ;
+    fa:presentadaPor fa:S_0513 ;
+    fa:requiereRevisionDe fa:FinScore_v2_3 ;
+    fa:tieneResultado fa:Ev_S_0513_v2_4 ;
+    fa:tieneZona fa:ZonaPeriferica ;
+    fa:zonaOriginal "Periférica" .
+
+fa:Solicitud_532 a owl:NamedIndividual,
+        fa:Solicitud ;
+    rdfs:label "S-0531 · fila 532"@es ;
+    fa:perteneceALote fa:LoteA2 ;
+    fa:presentadaPor fa:S_0531 ;
+    fa:tieneResultado fa:Ev_S_0531_v2_3,
+        fa:Ev_S_0531_v2_4 ;
+    fa:tieneZona fa:ZonaCentral ;
+    fa:zonaOriginal "Central" .
+
+fa:Solicitud_573 a owl:NamedIndividual,
+        fa:Solicitud ;
+    rdfs:label "S-0572 · fila 573"@es ;
+    fa:perteneceALote fa:LoteA2 ;
+    fa:presentadaPor fa:S_0572 ;
+    fa:tieneResultado fa:Ev_S_0572_v2_3,
+        fa:Ev_S_0572_v2_4 ;
+    fa:tieneZona fa:ZonaPeriferica ;
+    fa:zonaOriginal "Periferica" .
+
+fa:Solicitud_6 a owl:NamedIndividual,
+        fa:Solicitud ;
+    rdfs:label "S-0005 · fila 6"@es ;
+    fa:perteneceALote fa:LoteA2 ;
+    fa:presentadaPor fa:S_0005 ;
+    fa:tieneResultado fa:Ev_S_0005_v2_3,
+        fa:Ev_S_0005_v2_4 ;
+    fa:tieneZona fa:ZonaCentral ;
+    fa:zonaOriginal "Central" .
+
+fa:Solicitud_62 a owl:NamedIndividual,
+        fa:Solicitud ;
+    rdfs:label "S-0061 · fila 62"@es ;
+    fa:perteneceALote fa:LoteA2 ;
+    fa:presentadaPor fa:S_0061 ;
+    fa:tieneResultado fa:Ev_S_0061_v2_3,
+        fa:Ev_S_0061_v2_4 ;
+    fa:tieneZona fa:ZonaCentral ;
+    fa:zonaOriginal "Central" .
+
+fa:Solicitud_65 a owl:NamedIndividual,
+        fa:Solicitud ;
+    rdfs:label "S-0064 · fila 65"@es ;
+    fa:perteneceALote fa:LoteA2 ;
+    fa:presentadaPor fa:S_0064 ;
+    fa:tieneResultado fa:Ev_S_0064_v2_3,
+        fa:Ev_S_0064_v2_4 ;
+    fa:tieneZona fa:ZonaPeriferica ;
+    fa:zonaOriginal "Periférica" .
+
+fa:Solicitud_678 a owl:NamedIndividual,
+        fa:Solicitud ;
+    rdfs:label "S-0677 · fila 678"@es ;
+    fa:perteneceALote fa:LoteA2 ;
+    fa:presentadaPor fa:S_0677 ;
+    fa:requiereRevisionDe fa:FinScore_v2_3 ;
+    fa:tieneResultado fa:Ev_S_0677_v2_4 ;
+    fa:tieneZona fa:ZonaCentral ;
+    fa:zonaOriginal "Central" .
+
+fa:Solicitud_7 a owl:NamedIndividual,
+        fa:Solicitud ;
+    rdfs:label "S-0006 · fila 7"@es ;
+    fa:perteneceALote fa:LoteA2 ;
+    fa:presentadaPor fa:S_0006 ;
+    fa:tieneResultado fa:Ev_S_0006_v2_3,
+        fa:Ev_S_0006_v2_4 ;
+    fa:tieneZona fa:ZonaCentral ;
+    fa:zonaOriginal "Central" .
+
+fa:Solicitud_71 a owl:NamedIndividual,
+        fa:Solicitud ;
+    rdfs:label "S-0070 · fila 71"@es ;
+    fa:perteneceALote fa:LoteA2 ;
+    fa:presentadaPor fa:S_0070 ;
+    fa:tieneResultado fa:Ev_S_0070_v2_3,
+        fa:Ev_S_0070_v2_4 ;
+    fa:tieneZona fa:ZonaPeriferica ;
+    fa:zonaOriginal "Periférica" .
+
+fa:Solicitud_8 a owl:NamedIndividual,
+        fa:Solicitud ;
+    rdfs:label "S-0007 · fila 8"@es ;
+    fa:perteneceALote fa:LoteA2 ;
+    fa:presentadaPor fa:S_0007 ;
+    fa:tieneResultado fa:Ev_S_0007_v2_3,
+        fa:Ev_S_0007_v2_4 ;
+    fa:tieneZona fa:ZonaPeriferica ;
+    fa:zonaOriginal "Periférica" .
+
+fa:Solicitud_9 a owl:NamedIndividual,
+        fa:Solicitud ;
+    rdfs:label "S-0008 · fila 9"@es ;
+    fa:perteneceALote fa:LoteA2 ;
+    fa:presentadaPor fa:S_0008 ;
+    fa:tieneResultado fa:Ev_S_0008_v2_3,
+        fa:Ev_S_0008_v2_4 ;
+    fa:tieneZona fa:ZonaCentral ;
+    fa:zonaOriginal "Central" .
+
+fa:Solicitud_977 a owl:NamedIndividual,
+        fa:Solicitud ;
+    rdfs:label "S-0976 · fila 977"@es ;
+    fa:perteneceALote fa:LoteA2 ;
+    fa:presentadaPor fa:S_0976 ;
+    fa:tieneResultado fa:Ev_S_0976_v2_3,
+        fa:Ev_S_0976_v2_4 ;
+    fa:tieneZona fa:ZonaPeriferica ;
+    fa:zonaOriginal "Periferica" .
+
+fa:UsoInferencia a owl:NamedIndividual,
+        fa:UsoDelDato ;
+    rdfs:label "Inferencia"@es .
+
+fa:VersionBloqueada a owl:Class ;
+    rdfs:label "Versión bloqueada para producción"@es ;
+    rdfs:comment "Versión con al menos un resultado de equidad bajo 0,80."@es ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( fa:VersionModelo [ a owl:Restriction ;
+                        owl:onProperty fa:tieneResultadoEquidad ;
+                        owl:someValuesFrom fa:ResultadoBajoRegla80 ] ) ] .
+
+fa:accion a owl:DatatypeProperty ;
+    rdfs:label "acción en FinAndes"@es ;
+    rdfs:domain fa:SubcategoriaNIST ;
+    rdfs:range xsd:string .
+
+fa:afectaA a owl:ObjectProperty ;
+    rdfs:label "afecta a"@es ;
+    rdfs:domain fa:Riesgo ;
+    rdfs:range fa:GrupoDePersonas .
+
+fa:afectaDato a owl:ObjectProperty ;
+    rdfs:label "afecta al dato"@es ;
+    rdfs:domain fa:Acceso ;
+    rdfs:range fa:Dato ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+fa:afectadosTexto a owl:DatatypeProperty ;
+    rdfs:label "afectados («a…»)"@es ;
+    rdfs:domain fa:Riesgo ;
+    rdfs:range xsd:string .
+
+fa:aplicaPolitica a owl:ObjectProperty ;
+    rdfs:label "aplica la política"@es ;
+    rdfs:domain fa:SistemaIA ;
+    rdfs:range fa:Politica ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+fa:automatizacion a owl:DatatypeProperty ;
+    rdfs:label "automatización"@es ;
+    rdfs:domain fa:Politica ;
+    rdfs:range xsd:string .
+
+fa:brecha a owl:DatatypeProperty ;
+    rdfs:label "brecha"@es ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( fa:SubcategoriaNIST fa:ObligacionRegulatoria ) ] ;
+    rdfs:range xsd:string .
+
+fa:causa a owl:DatatypeProperty ;
+    rdfs:label "causa («Debido a…»)"@es ;
+    rdfs:domain fa:Riesgo ;
+    rdfs:range xsd:string .
+
+fa:clasificacionFinScore a owl:DatatypeProperty ;
+    rdfs:label "clasificación de FinScore"@es ;
+    rdfs:domain fa:Norma ;
+    rdfs:range xsd:string .
+
+fa:clasificadoComo a owl:ObjectProperty ;
+    rdfs:label "clasificado como"@es ;
+    rdfs:domain fa:SistemaIA ;
+    rdfs:range fa:ClasificacionDeRiesgo .
+
+fa:comuna a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "comuna"@es ;
+    rdfs:domain fa:Solicitante ;
+    rdfs:range xsd:string .
+
+fa:conFinalidad a owl:ObjectProperty ;
+    rdfs:label "finalidad del acceso"@es ;
+    rdfs:domain fa:Acceso ;
+    rdfs:range fa:Finalidad .
+
+fa:consecuencia a owl:DatatypeProperty ;
+    rdfs:label "consecuencia («lo que provocaría…»)"@es ;
+    rdfs:domain fa:Riesgo ;
+    rdfs:range xsd:string .
+
+fa:cuadrante a owl:DatatypeProperty ;
+    rdfs:label "cuadrante"@es ;
+    rdfs:domain fa:ParteInteresada ;
+    rdfs:range xsd:string .
+
+fa:cubiertoPorPolitica a owl:ObjectProperty ;
+    rdfs:label "cubierto por política"@es ;
+    rdfs:domain fa:Riesgo ;
+    rdfs:range fa:Politica ;
+    owl:inverseOf fa:cubreRiesgo .
+
+fa:cumpleRolDAMA a owl:ObjectProperty ;
+    rdfs:label "cumple rol DAMA"@es ;
+    rdfs:domain fa:ActorInterno ;
+    rdfs:range fa:RolDAMA .
+
+fa:decideSobreVersion a owl:ObjectProperty ;
+    rdfs:label "decide sobre la versión"@es ;
+    rdfs:domain fa:DecisionDespliegue ;
+    rdfs:range fa:VersionModelo ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+fa:derivaDe a owl:ObjectProperty ;
+    rdfs:label "deriva de"@es ;
+    rdfs:domain fa:ObligacionRegulatoria ;
+    rdfs:range fa:Norma .
+
+fa:descripcion a owl:DatatypeProperty ;
+    rdfs:label "descripción"@es ;
+    rdfs:domain owl:Thing ;
+    rdfs:range xsd:string .
+
+fa:efecto a owl:DatatypeProperty ;
+    rdfs:label "efecto para FinAndes"@es ;
+    rdfs:domain fa:HitoRegulatorio ;
+    rdfs:range xsd:string .
+
+fa:ejecuta a owl:ObjectProperty ;
+    rdfs:label "ejecuta (R)"@es ;
+    rdfs:domain fa:DecisionCritica ;
+    rdfs:range fa:Agente .
+
+fa:ejercidoPor a owl:ObjectProperty ;
+    rdfs:label "acceso ejercido por"@es ;
+    rdfs:domain fa:Acceso ;
+    rdfs:range fa:Agente .
+
+fa:enVersion a owl:ObjectProperty ;
+    rdfs:label "en versión"@es ;
+    rdfs:domain fa:ResultadoEquidad ;
+    rdfs:range fa:VersionModelo ;
+    rdfs:subPropertyOf fa:evaluaVersion ;
+    owl:inverseOf fa:tieneResultadoEquidad .
+
+fa:equivalenteHomeCredit a owl:DatatypeProperty ;
+    rdfs:label "equivalente en Home Credit"@es ;
+    rdfs:domain fa:Dato ;
+    rdfs:range xsd:string .
+
+fa:estabilidadGeo a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "estabilidad de geolocalización"@es ;
+    rdfs:domain fa:Solicitante ;
+    rdfs:range xsd:decimal .
+
+fa:estableceControl a owl:ObjectProperty ;
+    rdfs:label "establece el control"@es ;
+    rdfs:domain fa:Politica ;
+    rdfs:range fa:Control ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+fa:estadoActual a owl:DatatypeProperty ;
+    rdfs:label "estado actual"@es ;
+    rdfs:domain fa:SubcategoriaNIST ;
+    rdfs:range xsd:string .
+
+fa:estadoCumplimiento a owl:DatatypeProperty ;
+    rdfs:label "estado de cumplimiento"@es ;
+    rdfs:domain fa:Medicion ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+fa:estadoDespliegue a owl:DatatypeProperty ;
+    rdfs:label "estado de despliegue"@es ;
+    rdfs:comment "Registra la decisión de despliegue. La comparación entre el valor observado y el umbral se realiza por separado."@es ;
+    rdfs:domain fa:DecisionDespliegue ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+fa:estadoObjetivo a owl:DatatypeProperty ;
+    rdfs:label "estado objetivo"@es ;
+    rdfs:domain fa:SubcategoriaNIST ;
+    rdfs:range xsd:string .
+
+fa:estadoVersion a owl:DatatypeProperty ;
+    rdfs:label "estado de la versión"@es ;
+    rdfs:domain fa:VersionModelo ;
+    rdfs:range xsd:string .
+
+fa:estrategiaRelacion a owl:DatatypeProperty ;
+    rdfs:label "estrategia de relación"@es ;
+    rdfs:domain fa:ParteInteresada ;
+    rdfs:range xsd:string .
+
+fa:evento a owl:DatatypeProperty ;
+    rdfs:label "evento («podría ocurrir que…»)"@es ;
+    rdfs:domain fa:Riesgo ;
+    rdfs:range xsd:string .
+
+fa:evidencia a owl:DatatypeProperty ;
+    rdfs:label "evidencia"@es ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( fa:Control fa:Politica fa:DecisionCritica fa:SubcategoriaNIST ) ] ;
+    rdfs:range xsd:string .
+
+fa:fecha a owl:DatatypeProperty ;
+    rdfs:label "fecha"@es ;
+    rdfs:domain fa:HitoRegulatorio ;
+    rdfs:range xsd:dateTime .
+
+fa:fechaEvaluacion a owl:DatatypeProperty ;
+    rdfs:label "fecha de evaluación"@es ;
+    rdfs:domain fa:Medicion ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+fa:fechaObjetivo a owl:DatatypeProperty ;
+    rdfs:label "fecha objetivo"@es ;
+    rdfs:domain fa:SubcategoriaNIST ;
+    rdfs:range xsd:dateTime .
+
+fa:fechaRevision a owl:DatatypeProperty ;
+    rdfs:label "fecha de revisión"@es ;
+    rdfs:domain fa:Revision ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+fa:filaOrigen a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "fila de origen en la planilla"@es ;
+    rdfs:domain fa:Solicitante ;
+    rdfs:range xsd:integer .
+
+fa:frecuencia a owl:DatatypeProperty ;
+    rdfs:label "frecuencia"@es ;
+    rdfs:domain fa:Politica ;
+    rdfs:range xsd:string .
+
+fa:frenteA a owl:ObjectProperty ;
+    rdfs:label "frente a grupo de referencia"@es ;
+    rdfs:domain fa:ResultadoEquidad ;
+    rdfs:range fa:GrupoDePersonas .
+
+fa:gamaTelefono a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "gama del teléfono"@es ;
+    rdfs:domain fa:Solicitante ;
+    rdfs:range xsd:string .
+
+fa:generaEvidencia a owl:ObjectProperty ;
+    rdfs:label "genera evidencia"@es ;
+    rdfs:domain fa:Control ;
+    rdfs:range fa:Evidencia ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+fa:idOriginal a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "ID original del registro"@es ;
+    rdfs:comment "ID tal como viene en la planilla. Puede repetirse: hay IDs duplicados inyectados a propósito."@es ;
+    rdfs:domain fa:Solicitante ;
+    rdfs:range xsd:string .
+
+fa:identificador a owl:DatatypeProperty ;
+    rdfs:label "identificador"@es ;
+    rdfs:domain owl:Thing ;
+    rdfs:range xsd:string .
+
+fa:impacto a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "impacto (I)"@es ;
+    rdfs:domain fa:Riesgo ;
+    rdfs:range xsd:integer .
+
+fa:impago12m a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "impago a 12 meses"@es ;
+    rdfs:domain fa:Solicitante ;
+    rdfs:range xsd:boolean .
+
+fa:indicador a owl:DatatypeProperty ;
+    rdfs:label "indicador"@es ;
+    rdfs:domain fa:Politica ;
+    rdfs:range xsd:string .
+
+fa:influencia a owl:DatatypeProperty ;
+    rdfs:label "influencia"@es ;
+    rdfs:domain fa:ParteInteresada ;
+    rdfs:range xsd:string .
+
+fa:ingresoMensualCLP a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "ingreso mensual (CLP)"@es ;
+    rdfs:domain fa:Solicitante ;
+    rdfs:range xsd:integer .
+
+fa:integra a owl:ObjectProperty ;
+    rdfs:label "integra"@es ;
+    rdfs:domain fa:ActorInterno ;
+    rdfs:range fa:OrganoColegiado .
+
+fa:interes a owl:DatatypeProperty ;
+    rdfs:label "interés"@es ;
+    rdfs:domain fa:ParteInteresada ;
+    rdfs:range xsd:string .
+
+fa:involucraA a owl:ObjectProperty ;
+    rdfs:label "involucra a"@es ;
+    rdfs:domain fa:Dilema ;
+    rdfs:range fa:Agente .
+
+fa:metricaUmbral a owl:DatatypeProperty ;
+    rdfs:label "métrica y umbral"@es ;
+    rdfs:domain fa:SubcategoriaNIST ;
+    rdfs:range xsd:string .
+
+fa:mideIndicador a owl:ObjectProperty ;
+    rdfs:label "mide el indicador"@es ;
+    rdfs:domain fa:Medicion ;
+    rdfs:range fa:Indicador ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+fa:midePara a owl:ObjectProperty ;
+    rdfs:label "mide para grupo"@es ;
+    rdfs:domain fa:ResultadoEquidad ;
+    rdfs:range fa:GrupoDePersonas .
+
+fa:montoMaximoUF a owl:DatatypeProperty ;
+    rdfs:label "monto máximo (UF)"@es ;
+    rdfs:domain fa:Organizacion ;
+    rdfs:range xsd:decimal .
+
+fa:montoMinimoUF a owl:DatatypeProperty ;
+    rdfs:label "monto mínimo (UF)"@es ;
+    rdfs:domain fa:Organizacion ;
+    rdfs:range xsd:decimal .
+
+fa:montoUF a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "monto solicitado (UF)"@es ;
+    rdfs:domain fa:Solicitante ;
+    rdfs:range xsd:decimal .
+
+fa:nacionalidad a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "nacionalidad"@es ;
+    rdfs:domain fa:Solicitante ;
+    rdfs:range xsd:string .
+
+fa:nivelAutonomia a owl:DatatypeProperty ;
+    rdfs:label "nivel de autonomía"@es ;
+    rdfs:domain fa:SistemaIA ;
+    rdfs:range xsd:string .
+
+fa:nivelModeloHibrido a owl:DatatypeProperty ;
+    rdfs:label "nivel en el modelo híbrido"@es ;
+    rdfs:domain fa:ActorInterno ;
+    rdfs:range xsd:string .
+
+fa:nombre a owl:DatatypeProperty ;
+    rdfs:label "nombre"@es ;
+    rdfs:domain owl:Thing ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+fa:numeroClientes a owl:DatatypeProperty ;
+    rdfs:label "número de clientes"@es ;
+    rdfs:domain fa:Organizacion ;
+    rdfs:range xsd:integer .
+
+fa:numeroVariables a owl:DatatypeProperty ;
+    rdfs:label "número de variables"@es ;
+    rdfs:domain fa:SistemaIA ;
+    rdfs:range xsd:integer .
+
+fa:numeroVersion a owl:DatatypeProperty ;
+    rdfs:label "número de versión"@es ;
+    rdfs:domain fa:VersionModelo ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+fa:objetivo a owl:DatatypeProperty ;
+    rdfs:label "objetivo"@es ;
+    rdfs:domain fa:SistemaIA ;
+    rdfs:range xsd:string .
+
+fa:obligaHoy a owl:DatatypeProperty ;
+    rdfs:label "¿obliga hoy a FinAndes?"@es ;
+    rdfs:domain fa:Norma ;
+    rdfs:range xsd:boolean .
+
+fa:opcionA a owl:DatatypeProperty ;
+    rdfs:label "opción A"@es ;
+    rdfs:domain fa:Dilema ;
+    rdfs:range xsd:string .
+
+fa:opcionB a owl:DatatypeProperty ;
+    rdfs:label "opción B"@es ;
+    rdfs:domain fa:Dilema ;
+    rdfs:range xsd:string .
+
+fa:operaSistema a owl:ObjectProperty ;
+    rdfs:label "opera sistema"@es ;
+    rdfs:domain fa:Organizacion ;
+    rdfs:range fa:SistemaIA .
+
+fa:permiteUso a owl:ObjectProperty ;
+    rdfs:label "finalidad prevista del dato"@es ;
+    rdfs:domain fa:Dato ;
+    rdfs:range fa:Finalidad .
+
+fa:perteneceAGrupo a owl:ObjectProperty ;
+    rdfs:label "pertenece a grupo"@es ;
+    rdfs:domain fa:Solicitante ;
+    rdfs:range fa:GrupoDePersonas .
+
+fa:perteneceALote a owl:ObjectProperty ;
+    rdfs:label "pertenece al lote"@es ;
+    rdfs:domain fa:Solicitud ;
+    rdfs:range fa:Lote ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+fa:posibleProxy a owl:DatatypeProperty ;
+    rdfs:label "¿posible proxy?"@es ;
+    rdfs:comment "Sí, No o Revisar."@es ;
+    rdfs:domain fa:Dato ;
+    rdfs:range xsd:string .
+
+fa:postergaA a owl:ObjectProperty ;
+    rdfs:label "posterga a"@es ;
+    rdfs:domain fa:Norma ;
+    rdfs:range fa:Norma .
+
+fa:postura a owl:DatatypeProperty ;
+    rdfs:label "postura del grupo"@es ;
+    rdfs:domain fa:Dilema ;
+    rdfs:range xsd:string .
+
+fa:pregunta a owl:DatatypeProperty ;
+    rdfs:label "pregunta"@es ;
+    rdfs:domain fa:Dilema ;
+    rdfs:range xsd:string .
+
+fa:presentadaPor a owl:ObjectProperty ;
+    rdfs:label "presentada por"@es ;
+    rdfs:domain fa:Solicitud ;
+    rdfs:range fa:Solicitante .
+
+fa:probabilidad a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "probabilidad (P)"@es ;
+    rdfs:domain fa:Riesgo ;
+    rdfs:range xsd:integer .
+
+fa:provieneDe a owl:ObjectProperty ;
+    rdfs:label "proviene de"@es ;
+    rdfs:domain fa:Dato ;
+    rdfs:range fa:FuenteDeDatos .
+
+fa:puntaje a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "puntaje (0-1.000)"@es ;
+    rdfs:domain fa:Evaluacion ;
+    rdfs:range xsd:integer .
+
+fa:queLeImporta a owl:DatatypeProperty ;
+    rdfs:label "qué le importa o arriesga"@es ;
+    rdfs:domain fa:ParteInteresada ;
+    rdfs:range xsd:string .
+
+fa:redaccionCompleta a owl:DatatypeProperty ;
+    rdfs:label "redacción completa"@es ;
+    rdfs:domain fa:Riesgo ;
+    rdfs:range xsd:string .
+
+fa:relacionadaConRiesgo a owl:ObjectProperty ;
+    rdfs:label "relacionada con riesgo"@es ;
+    rdfs:domain fa:ObligacionRegulatoria ;
+    rdfs:range fa:Riesgo .
+
+fa:requiereRevisionDe a owl:ObjectProperty ;
+    rdfs:label "decisión ausente que requiere revisión"@es ;
+    rdfs:domain fa:Solicitud ;
+    rdfs:range fa:VersionModelo .
+
+fa:requiereSoporte a owl:ObjectProperty ;
+    rdfs:label "requiere soporte documental"@es ;
+    rdfs:domain fa:DecisionCritica ;
+    rdfs:range fa:Evidencia ;
+    rdfs:subPropertyOf fa:requiereEvidencia .
+
+fa:respondidaPor a owl:ObjectProperty ;
+    rdfs:label "respondida por"@es ;
+    rdfs:domain fa:ObligacionRegulatoria ;
+    rdfs:range fa:SubcategoriaNIST .
+
+fa:responsableTexto a owl:DatatypeProperty ;
+    rdfs:label "responsable (texto original)"@es ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( fa:Control fa:Politica fa:SubcategoriaNIST ) ] ;
+    rdfs:range xsd:string .
+
+fa:resultadoEsperado a owl:DatatypeProperty ;
+    rdfs:label "resultado esperado (NIST)"@es ;
+    rdfs:domain fa:SubcategoriaNIST ;
+    rdfs:range xsd:string .
+
+fa:retencion a owl:DatatypeProperty ;
+    rdfs:label "retención y observaciones"@es ;
+    rdfs:domain fa:Dato ;
+    rdfs:range xsd:string .
+
+fa:revisaSolicitud a owl:ObjectProperty ;
+    rdfs:label "revisa la solicitud"@es ;
+    rdfs:domain fa:RevisionHumana ;
+    rdfs:range fa:Solicitud ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+fa:seAbordaEn a owl:ObjectProperty ;
+    rdfs:label "se aborda en (NIST)"@es ;
+    rdfs:domain fa:Riesgo ;
+    rdfs:range fa:SubcategoriaNIST ;
+    owl:inverseOf fa:abordaRiesgo .
+
+fa:seConsultaA a owl:ObjectProperty ;
+    rdfs:label "se consulta a (C)"@es ;
+    rdfs:domain fa:DecisionCritica ;
+    rdfs:range fa:Agente .
+
+fa:seInformaA a owl:ObjectProperty ;
+    rdfs:label "se informa a (I)"@es ;
+    rdfs:domain fa:DecisionCritica ;
+    rdfs:range fa:Agente .
+
+fa:seSustentaEn a owl:ObjectProperty ;
+    rdfs:label "se sustenta en"@es ;
+    rdfs:domain fa:Medicion ;
+    rdfs:range fa:Evidencia .
+
+fa:serefiereA a owl:ObjectProperty ;
+    rdfs:label "se refiere a norma"@es ;
+    rdfs:domain fa:HitoRegulatorio ;
+    rdfs:range fa:Norma .
+
+fa:situacionActual a owl:DatatypeProperty ;
+    rdfs:label "situación actual"@es ;
+    rdfs:domain fa:ObligacionRegulatoria ;
+    rdfs:range xsd:string .
+
+fa:solicitudesMes a owl:DatatypeProperty ;
+    rdfs:label "solicitudes al mes"@es ;
+    rdfs:domain fa:Organizacion ;
+    rdfs:range xsd:integer .
+
+fa:surgeDeDilema a owl:ObjectProperty ;
+    rdfs:label "surge del dilema"@es ;
+    rdfs:domain fa:Riesgo ;
+    rdfs:range fa:Dilema ;
+    owl:inverseOf fa:generaRiesgo .
+
+fa:tasaAprobacion a owl:DatatypeProperty ;
+    rdfs:label "tasa de aprobación global"@es ;
+    rdfs:domain fa:VersionModelo ;
+    rdfs:range xsd:decimal .
+
+fa:tasaGrupo a owl:DatatypeProperty ;
+    rdfs:label "tasa de aprobación del grupo"@es ;
+    rdfs:domain fa:ResultadoEquidad ;
+    rdfs:range xsd:decimal .
+
+fa:tasaReferencia a owl:DatatypeProperty ;
+    rdfs:label "tasa de aprobación de referencia"@es ;
+    rdfs:domain fa:ResultadoEquidad ;
+    rdfs:range xsd:decimal .
+
+fa:tecnica a owl:DatatypeProperty ;
+    rdfs:label "técnica"@es ;
+    rdfs:domain fa:SistemaIA ;
+    rdfs:range xsd:string .
+
+fa:tiempoLlenadoMin a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "tiempo de llenado (min)"@es ;
+    rdfs:domain fa:Solicitante ;
+    rdfs:range xsd:decimal .
+
+fa:tieneClasificacion a owl:ObjectProperty ;
+    rdfs:label "tiene clasificación (inventario)"@es ;
+    rdfs:domain fa:Dato ;
+    rdfs:range fa:CategoriaInventario .
+
+fa:tieneEvaluacion a owl:ObjectProperty ;
+    rdfs:label "tiene evaluación"@es ;
+    rdfs:domain fa:Solicitante ;
+    rdfs:range fa:Evaluacion ;
+    owl:inverseOf fa:evaluaA .
+
+fa:tieneFinalidad a owl:ObjectProperty ;
+    rdfs:label "tiene finalidad"@es ;
+    rdfs:domain fa:Fuente ;
+    rdfs:range fa:Finalidad ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+fa:tieneMedicion a owl:ObjectProperty ;
+    rdfs:label "tiene medición"@es ;
+    rdfs:domain fa:VersionModelo ;
+    rdfs:range fa:Medicion ;
+    rdfs:subPropertyOf owl:topObjectProperty ;
+    owl:inverseOf fa:evaluaVersion .
+
+fa:tieneResultado a owl:ObjectProperty ;
+    rdfs:label "tiene resultado"@es ;
+    rdfs:domain fa:Solicitud ;
+    rdfs:range fa:ResultadoVersion ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+fa:tieneRevision a owl:ObjectProperty ;
+    rdfs:label "tiene revisión de calidad"@es ;
+    rdfs:domain fa:Lote ;
+    rdfs:range fa:RevisionCalidad ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+fa:tieneUso a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "tiene uso"@es ;
+    rdfs:domain fa:Dato ;
+    rdfs:range fa:UsoDelDato .
+
+fa:tieneVersion a owl:ObjectProperty ;
+    rdfs:label "tiene versión"@es ;
+    rdfs:domain fa:SistemaIA ;
+    rdfs:range fa:VersionModelo ;
+    rdfs:subPropertyOf owl:topObjectProperty ;
+    owl:inverseOf fa:esVersionDe .
+
+fa:tieneZona a owl:ObjectProperty ;
+    rdfs:label "tiene zona"@es ;
+    rdfs:comment "Vincula la solicitud con la zona normalizada que se usa en el análisis de equidad."@es ;
+    rdfs:domain fa:Solicitud ;
+    rdfs:range fa:Zona ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+fa:tipoIngreso a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "tipo de ingreso"@es ;
+    rdfs:domain fa:Solicitante ;
+    rdfs:range xsd:string .
+
+fa:titularDatos a owl:DatatypeProperty ;
+    rdfs:label "titular de los datos"@es ;
+    rdfs:domain fa:Dato ;
+    rdfs:range xsd:string .
+
+fa:umbral a owl:DatatypeProperty ;
+    rdfs:label "umbral"@es ;
+    rdfs:domain fa:Politica ;
+    rdfs:range xsd:string .
+
+fa:umbralMaximo a owl:DatatypeProperty ;
+    rdfs:label "umbral máximo"@es ;
+    rdfs:domain fa:Indicador ;
+    rdfs:range xsd:decimal ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+fa:umbralMinimo a owl:DatatypeProperty ;
+    rdfs:label "umbral mínimo"@es ;
+    rdfs:domain fa:Indicador ;
+    rdfs:range xsd:decimal ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+fa:unidadMedida a owl:DatatypeProperty ;
+    rdfs:label "unidad de medida"@es ;
+    rdfs:domain fa:Indicador ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+fa:usaComoEntrada a owl:ObjectProperty ;
+    rdfs:label "usa como entrada"@es ;
+    rdfs:domain fa:VersionModelo ;
+    rdfs:range fa:Dato ;
+    rdfs:subPropertyOf fa:utilizaDato ;
+    owl:inverseOf fa:esEntradaDe .
+
+fa:usaComoEtiqueta a owl:ObjectProperty ;
+    rdfs:label "usa como etiqueta"@es ;
+    rdfs:domain fa:VersionModelo ;
+    rdfs:range fa:Dato .
+
+fa:usaDato a owl:ObjectProperty ;
+    rdfs:label "usa dato"@es ;
+    rdfs:comment "Dato que origina el riesgo."@es ;
+    rdfs:domain fa:Riesgo ;
+    rdfs:range fa:Dato .
+
+fa:valorActual a owl:DatatypeProperty ;
+    rdfs:label "valor actual"@es ;
+    rdfs:domain fa:SubcategoriaNIST ;
+    rdfs:range xsd:string .
+
+fa:valorMedido a owl:DatatypeProperty ;
+    rdfs:label "valor medido"@es ;
+    rdfs:domain fa:Medicion ;
+    rdfs:range xsd:decimal ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+fa:vigencia a owl:DatatypeProperty ;
+    rdfs:label "vigencia"@es ;
+    rdfs:domain fa:Norma ;
+    rdfs:range xsd:dateTime .
+
+fa:zonaOriginal a owl:DatatypeProperty ;
+    rdfs:label "zona original"@es ;
+    rdfs:comment "Texto recibido antes de normalizar la zona de la solicitud. Se conserva para investigar errores de calidad."@es ;
+    rdfs:domain fa:Solicitud ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+fa:Acta a owl:Class ;
+    rdfs:label "Acta"@es ;
+    rdfs:subClassOf fa:Evidencia .
+
+fa:AltoRiesgoAIAct a owl:NamedIndividual,
+        fa:ClasificacionDeRiesgo ;
+    rdfs:label "Alto riesgo (AI Act, Anexo III 5.b)"@es .
+
+fa:CMF a owl:NamedIndividual,
+        fa:OrganismoRegulador,
+        fa:Regulador ;
+    rdfs:label "Comisión para el Mercado Financiero (CMF)"@es ;
+    fa:queLeImporta "Supervisión Fintec y Open Finance" .
+
+fa:C_R04 a owl:NamedIndividual,
+        fa:ControlPreventivo ;
+    rdfs:label "Control de R04"@es ;
+    fa:descripcion "Revisión humana obligatoria en la zona gris (±20 puntos del corte) y a solicitud del cliente, con respuesta en 5 días hábiles" ;
+    fa:evidencia "Registro de revisiones" ;
+    fa:mitiga fa:R04 ;
+    fa:responsableTexto "Jefatura de Análisis de Crédito" ;
+    fa:tieneResponsable fa:JefaturaAnalisisCredito .
+
+fa:C_R09 a owl:NamedIndividual,
+        fa:ControlDetectivo ;
+    rdfs:label "Control de R09"@es ;
+    fa:descripcion "Análisis anual de reject inference contra la muestra controlada de R02" ;
+    fa:evidencia "Informe anual" ;
+    fa:mitiga fa:R09 ;
+    fa:responsableTexto "Data scientist líder" ;
+    fa:tieneResponsable fa:DataScientistLider .
+
+fa:C_R15 a owl:NamedIndividual,
+        fa:ControlPreventivo ;
+    rdfs:label "Control de R15"@es ;
+    fa:descripcion "Canal asistido por teléfono o en punto de atención, con las mismas condiciones" ;
+    fa:mitiga fa:R15 ;
+    fa:responsableTexto "Gerencia de Experiencia de Cliente" ;
+    fa:tieneResponsable fa:GerenciaExperienciaCliente .
+
+fa:CategoriaInventario a owl:Class ;
+    rdfs:label "Categoría del inventario"@es .
+
+fa:D14 a owl:NamedIndividual,
+        fa:DatoPersonal ;
+    rdfs:label "D14 Contactos y redes sociales"@es ;
+    fa:descripcion "Lista de contactos capturada por el SDK en la versión piloto" ;
+    fa:esProxyDe fa:GrupoTercerosContactos ;
+    fa:identificador "D14" ;
+    fa:posibleProxy "Sí" ;
+    fa:provieneDe fa:FuenteSDKApp ;
+    fa:retencion "Eliminar recolección y borrar datos ya capturados" ;
+    fa:tieneBaseLicitud fa:SinBaseIdentificada ;
+    fa:tieneResponsable fa:GerenciaProductoDigital ;
+    fa:tieneUso fa:UsoNoSeUsaEnModelo ;
+    fa:titularDatos "Solicitante y terceros" .
+
+fa:D17 a owl:NamedIndividual,
+        fa:DatoPersonal ;
+    rdfs:label "D17 Puntaje, decisión y motivos de rechazo"@es ;
+    fa:descripcion "Salida del modelo y códigos de motivo comunicados" ;
+    fa:identificador "D17" ;
+    fa:posibleProxy "No" ;
+    fa:provieneDe fa:FuenteMotorScoring ;
+    fa:retencion "Evidencia para reclamos y auditoría; 2 años" ;
+    fa:tieneBaseLicitud fa:EjecucionDeContrato ;
+    fa:tieneResponsable fa:GerenciaRiesgoCredito ;
+    fa:tieneUso fa:UsoMonitoreoAuditoria ;
+    fa:titularDatos "Solicitante" .
+
+fa:DataCustodian a owl:NamedIndividual,
+        fa:RolDAMA ;
+    rdfs:label "Data Custodian"@es .
+
+fa:DataOwner a owl:NamedIndividual,
+        fa:RolDAMA ;
+    rdfs:label "Data Owner"@es .
+
+fa:DataSteward a owl:NamedIndividual,
+        fa:RolDAMA ;
+    rdfs:label "Data Steward"@es .
+
+fa:Equidad_ZonaNormalizada_v2_3 a owl:NamedIndividual,
+        fa:ResultadoEquidad ;
+    rdfs:label "Razón territorial normalizada · v2.3"@es ;
+    fa:descripcion "Conciliación de 1.000 registros tras normalizar la etiqueta de zona (pestaña Control_zona)." ;
+    fa:enVersion fa:FinScore_v2_3 ;
+    fa:estadoCumplimiento "Bajo mínimo" ;
+    fa:evaluaVersion fa:FinScore_v2_3 ;
+    fa:frenteA fa:GrupoComunasCentrales ;
+    fa:mideIndicador fa:ParidadZona ;
+    fa:midePara fa:GrupoComunasPerifericas ;
+    fa:razonImpactoDispar 0.434 ;
+    fa:seSustentaEn fa:ControlZonaA2 ;
+    fa:tasaGrupo 0.249 ;
+    fa:tasaReferencia 0.573 ;
+    fa:valorMedido 0.434 .
+
+fa:Equidad_ZonaNormalizada_v2_4 a owl:NamedIndividual,
+        fa:ResultadoEquidad ;
+    rdfs:label "Razón territorial normalizada · v2.4"@es ;
+    fa:descripcion "Conciliación de 1.000 registros tras normalizar la etiqueta de zona (pestaña Control_zona)." ;
+    fa:enVersion fa:FinScore_v2_4 ;
+    fa:estadoCumplimiento "Bajo mínimo" ;
+    fa:evaluaVersion fa:FinScore_v2_4 ;
+    fa:frenteA fa:GrupoComunasCentrales ;
+    fa:mideIndicador fa:ParidadZona ;
+    fa:midePara fa:GrupoComunasPerifericas ;
+    fa:razonImpactoDispar 0.706 ;
+    fa:seSustentaEn fa:ControlZonaA2 ;
+    fa:tasaGrupo 0.328 ;
+    fa:tasaReferencia 0.464 ;
+    fa:valorMedido 0.706 .
+
+fa:EvaluacionAprobada a owl:Class ;
+    rdfs:label "Evaluación aprobada"@es ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( fa:Evaluacion [ a owl:Restriction ;
+                        owl:hasValue "Aprobado" ;
+                        owl:onProperty fa:decision ] ) ] .
+
+fa:EvaluacionRechazada a owl:Class ;
+    rdfs:label "Evaluación rechazada"@es ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( fa:Evaluacion [ a owl:Restriction ;
+                        owl:hasValue "Rechazado" ;
+                        owl:onProperty fa:decision ] ) ] .
+
+fa:FinScore a owl:NamedIndividual,
+        fa:SistemaIA ;
+    rdfs:label "FinScore"@es ;
+    fa:aplicaPolitica fa:P01,
+        fa:P02,
+        fa:P03 ;
+    fa:clasificadoComo fa:AltoRiesgoAIAct,
+        fa:TratamientoAltoRiesgoLey21719 ;
+    fa:nivelAutonomia "Decide de forma automática: 100 % automático, en 2 minutos, sin revisión humana" ;
+    fa:numeroVariables 400 ;
+    fa:objetivo "Evaluar el riesgo de no pago de solicitantes de microcréditos (3 a 50 UF) que no tienen historial bancario suficiente" ;
+    fa:tecnica "Clasificación binaria con gradient boosting (XGBoost), ~400 variables" ;
+    fa:tieneResponsable fa:GerenciaRiesgoCredito ;
+    fa:tieneVersion fa:FinScore_v2_3,
+        fa:FinScore_v2_4 .
+
+fa:FuenteCalculoInterno a owl:NamedIndividual,
+        fa:FuenteDeDatos ;
+    rdfs:label "Cálculo interno sobre la cartera"@es .
+
+fa:FuenteCatalogoProductos a owl:NamedIndividual,
+        fa:FuenteDeDatos ;
+    rdfs:label "Catálogo de productos"@es .
+
+fa:FuenteCoreCreditos a owl:NamedIndividual,
+        fa:FuenteDeDatos ;
+    rdfs:label "Sistema core de créditos"@es .
+
+fa:FuenteEncuestaApp a owl:NamedIndividual,
+        fa:FuenteDeDatos ;
+    rdfs:label "Encuesta voluntaria en la app"@es .
+
+fa:FuenteMotorScoring a owl:NamedIndividual,
+        fa:FuenteDeDatos ;
+    rdfs:label "Motor de scoring"@es .
+
+fa:GV_2_1 a owl:NamedIndividual,
+        fa:SubcategoriaNIST ;
+    rdfs:label "GV 2.1"@es ;
+    fa:abordaRiesgo fa:R01,
+        fa:R02,
+        fa:R03,
+        fa:R04,
+        fa:R05,
+        fa:R06,
+        fa:R07,
+        fa:R08,
+        fa:R09,
+        fa:R10,
+        fa:R11,
+        fa:R12,
+        fa:R13,
+        fa:R14,
+        fa:R15 ;
+    fa:accion "Crear el Comité de IA (preside Gerencia de Riesgo de Crédito; integran Data Science, DPO, CISO, Jefatura de Crédito y Legal) y la RACI de 8 decisiones críticas; el directorio aprueba el apetito de riesgo (GV 2.3)" ;
+    fa:brecha "Brecha alta" ;
+    fa:estadoActual "Inexistente" ;
+    fa:estadoObjetivo "Implementado" ;
+    fa:evidencia "Acta de constitución, RACI aprobada y acta del directorio" ;
+    fa:fechaObjetivo "2026-12-13T00:00:00"^^xsd:dateTime ;
+    fa:metricaUmbral "8 de 8 decisiones con un solo responsable final (A)" ;
+    fa:perteneceAFuncion fa:GOVERN ;
+    fa:responsableTexto "Oficina de Gobernanza de Datos e IA (diseña) · Directorio (aprueba)" ;
+    fa:resultadoEsperado "Roles, responsabilidades y líneas de comunicación documentados y claros" ;
+    fa:valorActual "Sin comité ni RACI" .
+
+fa:GerenciaGeneral a owl:NamedIndividual,
+        fa:AreaOrganizacional ;
+    rdfs:label "Gerencia General"@es .
+
+fa:GrupoJovenes a owl:NamedIndividual,
+        fa:GrupoVulnerable ;
+    rdfs:label "Jóvenes (18-25)"@es .
+
+fa:GrupoPueblosOriginarios a owl:NamedIndividual,
+        fa:GrupoVulnerable ;
+    rdfs:label "Pueblos originarios"@es .
+
+fa:GrupoSinTelefonoInteligente a owl:NamedIndividual,
+        fa:GrupoVulnerable ;
+    rdfs:label "Personas sin teléfono inteligente o datos móviles"@es .
+
+fa:Legal a owl:NamedIndividual,
+        fa:AreaOrganizacional ;
+    rdfs:label "Legal"@es ;
+    fa:integra fa:ComiteIA .
+
+fa:Ley21521 a owl:NamedIndividual,
+        fa:LeyChilena ;
+    rdfs:label "Ley 21.521 Fintec (Finanzas Abiertas)"@es ;
+    fa:clasificacionFinScore "Aplicable" ;
+    fa:obligaHoy true .
+
+fa:Ley21855 a owl:NamedIndividual,
+        fa:LeyChilena ;
+    rdfs:label "Ley 21.855 (posterga la Ley 21.719)"@es ;
+    fa:obligaHoy true ;
+    fa:postergaA fa:Ley21719 ;
+    fa:vigencia "2026-11-23T00:00:00"^^xsd:dateTime .
+
+fa:MG_1_1 a owl:NamedIndividual,
+        fa:SubcategoriaNIST ;
+    rdfs:label "MG 1.1"@es ;
+    fa:abordaRiesgo fa:R01,
+        fa:R02,
+        fa:R06 ;
+    fa:accion "Bloquear el despliegue automático de la v2.4 y mantenerla en validación. Cualquier piloto requiere decisión separada, revisión humana, alcance, criterios de salida y acta. Preparar mitigación para R01 y una versión candidata posterior." ;
+    fa:brecha "Brecha alta" ;
+    fa:estadoActual "Inexistente" ;
+    fa:estadoObjetivo "Implementado" ;
+    fa:evidencia "Acta de decisión del Comité con el riesgo residual aceptado" ;
+    fa:fechaObjetivo "2027-01-31T00:00:00"^^xsd:dateTime ;
+    fa:metricaUmbral "Decisión documentada antes de cada despliegue; ninguna versión nueva con razón bajo 0,80" ;
+    fa:perteneceAFuncion fa:MANAGE ;
+    fa:responsableTexto "Comité de IA decide. Gerencia General firma." ;
+    fa:resultadoEsperado "Se decide si el sistema cumple su finalidad y si su desarrollo o despliegue debe seguir" ;
+    fa:valorActual "v2.3 en producción sin decisión formal" .
+
+fa:MG_2_4 a owl:NamedIndividual,
+        fa:SubcategoriaNIST ;
+    rdfs:label "MG 2.4"@es ;
+    fa:abordaRiesgo fa:R07,
+        fa:R12 ;
+    fa:accion "Procedimiento de reversión: si la razón queda bajo 0,80 dos meses seguidos o el PSI supera 0,25, se vuelve a la última versión validada o a evaluación manual; brechas de Finanzas Abiertas siguen el plan de incidentes (MG 4.3)" ;
+    fa:brecha "Brecha alta" ;
+    fa:estadoActual "Inexistente" ;
+    fa:estadoObjetivo "Implementado" ;
+    fa:evidencia "Procedimiento aprobado y simulacro semestral documentado" ;
+    fa:fechaObjetivo "2027-06-30T00:00:00"^^xsd:dateTime ;
+    fa:metricaUmbral "Reversión en 24 horas o menos en el simulacro" ;
+    fa:perteneceAFuncion fa:MANAGE ;
+    fa:responsableTexto "Gerencia de Riesgo de Crédito decide · Ingeniería de Datos ejecuta · CISO para incidentes" ;
+    fa:resultadoEsperado "Mecanismos y responsables para sustituir o desactivar sistemas con resultados inconsistentes" ;
+    fa:valorActual "Sin procedimiento" .
+
+fa:MP_2_2 a owl:NamedIndividual,
+        fa:SubcategoriaNIST ;
+    rdfs:label "MP 2.2"@es ;
+    fa:abordaRiesgo fa:R02,
+        fa:R09 ;
+    fa:accion "Documentar que el modelo casi no conoce a quien no tiene historial (57 % de los extranjeros) y que la etiqueta solo existe para aprobados; zona gris de ±20 puntos para revisión humana; muestra controlada de solicitantes sin historial" ;
+    fa:brecha "Brecha alta" ;
+    fa:estadoActual "Inexistente" ;
+    fa:estadoObjetivo "Implementado" ;
+    fa:evidencia "Anexo de límites en la ficha de modelo e informe anual de la muestra controlada" ;
+    fa:fechaObjetivo "2027-06-30T00:00:00"^^xsd:dateTime ;
+    fa:metricaUmbral "Tamaño de la muestra fijado por el Comité; informe de reject inference una vez al año" ;
+    fa:perteneceAFuncion fa:MAP ;
+    fa:responsableTexto "Data scientist líder con Gerencia de Riesgo de Crédito" ;
+    fa:resultadoEsperado "Límites de conocimiento del sistema y uso y supervisión humana de su salida documentados" ;
+    fa:valorActual "No documentado" .
+
+fa:MP_5_2 a owl:NamedIndividual,
+        fa:SubcategoriaNIST ;
+    rdfs:label "MP 5.2"@es ;
+    fa:perteneceAFuncion fa:MAP .
+
+fa:MS_2_10 a owl:NamedIndividual,
+        fa:SubcategoriaNIST ;
+    rdfs:label "MS 2.10"@es ;
+    fa:perteneceAFuncion fa:MEASURE .
+
+fa:MarcoVoluntario a owl:Class ;
+    rdfs:label "Marco voluntario"@es ;
+    rdfs:subClassOf fa:Norma .
+
+fa:NISTAIRMF a owl:NamedIndividual,
+        fa:MarcoVoluntario ;
+    rdfs:label "NIST AI RMF 1.0 (NIST AI 100-1)"@es ;
+    fa:clasificacionFinScore "Prioridad alta" ;
+    fa:obligaHoy false .
+
+fa:ProyectoDeLey a owl:Class ;
+    rdfs:label "Proyecto de ley"@es ;
+    rdfs:subClassOf fa:Norma .
+
+fa:ProyectoLeyIAChile a owl:NamedIndividual,
+        fa:ProyectoDeLey ;
+    rdfs:label "Proyecto de ley de IA de Chile (boletines 16.821-19 y 15.869-19)"@es ;
+    fa:clasificacionFinScore "Alto riesgo, tentativo" ;
+    fa:obligaHoy false .
+
+fa:RegistroAcceso a owl:Class ;
+    rdfs:label "Registro de acceso"@es ;
+    rdfs:subClassOf fa:Evidencia .
+
+fa:Requisito_Decision1 a owl:NamedIndividual,
+        fa:Evidencia ;
+    rdfs:label "Soporte requerido · Ficha de versión y justificación de variables"@es .
+
+fa:Requisito_Decision2 a owl:NamedIndividual,
+        fa:Evidencia ;
+    rdfs:label "Soporte requerido · Registro de lote y excepciones"@es .
+
+fa:Requisito_Decision3 a owl:NamedIndividual,
+        fa:Evidencia ;
+    rdfs:label "Soporte requerido · Finalidad, revisión del DPO y registro de accesos"@es .
+
+fa:Requisito_Decision4 a owl:NamedIndividual,
+        fa:Evidencia ;
+    rdfs:label "Soporte requerido · Informe de equidad firmado"@es .
+
+fa:Requisito_Decision5 a owl:NamedIndividual,
+        fa:Evidencia ;
+    rdfs:label "Soporte requerido · Acta y ficha de versión"@es .
+
+fa:Requisito_Decision6 a owl:NamedIndividual,
+        fa:Evidencia ;
+    rdfs:label "Soporte requerido · Incidente, orden y registro de reversión"@es .
+
+fa:Requisito_Decision7 a owl:NamedIndividual,
+        fa:Evidencia ;
+    rdfs:label "Soporte requerido · Ticket, decisión y fecha de respuesta"@es .
+
+fa:Requisito_Decision8 a owl:NamedIndividual,
+        fa:Evidencia ;
+    rdfs:label "Soporte requerido · Política versionada y acta de aprobación"@es .
+
+fa:ResultadoBajoRegla80 a owl:Class ;
+    rdfs:label "Resultado que incumple la regla del 80 %"@es ;
+    rdfs:comment "Razón de tasas menor que 0,80: bloquea el despliegue (Política P01)."@es ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( fa:ResultadoEquidad [ a owl:Restriction ;
+                        owl:onProperty fa:razonImpactoDispar ;
+                        owl:someValuesFrom [ a rdfs:Datatype ;
+                                owl:onDatatype xsd:decimal ;
+                                owl:withRestrictions ( [ xsd:maxExclusive 0.8 ] ) ] ] ) ] .
+
+fa:RevisionCalidad a owl:Class ;
+    rdfs:label "Revisión de calidad"@es ;
+    rdfs:subClassOf fa:Revision ;
+    owl:disjointWith fa:RevisionHumana .
+
+fa:RiesgoAlto a owl:Class ;
+    rdfs:label "Riesgo alto"@es ;
+    rdfs:comment "Nivel P × I entre 10 y 14 (pestaña Escalas)."@es ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( fa:Riesgo [ a owl:Restriction ;
+                        owl:onProperty fa:nivelRiesgo ;
+                        owl:someValuesFrom [ a rdfs:Datatype ;
+                                owl:onDatatype xsd:integer ;
+                                owl:withRestrictions ( [ xsd:minInclusive 10 ] ) ] ] [ a owl:Restriction ;
+                        owl:onProperty fa:nivelRiesgo ;
+                        owl:someValuesFrom [ a rdfs:Datatype ;
+                                owl:onDatatype xsd:integer ;
+                                owl:withRestrictions ( [ xsd:maxInclusive 14 ] ) ] ] ) ] .
+
+fa:RiesgoBajo a owl:Class ;
+    rdfs:label "Riesgo bajo"@es ;
+    rdfs:comment "Nivel P × I entre 1 y 4 (pestaña Escalas)."@es ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( fa:Riesgo [ a owl:Restriction ;
+                        owl:onProperty fa:nivelRiesgo ;
+                        owl:someValuesFrom [ a rdfs:Datatype ;
+                                owl:onDatatype xsd:integer ;
+                                owl:withRestrictions ( [ xsd:minInclusive 1 ] ) ] ] [ a owl:Restriction ;
+                        owl:onProperty fa:nivelRiesgo ;
+                        owl:someValuesFrom [ a rdfs:Datatype ;
+                                owl:onDatatype xsd:integer ;
+                                owl:withRestrictions ( [ xsd:maxInclusive 4 ] ) ] ] ) ] .
+
+fa:RiesgoCritico a owl:Class ;
+    rdfs:label "Riesgo crítico"@es ;
+    rdfs:comment "Nivel P × I entre 15 y 25 (pestaña Escalas)."@es ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( fa:Riesgo [ a owl:Restriction ;
+                        owl:onProperty fa:nivelRiesgo ;
+                        owl:someValuesFrom [ a rdfs:Datatype ;
+                                owl:onDatatype xsd:integer ;
+                                owl:withRestrictions ( [ xsd:minInclusive 15 ] ) ] ] ) ] .
+
+fa:RiesgoMedio a owl:Class ;
+    rdfs:label "Riesgo medio"@es ;
+    rdfs:comment "Nivel P × I entre 5 y 9 (pestaña Escalas)."@es ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( fa:Riesgo [ a owl:Restriction ;
+                        owl:onProperty fa:nivelRiesgo ;
+                        owl:someValuesFrom [ a rdfs:Datatype ;
+                                owl:onDatatype xsd:integer ;
+                                owl:withRestrictions ( [ xsd:minInclusive 5 ] ) ] ] [ a owl:Restriction ;
+                        owl:onProperty fa:nivelRiesgo ;
+                        owl:someValuesFrom [ a rdfs:Datatype ;
+                                owl:onDatatype xsd:integer ;
+                                owl:withRestrictions ( [ xsd:maxInclusive 9 ] ) ] ] ) ] .
+
+fa:SERNAC a owl:NamedIndividual,
+        fa:OrganismoRegulador,
+        fa:Regulador ;
+    rdfs:label "SERNAC"@es ;
+    fa:queLeImporta "Transparencia comercial, trato justo" .
+
+fa:TratamientoAltoRiesgoLey21719 a owl:NamedIndividual,
+        fa:ClasificacionDeRiesgo ;
+    rdfs:label "Tratamiento de alto riesgo (Ley 21.719)"@es .
+
+fa:UsoEntrenamiento a owl:NamedIndividual,
+        fa:UsoDelDato ;
+    rdfs:label "Entrenamiento"@es .
+
+fa:abordaRiesgo a owl:ObjectProperty ;
+    rdfs:label "aborda riesgo"@es ;
+    rdfs:domain fa:SubcategoriaNIST ;
+    rdfs:range fa:Riesgo .
+
+fa:cubreRiesgo a owl:ObjectProperty ;
+    rdfs:label "cubre riesgo"@es ;
+    rdfs:domain fa:Politica ;
+    rdfs:range fa:Riesgo .
+
+fa:esProxyDe a owl:ObjectProperty ;
+    rdfs:label "es proxy de"@es ;
+    rdfs:comment "El dato reconstruye la pertenencia a un grupo."@es ;
+    rdfs:domain fa:Dato ;
+    rdfs:range fa:GrupoDePersonas ;
+    rdfs:subPropertyOf fa:puedeRepresentarA .
+
+fa:esVersionDe a owl:ObjectProperty ;
+    rdfs:label "es versión de"@es ;
+    rdfs:domain fa:VersionModelo ;
+    rdfs:range fa:SistemaIA .
+
+fa:evaluaA a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "evalúa a"@es ;
+    rdfs:domain fa:Evaluacion ;
+    rdfs:range fa:Solicitante .
+
+fa:generaRiesgo a owl:ObjectProperty ;
+    rdfs:label "genera riesgo"@es ;
+    rdfs:domain fa:Dilema ;
+    rdfs:range fa:Riesgo .
+
+fa:grupoZona a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "grupo de zona (normalizado)"@es ;
+    rdfs:domain fa:Solicitante ;
+    rdfs:range xsd:string .
+
+fa:mesesHistorialBuro a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "meses de historial en buró"@es ;
+    rdfs:domain fa:Solicitante ;
+    rdfs:range xsd:integer .
+
+fa:mitigaRiesgo a owl:ObjectProperty ;
+    rdfs:label "mitiga el riesgo"@es ;
+    rdfs:domain fa:Control ;
+    rdfs:range fa:Riesgo ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+fa:mitigadoPor a owl:ObjectProperty ;
+    rdfs:label "mitigado por"@es ;
+    rdfs:domain fa:Riesgo ;
+    rdfs:range fa:Control ;
+    owl:inverseOf fa:mitiga .
+
+fa:perteneceAFuncion a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "pertenece a función"@es ;
+    rdfs:domain fa:SubcategoriaNIST ;
+    rdfs:range fa:FuncionNIST .
+
+fa:puedeRepresentarA a owl:ObjectProperty ;
+    rdfs:label "puede representar a"@es ;
+    rdfs:comment "Grupo que el dato podría representar o revelar (columna «Grupo que podría representar»)."@es ;
+    rdfs:domain fa:Dato ;
+    rdfs:range fa:GrupoDePersonas .
+
+fa:razonImpactoDispar a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "razón de impacto dispar"@es ;
+    rdfs:domain fa:ResultadoEquidad ;
+    rdfs:range xsd:decimal .
+
+fa:realizadaPor a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "realizada por versión"@es ;
+    rdfs:domain fa:Evaluacion ;
+    rdfs:range fa:VersionModelo .
+
+fa:requiereEvidencia a owl:ObjectProperty ;
+    rdfs:label "requiere evidencia"@es ;
+    rdfs:domain fa:Decision ;
+    rdfs:range fa:Evidencia ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+fa:rindeCuentas a owl:ObjectProperty ;
+    rdfs:label "rinde cuentas (A)"@es ;
+    rdfs:domain fa:DecisionCritica ;
+    rdfs:range fa:Agente ;
+    rdfs:subPropertyOf fa:tieneResponsable .
+
+fa:sexo a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "sexo"@es ;
+    rdfs:domain fa:Solicitante ;
+    rdfs:range xsd:string .
+
+fa:tensionaPrincipio a owl:ObjectProperty ;
+    rdfs:label "tensiona principio"@es ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( fa:Riesgo fa:Dilema ) ] ;
+    rdfs:range fa:PrincipioEtico .
+
+fa:tieneResponsable a owl:ObjectProperty ;
+    rdfs:label "tiene responsable"@es ;
+    rdfs:comment "Actor que responde por un dato, sistema, control o política."@es ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( fa:Dato fa:Control fa:Politica fa:SistemaIA fa:Decision ) ] ;
+    rdfs:range fa:Agente .
+
+fa:utilizaDato a owl:ObjectProperty ;
+    rdfs:label "utiliza el dato"@es ;
+    rdfs:domain fa:VersionModelo ;
+    rdfs:range fa:Dato ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+fa:vulneraNorma a owl:ObjectProperty ;
+    rdfs:label "vulnera norma"@es ;
+    rdfs:domain fa:Riesgo ;
+    rdfs:range fa:Norma .
+
+fa:ActorExterno a owl:Class ;
+    rdfs:label "Actor externo"@es ;
+    rdfs:subClassOf fa:Agente .
+
+fa:AgenciaProteccionDatos a owl:NamedIndividual,
+        fa:OrganismoRegulador,
+        fa:Regulador ;
+    rdfs:label "Agencia de Protección de Datos Personales"@es ;
+    fa:cuadrante "Mantener satisfechos" ;
+    fa:estrategiaRelacion "Cumplimiento documentado; EIPD disponible ante requerimiento" ;
+    fa:influencia "Alta" ;
+    fa:interes "Medio" ;
+    fa:queLeImporta "Licitud, derechos ante decisiones automatizadas, brechas" .
+
+fa:BuroCredito a owl:NamedIndividual,
+        fa:DuenoOProveedorDeDatos,
+        fa:FuenteDeDatos,
+        fa:ProveedorExterno ;
+    rdfs:label "Buró de crédito"@es ;
+    fa:cuadrante "Monitorear" ;
+    fa:estrategiaRelacion "Contratos con SLA de calidad y cláusulas de protección de datos" ;
+    fa:influencia "Media" ;
+    fa:interes "Bajo" ;
+    fa:queLeImporta "Uso autorizado, contrato, reputación" .
+
+fa:CISO a owl:NamedIndividual,
+        fa:Cargo ;
+    rdfs:label "Gerente de seguridad de la información (CISO)"@es ;
+    fa:integra fa:ComiteIA .
+
+fa:C_R01 a owl:NamedIndividual,
+        fa:ControlPreventivo ;
+    rdfs:label "Control de R01"@es ;
+    fa:descripcion "Prueba de paridad por zona antes de cada versión y cada mes; no pasa a producción si la razón de tasas es menor que 0,80" ;
+    fa:evidencia "Informe de equidad" ;
+    fa:mitiga fa:R01 ;
+    fa:responsableTexto "Data scientist líder" ;
+    fa:tieneResponsable fa:DataScientistLider .
+
+fa:C_R02 a owl:NamedIndividual,
+        fa:ControlPreventivo ;
+    rdfs:label "Control de R02"@es ;
+    fa:descripcion "Evaluar a quienes no tienen historial con datos alternativos (pago de servicios, Open Finance) y aprobar una muestra controlada para medir su mora real" ;
+    fa:evidencia "Razón por nacionalidad ≥ 0,80" ;
+    fa:mitiga fa:R02 ;
+    fa:responsableTexto "Gerencia de Riesgo de Crédito" ;
+    fa:tieneResponsable fa:GerenciaRiesgoCredito .
+
+fa:C_R03 a owl:NamedIndividual,
+        fa:ControlPreventivo ;
+    rdfs:label "Control de R03"@es ;
+    fa:descripcion "Entregar en el 100 % de los rechazos 2 a 4 códigos de motivo y un contrafactual accionable" ;
+    fa:evidencia "Registro de motivos" ;
+    fa:mitiga fa:R03 ;
+    fa:responsableTexto "Gerencia de Riesgo de Crédito" ;
+    fa:tieneResponsable fa:GerenciaRiesgoCredito .
+
+fa:C_R05 a owl:NamedIndividual,
+        fa:ControlPreventivo ;
+    rdfs:label "Control de R05"@es ;
+    fa:descripcion "Desactivar la captura en el SDK, borrar lo recolectado y auditar los permisos de la app en cada versión" ;
+    fa:evidencia "Certificado de borrado" ;
+    fa:mitiga fa:R05 ;
+    fa:responsableTexto "Delegado de protección de datos" ;
+    fa:tieneResponsable fa:DPO .
+
+fa:C_R06 a owl:NamedIndividual,
+        fa:ControlPreventivo ;
+    rdfs:label "Control de R06"@es ;
+    fa:descripcion "Prueba de proporcionalidad por variable: retirar las variables de comportamiento en la app que no tengan justificación de riesgo documentada" ;
+    fa:evidencia "Razón por edad ≥ 0,80" ;
+    fa:mitiga fa:R06 ;
+    fa:responsableTexto "Data steward de riesgo" ;
+    fa:tieneResponsable fa:DataStewardRiesgo .
+
+fa:C_R07 a owl:NamedIndividual,
+        fa:ControlPreventivo ;
+    rdfs:label "Control de R07"@es ;
+    fa:descripcion "Cifrado, seudonimización, acceso por rol con mínimo privilegio y alertas de acceso anómalo" ;
+    fa:evidencia "Registro de accesos" ;
+    fa:mitiga fa:R07 ;
+    fa:responsableTexto "Gerente de seguridad de la información (CISO)" ;
+    fa:tieneResponsable fa:CISO .
+
+fa:C_R08 a owl:NamedIndividual,
+        fa:ControlPreventivo ;
+    rdfs:label "Control de R08"@es ;
+    fa:descripcion "Usar solo datos enmascarados o sintéticos fuera de producción, con revisión trimestral de ambientes" ;
+    fa:evidencia "Revisión trimestral" ;
+    fa:mitiga fa:R08 ;
+    fa:responsableTexto "Data custodian (Ingeniería de Datos)" ;
+    fa:tieneResponsable fa:IngenieriaDatos .
+
+fa:C_R10 a owl:NamedIndividual,
+        fa:ControlPreventivo ;
+    rdfs:label "Control de R10"@es ;
+    fa:descripcion "Registrar la finalidad de cada dato y bloquear accesos para fines no autorizados" ;
+    fa:evidencia "Registro de tratamiento" ;
+    fa:mitiga fa:R10 ;
+    fa:responsableTexto "Delegado de protección de datos" ;
+    fa:tieneResponsable fa:DPO .
+
+fa:C_R11 a owl:NamedIndividual,
+        fa:ControlDetectivo ;
+    rdfs:label "Control de R11"@es ;
+    fa:descripcion "SLA de calidad con cada proveedor y control de calidad por lote (pestaña Calidad_Datos): umbral de 98 % de registros válidos" ;
+    fa:mitiga fa:R11 ;
+    fa:responsableTexto "Data owner (Gerencia de Riesgo de Crédito)" ;
+    fa:tieneResponsable fa:GerenciaRiesgoCredito .
+
+fa:C_R12 a owl:NamedIndividual,
+        fa:ControlDetectivo ;
+    rdfs:label "Control de R12"@es ;
+    fa:descripcion "Monitoreo mensual de estabilidad (PSI), precisión y razón de tasas, con alertas" ;
+    fa:mitiga fa:R12 ;
+    fa:responsableTexto "Data scientist líder" ;
+    fa:tieneResponsable fa:DataScientistLider .
+
+fa:C_R13 a owl:NamedIndividual,
+        fa:ControlPreventivo ;
+    rdfs:label "Control de R13"@es ;
+    fa:descripcion "Límite de carga financiera: la cuota no supera el 25 % del ingreso verificado" ;
+    fa:evidencia "Reporte de excepciones" ;
+    fa:mitiga fa:R13 ;
+    fa:responsableTexto "Gerencia de Riesgo de Crédito" ;
+    fa:tieneResponsable fa:GerenciaRiesgoCredito .
+
+fa:C_R14 a owl:NamedIndividual,
+        fa:ControlPreventivo ;
+    rdfs:label "Control de R14"@es ;
+    fa:descripcion "Consentimiento separado por fuente, en lenguaje claro y revocable desde la app" ;
+    fa:evidencia "Registro de consentimientos" ;
+    fa:mitiga fa:R14 ;
+    fa:responsableTexto "Delegado de protección de datos" ;
+    fa:tieneResponsable fa:DPO .
+
+fa:ControlZonaA2 a owl:NamedIndividual,
+        fa:InformeEquidad ;
+    rdfs:label "Avance 2 · Control_zona"@es .
+
+fa:D02 a owl:NamedIndividual,
+        fa:DatoPersonal ;
+    rdfs:label "D02 Fecha de nacimiento / edad"@es ;
+    fa:descripcion "Edad calculada a la fecha de solicitud" ;
+    fa:equivalenteHomeCredit "DAYS_BIRTH" ;
+    fa:esProxyDe fa:GrupoJovenes,
+        fa:GrupoMayores60 ;
+    fa:identificador "D02" ;
+    fa:posibleProxy "Sí" ;
+    fa:provieneDe fa:FuenteFormularioApp ;
+    fa:retencion "Revisar si la edad es necesaria o solo como control de mayoría de edad" ;
+    fa:tieneBaseLicitud fa:EjecucionDeContrato ;
+    fa:tieneResponsable fa:GerenciaRiesgoCredito ;
+    fa:tieneUso fa:UsoEntrenamientoEInferencia ;
+    fa:titularDatos "Solicitante" .
+
+fa:D05 a owl:NamedIndividual,
+        fa:DatoPersonal ;
+    rdfs:label "D05 Comuna de residencia"@es ;
+    fa:descripcion "Comuna declarada al solicitar" ;
+    fa:equivalenteHomeCredit "REGION_RATING_CLIENT (zona)" ;
+    fa:esProxyDe fa:GrupoComunasPerifericas,
+        fa:GrupoMigrantes ;
+    fa:identificador "D05" ;
+    fa:posibleProxy "Sí" ;
+    fa:provieneDe fa:FuenteFormularioApp ;
+    fa:retencion "Candidata a eliminar o agregar en zonas amplias" ;
+    fa:tieneBaseLicitud fa:EjecucionDeContrato ;
+    fa:tieneResponsable fa:GerenciaRiesgoCredito ;
+    fa:tieneUso fa:UsoEntrenamientoEInferencia ;
+    fa:titularDatos "Solicitante" .
+
+fa:D06 a owl:NamedIndividual,
+        fa:DatoPersonal ;
+    rdfs:label "D06 Ingreso declarado y actividad laboral"@es ;
+    fa:descripcion "Monto mensual y tipo de actividad (dependiente, independiente, informal)" ;
+    fa:equivalenteHomeCredit "AMT_INCOME_TOTAL, NAME_INCOME_TYPE" ;
+    fa:identificador "D06" ;
+    fa:posibleProxy "Revisar" ;
+    fa:provieneDe fa:FuenteFormularioApp ;
+    fa:puedeRepresentarA fa:GrupoInformales,
+        fa:GrupoMujeresIndependientes ;
+    fa:retencion "Contrastar con movimientos de Open Finance" ;
+    fa:tieneBaseLicitud fa:EjecucionDeContrato ;
+    fa:tieneResponsable fa:GerenciaRiesgoCredito ;
+    fa:tieneUso fa:UsoEntrenamientoEInferencia ;
+    fa:titularDatos "Solicitante" .
+
+fa:D12 a owl:NamedIndividual,
+        fa:DatoPersonal ;
+    rdfs:label "D12 Comportamiento en la app"@es ;
+    fa:descripcion "Tiempo de llenado, correcciones y horario de uso" ;
+    fa:esProxyDe fa:GrupoMayores60 ;
+    fa:identificador "D12" ;
+    fa:posibleProxy "Sí" ;
+    fa:provieneDe fa:FuenteSDKApp ;
+    fa:retencion "Requiere prueba de proporcionalidad; retención 6 meses" ;
+    fa:tieneBaseLicitud fa:PorVerificar ;
+    fa:tieneResponsable fa:GerenciaProductoDigital ;
+    fa:tieneUso fa:UsoEntrenamientoEInferencia ;
+    fa:titularDatos "Solicitante" .
+
+fa:D19 a owl:NamedIndividual,
+        fa:DatoNoPersonal ;
+    rdfs:label "D19 Parámetros del producto (monto, plazo, tasa)"@es ;
+    fa:descripcion "Condiciones del microcrédito solicitado" ;
+    fa:equivalenteHomeCredit "AMT_CREDIT" ;
+    fa:identificador "D19" ;
+    fa:posibleProxy "No" ;
+    fa:provieneDe fa:FuenteCatalogoProductos ;
+    fa:tieneBaseLicitud fa:NoAplicaNoPersonal ;
+    fa:tieneResponsable fa:GerenciaComercial ;
+    fa:tieneUso fa:UsoEntrenamientoEInferencia .
+
+fa:DatoAnonimizado a owl:Class ;
+    rdfs:label "Dato anonimizado o agregado"@es ;
+    rdfs:subClassOf fa:Dato .
+
+fa:DatoNoPersonal a owl:Class ;
+    rdfs:label "Dato no personal"@es ;
+    rdfs:subClassOf fa:Dato .
+
+fa:DecisionDespliegue a owl:Class ;
+    rdfs:label "Decisión de despliegue"@es ;
+    rdfs:subClassOf fa:Decision .
+
+fa:Dilema3 a owl:NamedIndividual,
+        fa:Dilema ;
+    rdfs:label "Dilema 3"@es ;
+    fa:generaRiesgo fa:R03,
+        fa:R04 ;
+    fa:involucraA fa:Directorio,
+        fa:GrupoSolicitantes,
+        fa:OperacionCredito ;
+    fa:opcionA "Mantener la automatización total: gana la rapidez y el costo; pierden los rechazados sin explicación" ;
+    fa:opcionB "Revisión humana de rechazos: gana la persona afectada; aumentan el costo y el tiempo" ;
+    fa:postura "Automatizar las aprobaciones; en los rechazos, entregar motivos y revisión humana a solicitud" ;
+    fa:pregunta "¿Se justifica mantener la decisión 100 % automática y en 2 minutos si eso impide explicar y revisar los rechazos?" ;
+    fa:tensionaPrincipio fa:Autonomia,
+        fa:Beneficencia,
+        fa:Explicabilidad .
+
+fa:Ev_S_0001_v2_3 a owl:NamedIndividual,
+        fa:Evaluacion ;
+    rdfs:label "Evaluación S-0001 · v2.3"@es ;
+    fa:decision "Rechazado" ;
+    fa:evaluaA fa:S_0001 ;
+    fa:puntaje 268 ;
+    fa:realizadaPor fa:FinScore_v2_3 .
+
+fa:Ev_S_0001_v2_4 a owl:NamedIndividual,
+        fa:Evaluacion ;
+    rdfs:label "Evaluación S-0001 · v2.4"@es ;
+    fa:decision "Rechazado" ;
+    fa:evaluaA fa:S_0001 ;
+    fa:puntaje 324 ;
+    fa:realizadaPor fa:FinScore_v2_4 .
+
+fa:Ev_S_0004_v2_3 a owl:NamedIndividual,
+        fa:Evaluacion ;
+    rdfs:label "Evaluación S-0004 · v2.3"@es ;
+    fa:decision "Aprobado" ;
+    fa:evaluaA fa:S_0004 ;
+    fa:puntaje 754 ;
+    fa:realizadaPor fa:FinScore_v2_3 .
+
+fa:Ev_S_0004_v2_4 a owl:NamedIndividual,
+        fa:Evaluacion ;
+    rdfs:label "Evaluación S-0004 · v2.4"@es ;
+    fa:decision "Aprobado" ;
+    fa:evaluaA fa:S_0004 ;
+    fa:puntaje 711 ;
+    fa:realizadaPor fa:FinScore_v2_4 .
+
+fa:Ev_S_0005_v2_3 a owl:NamedIndividual,
+        fa:Evaluacion ;
+    rdfs:label "Evaluación S-0005 · v2.3"@es ;
+    fa:decision "Rechazado" ;
+    fa:evaluaA fa:S_0005 ;
+    fa:puntaje 389 ;
+    fa:realizadaPor fa:FinScore_v2_3 .
+
+fa:Ev_S_0005_v2_4 a owl:NamedIndividual,
+        fa:Evaluacion ;
+    rdfs:label "Evaluación S-0005 · v2.4"@es ;
+    fa:decision "Rechazado" ;
+    fa:evaluaA fa:S_0005 ;
+    fa:puntaje 334 ;
+    fa:realizadaPor fa:FinScore_v2_4 .
+
+fa:Ev_S_0006_v2_3 a owl:NamedIndividual,
+        fa:Evaluacion ;
+    rdfs:label "Evaluación S-0006 · v2.3"@es ;
+    fa:decision "Rechazado" ;
+    fa:evaluaA fa:S_0006 ;
+    fa:puntaje 244 ;
+    fa:realizadaPor fa:FinScore_v2_3 .
+
+fa:Ev_S_0006_v2_4 a owl:NamedIndividual,
+        fa:Evaluacion ;
+    rdfs:label "Evaluación S-0006 · v2.4"@es ;
+    fa:decision "Rechazado" ;
+    fa:evaluaA fa:S_0006 ;
+    fa:puntaje 127 ;
+    fa:realizadaPor fa:FinScore_v2_4 .
+
+fa:Ev_S_0007_v2_3 a owl:NamedIndividual,
+        fa:Evaluacion ;
+    rdfs:label "Evaluación S-0007 · v2.3"@es ;
+    fa:decision "Aprobado" ;
+    fa:evaluaA fa:S_0007 ;
+    fa:puntaje 545 ;
+    fa:realizadaPor fa:FinScore_v2_3 .
+
+fa:Ev_S_0007_v2_4 a owl:NamedIndividual,
+        fa:Evaluacion ;
+    rdfs:label "Evaluación S-0007 · v2.4"@es ;
+    fa:decision "Aprobado" ;
+    fa:evaluaA fa:S_0007 ;
+    fa:puntaje 562 ;
+    fa:realizadaPor fa:FinScore_v2_4 .
+
+fa:Ev_S_0008_v2_3 a owl:NamedIndividual,
+        fa:Evaluacion ;
+    rdfs:label "Evaluación S-0008 · v2.3"@es ;
+    fa:decision "Aprobado" ;
+    fa:evaluaA fa:S_0008 ;
+    fa:puntaje 617 ;
+    fa:realizadaPor fa:FinScore_v2_3 .
+
+fa:Ev_S_0008_v2_4 a owl:NamedIndividual,
+        fa:Evaluacion ;
+    rdfs:label "Evaluación S-0008 · v2.4"@es ;
+    fa:decision "Aprobado" ;
+    fa:evaluaA fa:S_0008 ;
+    fa:puntaje 708 ;
+    fa:realizadaPor fa:FinScore_v2_4 .
+
+fa:Ev_S_0009_v2_3 a owl:NamedIndividual,
+        fa:Evaluacion ;
+    rdfs:label "Evaluación S-0009 · v2.3"@es ;
+    fa:decision "Aprobado" ;
+    fa:evaluaA fa:S_0009 ;
+    fa:puntaje 581 ;
+    fa:realizadaPor fa:FinScore_v2_3 .
+
+fa:Ev_S_0009_v2_4 a owl:NamedIndividual,
+        fa:Evaluacion ;
+    rdfs:label "Evaluación S-0009 · v2.4"@es ;
+    fa:decision "Aprobado" ;
+    fa:evaluaA fa:S_0009 ;
+    fa:puntaje 568 ;
+    fa:realizadaPor fa:FinScore_v2_4 .
+
+fa:Ev_S_0010_v2_3 a owl:NamedIndividual,
+        fa:Evaluacion ;
+    rdfs:label "Evaluación S-0010 · v2.3"@es ;
+    fa:decision "Rechazado" ;
+    fa:evaluaA fa:S_0010 ;
+    fa:puntaje 286 ;
+    fa:realizadaPor fa:FinScore_v2_3 .
+
+fa:Ev_S_0010_v2_4 a owl:NamedIndividual,
+        fa:Evaluacion ;
+    rdfs:label "Evaluación S-0010 · v2.4"@es ;
+    fa:decision "Rechazado" ;
+    fa:evaluaA fa:S_0010 ;
+    fa:puntaje 281 ;
+    fa:realizadaPor fa:FinScore_v2_4 .
+
+fa:Ev_S_0015_v2_3 a owl:NamedIndividual,
+        fa:Evaluacion ;
+    rdfs:label "Evaluación S-0015 · v2.3"@es ;
+    fa:decision "Rechazado" ;
+    fa:evaluaA fa:S_0015 ;
+    fa:puntaje 362 ;
+    fa:realizadaPor fa:FinScore_v2_3 .
+
+fa:Ev_S_0015_v2_4 a owl:NamedIndividual,
+        fa:Evaluacion ;
+    rdfs:label "Evaluación S-0015 · v2.4"@es ;
+    fa:decision "Aprobado" ;
+    fa:evaluaA fa:S_0015 ;
+    fa:puntaje 570 ;
+    fa:realizadaPor fa:FinScore_v2_4 .
+
+fa:Ev_S_0016_v2_3 a owl:NamedIndividual,
+        fa:Evaluacion ;
+    rdfs:label "Evaluación S-0016 · v2.3"@es ;
+    fa:decision "Aprobado" ;
+    fa:evaluaA fa:S_0016 ;
+    fa:puntaje 606 ;
+    fa:realizadaPor fa:FinScore_v2_3 .
+
+fa:Ev_S_0016_v2_4 a owl:NamedIndividual,
+        fa:Evaluacion ;
+    rdfs:label "Evaluación S-0016 · v2.4"@es ;
+    fa:decision "Aprobado" ;
+    fa:evaluaA fa:S_0016 ;
+    fa:puntaje 714 ;
+    fa:realizadaPor fa:FinScore_v2_4 .
+
+fa:Ev_S_0018_v2_3 a owl:NamedIndividual,
+        fa:Evaluacion ;
+    rdfs:label "Evaluación S-0018 · v2.3"@es ;
+    fa:decision "Rechazado" ;
+    fa:evaluaA fa:S_0018 ;
+    fa:puntaje 505 ;
+    fa:realizadaPor fa:FinScore_v2_3 .
+
+fa:Ev_S_0018_v2_4 a owl:NamedIndividual,
+        fa:Evaluacion ;
+    rdfs:label "Evaluación S-0018 · v2.4"@es ;
+    fa:decision "Aprobado" ;
+    fa:evaluaA fa:S_0018 ;
+    fa:puntaje 585 ;
+    fa:realizadaPor fa:FinScore_v2_4 .
+
+fa:Ev_S_0025_v2_3 a owl:NamedIndividual,
+        fa:Evaluacion ;
+    rdfs:label "Evaluación S-0025 · v2.3"@es ;
+    fa:decision "Rechazado" ;
+    fa:evaluaA fa:S_0025 ;
+    fa:puntaje 363 ;
+    fa:realizadaPor fa:FinScore_v2_3 .
+
+fa:Ev_S_0025_v2_4 a owl:NamedIndividual,
+        fa:Evaluacion ;
+    rdfs:label "Evaluación S-0025 · v2.4"@es ;
+    fa:decision "Rechazado" ;
+    fa:evaluaA fa:S_0025 ;
+    fa:puntaje 478 ;
+    fa:realizadaPor fa:FinScore_v2_4 .
+
+fa:Ev_S_0041_v2_3 a owl:NamedIndividual,
+        fa:Evaluacion ;
+    rdfs:label "Evaluación S-0041 · v2.3"@es ;
+    fa:decision "Rechazado" ;
+    fa:evaluaA fa:S_0041 ;
+    fa:puntaje 246 ;
+    fa:realizadaPor fa:FinScore_v2_3 .
+
+fa:Ev_S_0041_v2_4 a owl:NamedIndividual,
+        fa:Evaluacion ;
+    rdfs:label "Evaluación S-0041 · v2.4"@es ;
+    fa:decision "Rechazado" ;
+    fa:evaluaA fa:S_0041 ;
+    fa:puntaje 310 ;
+    fa:realizadaPor fa:FinScore_v2_4 .
+
+fa:Ev_S_0061_v2_3 a owl:NamedIndividual,
+        fa:Evaluacion ;
+    rdfs:label "Evaluación S-0061 · v2.3"@es ;
+    fa:decision "Rechazado" ;
+    fa:evaluaA fa:S_0061 ;
+    fa:puntaje 408 ;
+    fa:realizadaPor fa:FinScore_v2_3 .
+
+fa:Ev_S_0061_v2_4 a owl:NamedIndividual,
+        fa:Evaluacion ;
+    rdfs:label "Evaluación S-0061 · v2.4"@es ;
+    fa:decision "Rechazado" ;
+    fa:evaluaA fa:S_0061 ;
+    fa:puntaje 342 ;
+    fa:realizadaPor fa:FinScore_v2_4 .
+
+fa:Ev_S_0064_v2_3 a owl:NamedIndividual,
+        fa:Evaluacion ;
+    rdfs:label "Evaluación S-0064 · v2.3"@es ;
+    fa:decision "Rechazado" ;
+    fa:evaluaA fa:S_0064 ;
+    fa:puntaje 509 ;
+    fa:realizadaPor fa:FinScore_v2_3 .
+
+fa:Ev_S_0064_v2_4 a owl:NamedIndividual,
+        fa:Evaluacion ;
+    rdfs:label "Evaluación S-0064 · v2.4"@es ;
+    fa:decision "Rechazado" ;
+    fa:evaluaA fa:S_0064 ;
+    fa:puntaje 480 ;
+    fa:realizadaPor fa:FinScore_v2_4 .
+
+fa:Ev_S_0070_v2_3 a owl:NamedIndividual,
+        fa:Evaluacion ;
+    rdfs:label "Evaluación S-0070 · v2.3"@es ;
+    fa:decision "Rechazado" ;
+    fa:evaluaA fa:S_0070 ;
+    fa:puntaje 286 ;
+    fa:realizadaPor fa:FinScore_v2_3 .
+
+fa:Ev_S_0070_v2_4 a owl:NamedIndividual,
+        fa:Evaluacion ;
+    rdfs:label "Evaluación S-0070 · v2.4"@es ;
+    fa:decision "Rechazado" ;
+    fa:evaluaA fa:S_0070 ;
+    fa:puntaje 338 ;
+    fa:realizadaPor fa:FinScore_v2_4 .
+
+fa:Ev_S_0143_v2_3 a owl:NamedIndividual,
+        fa:Evaluacion ;
+    rdfs:label "Evaluación S-0143 · v2.3"@es ;
+    fa:decision "Rechazado" ;
+    fa:evaluaA fa:S_0143 ;
+    fa:puntaje 532 ;
+    fa:realizadaPor fa:FinScore_v2_3 .
+
+fa:Ev_S_0143_v2_4 a owl:NamedIndividual,
+        fa:Evaluacion ;
+    rdfs:label "Evaluación S-0143 · v2.4"@es ;
+    fa:decision "Aprobado" ;
+    fa:evaluaA fa:S_0143 ;
+    fa:puntaje 655 ;
+    fa:realizadaPor fa:FinScore_v2_4 .
+
+fa:Ev_S_0236_v2_3 a owl:NamedIndividual,
+        fa:Evaluacion ;
+    rdfs:label "Evaluación S-0236 · v2.3"@es ;
+    fa:decision "Rechazado" ;
+    fa:evaluaA fa:S_0236 ;
+    fa:puntaje 271 ;
+    fa:realizadaPor fa:FinScore_v2_3 .
+
+fa:Ev_S_0236_v2_4 a owl:NamedIndividual,
+        fa:Evaluacion ;
+    rdfs:label "Evaluación S-0236 · v2.4"@es ;
+    fa:decision "Rechazado" ;
+    fa:evaluaA fa:S_0236 ;
+    fa:puntaje 174 ;
+    fa:realizadaPor fa:FinScore_v2_4 .
+
+fa:Ev_S_0240_v2_3 a owl:NamedIndividual,
+        fa:Evaluacion ;
+    rdfs:label "Evaluación S-0240 · v2.3"@es ;
+    fa:decision "Aprobado" ;
+    fa:evaluaA fa:S_0240 ;
+    fa:puntaje 551 ;
+    fa:realizadaPor fa:FinScore_v2_3 .
+
+fa:Ev_S_0240_v2_4 a owl:NamedIndividual,
+        fa:Evaluacion ;
+    rdfs:label "Evaluación S-0240 · v2.4"@es ;
+    fa:decision "Aprobado" ;
+    fa:evaluaA fa:S_0240 ;
+    fa:puntaje 582 ;
+    fa:realizadaPor fa:FinScore_v2_4 .
+
+fa:Ev_S_0245_v2_3 a owl:NamedIndividual,
+        fa:Evaluacion ;
+    rdfs:label "Evaluación S-0245 · v2.3"@es ;
+    fa:decision "Rechazado" ;
+    fa:evaluaA fa:S_0245 ;
+    fa:puntaje 448 ;
+    fa:realizadaPor fa:FinScore_v2_3 .
+
+fa:Ev_S_0245_v2_4 a owl:NamedIndividual,
+        fa:Evaluacion ;
+    rdfs:label "Evaluación S-0245 · v2.4"@es ;
+    fa:decision "Rechazado" ;
+    fa:evaluaA fa:S_0245 ;
+    fa:puntaje 441 ;
+    fa:realizadaPor fa:FinScore_v2_4 .
+
+fa:Ev_S_0248_v2_3 a owl:NamedIndividual,
+        fa:Evaluacion ;
+    rdfs:label "Evaluación S-0248 · v2.3"@es ;
+    fa:decision "Rechazado" ;
+    fa:evaluaA fa:S_0248 ;
+    fa:puntaje 402 ;
+    fa:realizadaPor fa:FinScore_v2_3 .
+
+fa:Ev_S_0248_v2_4 a owl:NamedIndividual,
+        fa:Evaluacion ;
+    rdfs:label "Evaluación S-0248 · v2.4"@es ;
+    fa:decision "Rechazado" ;
+    fa:evaluaA fa:S_0248 ;
+    fa:puntaje 469 ;
+    fa:realizadaPor fa:FinScore_v2_4 .
+
+fa:Ev_S_0467_v2_3 a owl:NamedIndividual,
+        fa:Evaluacion ;
+    rdfs:label "Evaluación S-0467 · v2.3"@es ;
+    fa:decision "Rechazado" ;
+    fa:evaluaA fa:S_0467 ;
+    fa:puntaje 430 ;
+    fa:realizadaPor fa:FinScore_v2_3 .
+
+fa:Ev_S_0467_v2_4 a owl:NamedIndividual,
+        fa:Evaluacion ;
+    rdfs:label "Evaluación S-0467 · v2.4"@es ;
+    fa:decision "Rechazado" ;
+    fa:evaluaA fa:S_0467 ;
+    fa:puntaje 419 ;
+    fa:realizadaPor fa:FinScore_v2_4 .
+
+fa:Ev_S_0488_v2_3 a owl:NamedIndividual,
+        fa:Evaluacion ;
+    rdfs:label "Evaluación S-0488 · v2.3"@es ;
+    fa:decision "Aprobado" ;
+    fa:evaluaA fa:S_0488 ;
+    fa:puntaje 549 ;
+    fa:realizadaPor fa:FinScore_v2_3 .
+
+fa:Ev_S_0488_v2_4 a owl:NamedIndividual,
+        fa:Evaluacion ;
+    rdfs:label "Evaluación S-0488 · v2.4"@es ;
+    fa:decision "Aprobado" ;
+    fa:evaluaA fa:S_0488 ;
+    fa:puntaje 553 ;
+    fa:realizadaPor fa:FinScore_v2_4 .
+
+fa:Ev_S_0513_v2_4 a owl:NamedIndividual,
+        fa:Evaluacion ;
+    rdfs:label "Evaluación S-0513 · v2.4"@es ;
+    fa:decision "Aprobado" ;
+    fa:evaluaA fa:S_0513 ;
+    fa:puntaje 554 ;
+    fa:realizadaPor fa:FinScore_v2_4 .
+
+fa:Ev_S_0531_v2_3 a owl:NamedIndividual,
+        fa:Evaluacion ;
+    rdfs:label "Evaluación S-0531 · v2.3"@es ;
+    fa:decision "Rechazado" ;
+    fa:evaluaA fa:S_0531 ;
+    fa:puntaje 478 ;
+    fa:realizadaPor fa:FinScore_v2_3 .
+
+fa:Ev_S_0531_v2_4 a owl:NamedIndividual,
+        fa:Evaluacion ;
+    rdfs:label "Evaluación S-0531 · v2.4"@es ;
+    fa:decision "Rechazado" ;
+    fa:evaluaA fa:S_0531 ;
+    fa:puntaje 504 ;
+    fa:realizadaPor fa:FinScore_v2_4 .
+
+fa:Ev_S_0572_v2_3 a owl:NamedIndividual,
+        fa:Evaluacion ;
+    rdfs:label "Evaluación S-0572 · v2.3"@es ;
+    fa:decision "Rechazado" ;
+    fa:evaluaA fa:S_0572 ;
+    fa:puntaje 283 ;
+    fa:realizadaPor fa:FinScore_v2_3 .
+
+fa:Ev_S_0572_v2_4 a owl:NamedIndividual,
+        fa:Evaluacion ;
+    rdfs:label "Evaluación S-0572 · v2.4"@es ;
+    fa:decision "Rechazado" ;
+    fa:evaluaA fa:S_0572 ;
+    fa:puntaje 187 ;
+    fa:realizadaPor fa:FinScore_v2_4 .
+
+fa:Ev_S_0677_v2_4 a owl:NamedIndividual,
+        fa:Evaluacion ;
+    rdfs:label "Evaluación S-0677 · v2.4"@es ;
+    fa:decision "Aprobado" ;
+    fa:evaluaA fa:S_0677 ;
+    fa:puntaje 663 ;
+    fa:realizadaPor fa:FinScore_v2_4 .
+
+fa:Ev_S_0976_v2_3 a owl:NamedIndividual,
+        fa:Evaluacion ;
+    rdfs:label "Evaluación S-0976 · v2.3"@es ;
+    fa:decision "Rechazado" ;
+    fa:evaluaA fa:S_0976 ;
+    fa:puntaje 440 ;
+    fa:realizadaPor fa:FinScore_v2_3 .
+
+fa:Ev_S_0976_v2_4 a owl:NamedIndividual,
+        fa:Evaluacion ;
+    rdfs:label "Evaluación S-0976 · v2.4"@es ;
+    fa:decision "Rechazado" ;
+    fa:evaluaA fa:S_0976 ;
+    fa:puntaje 516 ;
+    fa:realizadaPor fa:FinScore_v2_4 .
+
+fa:Explicabilidad a owl:NamedIndividual,
+        fa:PrincipioEtico ;
+    rdfs:label "Explicabilidad"@es .
+
+fa:GerenciaComercial a owl:NamedIndividual,
+        fa:AreaOrganizacional ;
+    rdfs:label "Gerencia Comercial"@es .
+
+fa:GerenciaExperienciaCliente a owl:NamedIndividual,
+        fa:AreaOrganizacional ;
+    rdfs:label "Gerencia de Experiencia de Cliente"@es .
+
+fa:Grupo30a59 a owl:NamedIndividual,
+        fa:GrupoDePersonas ;
+    rdfs:label "Personas de 30 a 59 años (referencia)"@es .
+
+fa:GrupoChilenos a owl:NamedIndividual,
+        fa:GrupoDePersonas ;
+    rdfs:label "Chilenos (referencia)"@es .
+
+fa:GrupoHistoricamenteRechazados a owl:NamedIndividual,
+        fa:GrupoVulnerable ;
+    rdfs:label "Grupos históricamente rechazados"@es .
+
+fa:GrupoHombres a owl:NamedIndividual,
+        fa:GrupoDePersonas ;
+    rdfs:label "Hombres (referencia)"@es .
+
+fa:GrupoTercerosContactos a owl:NamedIndividual,
+        fa:GrupoDePersonas ;
+    rdfs:label "Terceros en la lista de contactos"@es .
+
+fa:InformeEquidad a owl:Class ;
+    rdfs:label "Informe de equidad"@es ;
+    rdfs:subClassOf fa:Evidencia .
+
+fa:JefaturaAnalisisCredito a owl:NamedIndividual,
+        fa:Cargo ;
+    rdfs:label "Jefatura de Análisis de Crédito"@es ;
+    fa:integra fa:ComiteIA .
+
+fa:MG_4_1 a owl:NamedIndividual,
+        fa:SubcategoriaNIST ;
+    rdfs:label "MG 4.1"@es ;
+    fa:abordaRiesgo fa:R04,
+        fa:R15 ;
+    fa:accion "Botón «Pedir revisión» en la app y canal telefónico; un analista con facultad para revertir responde en 5 días hábiles; las reversiones vuelven a Data Science como señal de error" ;
+    fa:brecha "Brecha alta" ;
+    fa:estadoActual "Inexistente" ;
+    fa:estadoObjetivo "Implementado" ;
+    fa:evidencia "Registro de solicitudes, plazos y reversiones" ;
+    fa:fechaObjetivo "2027-03-31T00:00:00"^^xsd:dateTime ;
+    fa:metricaUmbral "95 % o más respondidas en 5 días hábiles; tasa de reversión mensual (sobre 10 %, revisar el modelo)" ;
+    fa:perteneceAFuncion fa:MANAGE ;
+    fa:responsableTexto "Jefatura de Análisis de Crédito" ;
+    fa:resultadoEsperado "Monitoreo posterior al despliegue con apelación, anulación, incidentes y gestión del cambio" ;
+    fa:valorActual "Solo correo genérico" .
+
+fa:MP_1_1 a owl:NamedIndividual,
+        fa:SubcategoriaNIST ;
+    rdfs:label "MP 1.1"@es ;
+    fa:abordaRiesgo fa:R06,
+        fa:R10 ;
+    fa:accion "Ficha de modelo por versión: finalidad, población, usos prohibidos (cobranza, marketing) y cada variable con su justificación de riesgo. Sin justificación, la variable sale (D11, D12, D13)" ;
+    fa:brecha "Brecha alta" ;
+    fa:estadoActual "Inexistente" ;
+    fa:estadoObjetivo "Implementado" ;
+    fa:evidencia "Ficha de modelo aprobada por el Comité antes de cada despliegue" ;
+    fa:fechaObjetivo "2027-03-31T00:00:00"^^xsd:dateTime ;
+    fa:metricaUmbral "100 % de las versiones con ficha; 0 variables sin justificación documentada" ;
+    fa:perteneceAFuncion fa:MAP ;
+    fa:responsableTexto "Data scientist líder · aprueba Gerencia de Riesgo de Crédito" ;
+    fa:resultadoEsperado "Finalidad, usos beneficiosos, normas, contexto y limitaciones comprendidos y documentados" ;
+    fa:valorActual "Sin ficha de modelo" .
+
+fa:MP_5_1 a owl:NamedIndividual,
+        fa:SubcategoriaNIST ;
+    rdfs:label "MP 5.1"@es ;
+    fa:abordaRiesgo fa:R01,
+        fa:R02,
+        fa:R03,
+        fa:R04,
+        fa:R05,
+        fa:R06,
+        fa:R14 ;
+    fa:accion "Una evaluación que cubra la EIPD de la Ley 21.719 y la evaluación de impacto en derechos fundamentales (art. 27 AI Act), con consulta a organizaciones de migrantes y de personas mayores (GV 5.1)" ;
+    fa:brecha "Brecha alta" ;
+    fa:estadoActual "Inexistente" ;
+    fa:estadoObjetivo "Implementado" ;
+    fa:evidencia "Informe firmado por el DPO y acta de la consulta" ;
+    fa:fechaObjetivo "2027-06-30T00:00:00"^^xsd:dateTime ;
+    fa:metricaUmbral "Hecha antes de cada versión mayor; 100 % de los riesgos críticos con P × I actualizado" ;
+    fa:perteneceAFuncion fa:MAP ;
+    fa:responsableTexto "DPO con Ethics & Compliance" ;
+    fa:resultadoEsperado "Probabilidad y magnitud de cada impacto identificadas y documentadas" ;
+    fa:valorActual "Solo matriz del Avance 1" .
+
+fa:MS_2_9 a owl:NamedIndividual,
+        fa:SubcategoriaNIST ;
+    rdfs:label "MS 2.9"@es ;
+    fa:abordaRiesgo fa:R03 ;
+    fa:accion "2 a 4 códigos de motivo y un contrafactual accionable en cada rechazo, a partir de contribuciones por variable (SHAP); prueba de comprensión con usuarios reales" ;
+    fa:brecha "Brecha alta" ;
+    fa:estadoActual "Inexistente" ;
+    fa:estadoObjetivo "Implementado" ;
+    fa:evidencia "Registro de motivos (D17) y auditoría mensual de una muestra de rechazos" ;
+    fa:fechaObjetivo "2027-03-31T00:00:00"^^xsd:dateTime ;
+    fa:metricaUmbral "100 % de los rechazos con motivos; 80 % o más de comprensión; 0 motivos basados en proxies retirados" ;
+    fa:perteneceAFuncion fa:MEASURE ;
+    fa:responsableTexto "Gerencia de Riesgo de Crédito" ;
+    fa:resultadoEsperado "Modelo explicado y salida interpretada en su contexto" ;
+    fa:valorActual "0 % de rechazos con motivo" .
+
+fa:NoAplicaNoPersonal a owl:NamedIndividual,
+        fa:BaseDeLicitud ;
+    rdfs:label "No aplica (no personal)"@es .
+
+fa:P02 a owl:NamedIndividual,
+        fa:Politica ;
+    rdfs:label "P02 Calidad de datos"@es ;
+    fa:automatizacion "Validaciones, conciliaciones y alertas." ;
+    fa:cubreRiesgo fa:R09,
+        fa:R11,
+        fa:R12 ;
+    fa:descripcion "Normalizar zona preservando dato de origen. Validar dominios, integridad de la decisión, rango y cobertura del lote." ;
+    fa:estableceControl fa:C_R11 ;
+    fa:evidencia "Bitácora de calidad, conteos y registros excluidos." ;
+    fa:frecuencia "Cada lote y antes del cálculo" ;
+    fa:indicador "Registros válidos / lote. Registros clasificados para el análisis territorial." ;
+    fa:responsableTexto "Data Owner responde. Steward e Ingeniería ejecutan." ;
+    fa:tieneResponsable fa:GerenciaRiesgoCredito ;
+    fa:umbral "≥98 % válidos por lote. 100 % de filas conciliadas o con exclusión explícita. Reportar decisiones faltantes." .
+
+fa:ParidadZona a owl:NamedIndividual,
+        fa:Indicador ;
+    rdfs:label "Razón de aprobación periférica / central"@es ;
+    fa:umbralMinimo 0.80 ;
+    fa:unidadMedida "razón" .
+
+fa:ProveedorFinanzasAbiertas a owl:NamedIndividual,
+        fa:DuenoOProveedorDeDatos,
+        fa:FuenteDeDatos,
+        fa:ProveedorExterno ;
+    rdfs:label "Proveedor de Finanzas Abiertas"@es ;
+    fa:cuadrante "Monitorear" ;
+    fa:estrategiaRelacion "Contratos con SLA de calidad y cláusulas de protección de datos" ;
+    fa:influencia "Media" ;
+    fa:interes "Bajo" .
+
+fa:ReglamentoUE a owl:Class ;
+    rdfs:label "Reglamento de la UE"@es ;
+    rdfs:subClassOf fa:Norma .
+
+fa:RevisionHumana a owl:Class ;
+    rdfs:label "Revisión humana"@es ;
+    rdfs:subClassOf fa:Revision .
+
+fa:Rol a owl:Class ;
+    rdfs:label "Rol"@es .
+
+fa:S_0513 a owl:NamedIndividual,
+        fa:Solicitante ;
+    rdfs:label "S-0513"@es ;
+    fa:comuna "Lo Espejo" ;
+    fa:edad 46 ;
+    fa:estabilidadGeo 0.65 ;
+    fa:filaOrigen 514 ;
+    fa:gamaTelefono "Baja" ;
+    fa:grupoZona "Periférica" ;
+    fa:idOriginal "S-0513" ;
+    fa:impago12m false ;
+    fa:ingresoMensualCLP 944000 ;
+    fa:mesesHistorialBuro 0 ;
+    fa:montoUF 15.0 ;
+    fa:nacionalidad "Chilena" ;
+    fa:pctServiciosAlDia 0.851 ;
+    fa:perteneceAGrupo fa:GrupoInformales ;
+    fa:sexo "M" ;
+    fa:tiempoLlenadoMin 4.9 ;
+    fa:tieneEvaluacion fa:Ev_S_0513_v2_4 ;
+    fa:tipoIngreso "Informal" .
+
+fa:S_0677 a owl:NamedIndividual,
+        fa:Solicitante ;
+    rdfs:label "S-0677"@es ;
+    fa:comuna "Ñuñoa" ;
+    fa:edad 33 ;
+    fa:estabilidadGeo 0.89 ;
+    fa:filaOrigen 678 ;
+    fa:gamaTelefono "Alta" ;
+    fa:grupoZona "Central" ;
+    fa:idOriginal "S-0677" ;
+    fa:impago12m false ;
+    fa:ingresoMensualCLP 2690000 ;
+    fa:mesesHistorialBuro 53 ;
+    fa:montoUF 30.0 ;
+    fa:nacionalidad "Chilena" ;
+    fa:pctServiciosAlDia 0.868 ;
+    fa:perteneceAGrupo fa:GrupoInformales ;
+    fa:sexo "M" ;
+    fa:tiempoLlenadoMin 5.0 ;
+    fa:tieneEvaluacion fa:Ev_S_0677_v2_4 ;
+    fa:tipoIngreso "Informal" .
+
+fa:ServiciosYTelcos a owl:NamedIndividual,
+        fa:FuenteDeDatos,
+        fa:ProveedorExterno ;
+    rdfs:label "Empresas de servicios básicos y telcos"@es .
+
+fa:SinBaseIdentificada a owl:NamedIndividual,
+        fa:BaseDeLicitud ;
+    rdfs:label "Sin base identificada"@es .
+
+fa:decision a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "decisión"@es ;
+    rdfs:domain fa:Evaluacion ;
+    rdfs:range xsd:string .
+
+fa:evaluaVersion a owl:ObjectProperty ;
+    rdfs:label "evalúa la versión"@es ;
+    rdfs:domain fa:Medicion ;
+    rdfs:range fa:VersionModelo ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+fa:mitiga a owl:ObjectProperty ;
+    rdfs:label "mitiga"@es ;
+    rdfs:domain fa:Control ;
+    rdfs:range fa:Riesgo ;
+    rdfs:subPropertyOf fa:mitigaRiesgo .
+
+fa:pctServiciosAlDia a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "% de servicios al día"@es ;
+    rdfs:domain fa:Solicitante ;
+    rdfs:range xsd:decimal .
+
+fa:tieneBaseLicitud a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "tiene base de licitud"@es ;
+    rdfs:domain fa:Dato ;
+    rdfs:range fa:BaseDeLicitud .
+
+fa:tieneResultadoEquidad a owl:ObjectProperty ;
+    rdfs:label "tiene resultado de equidad"@es ;
+    rdfs:domain fa:VersionModelo ;
+    rdfs:range fa:ResultadoEquidad .
+
+fa:ClasificacionDeRiesgo a owl:Class ;
+    rdfs:label "Clasificación de riesgo regulatorio"@es .
+
+fa:D08 a owl:NamedIndividual,
+        fa:DatoPersonal ;
+    rdfs:label "D08 Historial de pagos en FinAndes"@es ;
+    fa:descripcion "Comportamiento de pago de créditos anteriores; es la etiqueta del modelo" ;
+    fa:equivalenteHomeCredit "TARGET (impago)" ;
+    fa:identificador "D08" ;
+    fa:posibleProxy "Revisar" ;
+    fa:provieneDe fa:FuenteCoreCreditos ;
+    fa:puedeRepresentarA fa:GrupoHistoricamenteRechazados ;
+    fa:retencion "Solo existe para aprobados: riesgo de sesgo histórico" ;
+    fa:tieneBaseLicitud fa:EjecucionDeContrato ;
+    fa:tieneResponsable fa:GerenciaRiesgoCredito ;
+    fa:tieneUso fa:UsoEntrenamiento ;
+    fa:titularDatos "Cliente" .
+
+fa:D10 a owl:NamedIndividual,
+        fa:DatoPersonal ;
+    rdfs:label "D10 Pagos de servicios básicos y recargas"@es ;
+    fa:descripcion "Puntualidad de pago de luz, agua y telefonía" ;
+    fa:identificador "D10" ;
+    fa:posibleProxy "Revisar" ;
+    fa:provieneDe fa:ServiciosYTelcos ;
+    fa:puedeRepresentarA fa:GrupoComunasPerifericas ;
+    fa:retencion "Calidad dispar entre proveedores" ;
+    fa:tieneBaseLicitud fa:Consentimiento ;
+    fa:tieneResponsable fa:GerenciaRiesgoCredito ;
+    fa:tieneUso fa:UsoEntrenamientoEInferencia ;
+    fa:titularDatos "Solicitante" .
+
+fa:D11 a owl:NamedIndividual,
+        fa:DatoPersonal ;
+    rdfs:label "D11 Modelo y gama del teléfono"@es ;
+    fa:descripcion "Marca, modelo y sistema operativo del dispositivo" ;
+    fa:esProxyDe fa:GrupoComunasPerifericas ;
+    fa:identificador "D11" ;
+    fa:posibleProxy "Sí" ;
+    fa:provieneDe fa:FuenteSDKApp ;
+    fa:retencion "Se propone eliminar del modelo (sin justificación legítima)" ;
+    fa:tieneBaseLicitud fa:PorVerificar ;
+    fa:tieneResponsable fa:GerenciaProductoDigital ;
+    fa:tieneUso fa:UsoEntrenamientoEInferencia ;
+    fa:titularDatos "Solicitante" .
+
+fa:D13 a owl:NamedIndividual,
+        fa:DatoPersonal ;
+    rdfs:label "D13 Geolocalización del dispositivo"@es ;
+    fa:descripcion "Ubicación frecuente y estabilidad domiciliaria" ;
+    fa:esProxyDe fa:GrupoComunasPerifericas,
+        fa:GrupoMigrantes ;
+    fa:identificador "D13" ;
+    fa:posibleProxy "Sí" ;
+    fa:provieneDe fa:FuenteSDKApp ;
+    fa:retencion "Se propone eliminar del modelo; retención 6 meses" ;
+    fa:tieneBaseLicitud fa:Consentimiento ;
+    fa:tieneResponsable fa:GerenciaProductoDigital ;
+    fa:tieneUso fa:UsoEntrenamientoEInferencia ;
+    fa:titularDatos "Solicitante" .
+
+fa:DatoSensible a owl:Class ;
+    rdfs:label "Dato sensible"@es ;
+    rdfs:comment "Dato sensible según la Ley 21.719."@es ;
+    rdfs:subClassOf fa:DatoPersonal .
+
+fa:Directorio a owl:NamedIndividual,
+        fa:Operador,
+        fa:OrganoColegiado ;
+    rdfs:label "Directorio e inversionistas"@es ;
+    fa:cuadrante "Mantener satisfechos" ;
+    fa:estrategiaRelacion "Informe trimestral de riesgos de IA" ;
+    fa:influencia "Alta" ;
+    fa:interes "Medio" ;
+    fa:queLeImporta "Morosidad, rentabilidad, reputación" .
+
+fa:DuenoOProveedorDeDatos a owl:Class ;
+    rdfs:label "Dueño o proveedor de datos"@es ;
+    rdfs:subClassOf fa:ParteInteresada .
+
+fa:Fuente a owl:Class ;
+    rdfs:label "Fuente de datos"@es .
+
+fa:GOVERN a owl:NamedIndividual,
+        fa:FuncionNIST ;
+    rdfs:label "GOVERN"@es .
+
+fa:GV_1_1 a owl:NamedIndividual,
+        fa:SubcategoriaNIST ;
+    rdfs:label "GV 1.1"@es ;
+    fa:abordaRiesgo fa:R05,
+        fa:R10,
+        fa:R14 ;
+    fa:accion "Mantener la ficha de clasificación como registro regulatorio, con cada obligación ligada a un control y un dueño; revisarla cada trimestre y ante cambios (indicación sustitutiva, reglamentos de la Ley 21.719)" ;
+    fa:brecha "Brecha media" ;
+    fa:estadoActual "Parcial" ;
+    fa:estadoObjetivo "Implementado" ;
+    fa:evidencia "Ficha versionada y acta de revisión del Comité de IA" ;
+    fa:fechaObjetivo "2027-03-31T00:00:00"^^xsd:dateTime ;
+    fa:metricaUmbral "100 % de las obligaciones con control y dueño; revisión cada 90 días o menos" ;
+    fa:perteneceAFuncion fa:GOVERN ;
+    fa:responsableTexto "Delegado de protección de datos (DPO) con Ethics & Compliance" ;
+    fa:resultadoEsperado "Los requisitos legales y regulatorios sobre IA se comprenden, gestionan y documentan" ;
+    fa:valorActual "Ficha creada el 05-12-2026" .
+
+fa:GV_6_1 a owl:NamedIndividual,
+        fa:SubcategoriaNIST ;
+    rdfs:label "GV 6.1"@es ;
+    fa:abordaRiesgo fa:R05,
+        fa:R07,
+        fa:R11 ;
+    fa:accion "Contratos con buró, Finanzas Abiertas, telcos y SDK con SLA de calidad, cláusulas de protección de datos y prohibición de capturas no autorizadas; auditoría de permisos de la app en cada versión" ;
+    fa:brecha "Brecha alta" ;
+    fa:estadoActual "Inexistente" ;
+    fa:estadoObjetivo "Implementado" ;
+    fa:evidencia "Contratos firmados, informe trimestral de calidad por proveedor, reporte de permisos" ;
+    fa:fechaObjetivo "2027-06-30T00:00:00"^^xsd:dateTime ;
+    fa:metricaUmbral "100 % de proveedores con SLA; buró con antigüedad de 30 días o menos; 98 % o más de registros válidos por lote" ;
+    fa:perteneceAFuncion fa:GOVERN ;
+    fa:responsableTexto "Data Owner (Gerencia de Riesgo de Crédito) con Legal y CISO" ;
+    fa:resultadoEsperado "Políticas y procedimientos para riesgos de terceros (datos, software, propiedad intelectual)" ;
+    fa:valorActual "Sin SLA; 98,0 % válidos en datos sintéticos" .
+
+fa:GrupoMujeres a owl:NamedIndividual,
+        fa:GrupoVulnerable ;
+    rdfs:label "Mujeres"@es .
+
+fa:Ley19496 a owl:NamedIndividual,
+        fa:LeyChilena ;
+    rdfs:label "Ley 19.496 de protección de los derechos de los consumidores"@es ;
+    fa:clasificacionFinScore "Aplicable" ;
+    fa:obligaHoy true .
+
+fa:MANAGE a owl:NamedIndividual,
+        fa:FuncionNIST ;
+    rdfs:label "MANAGE"@es .
+
+fa:MS_2_4 a owl:NamedIndividual,
+        fa:SubcategoriaNIST ;
+    rdfs:label "MS 2.4"@es ;
+    fa:abordaRiesgo fa:R11,
+        fa:R12 ;
+    fa:accion "Tablero mensual con estabilidad de la población (PSI), mora a más de 90 días, tasa de aprobación, razón de tasas y calidad de los datos de entrada" ;
+    fa:brecha "Brecha alta" ;
+    fa:estadoActual "Inexistente" ;
+    fa:estadoObjetivo "Implementado" ;
+    fa:evidencia "Tablero y registro de alertas atendidas" ;
+    fa:fechaObjetivo "2027-03-31T00:00:00"^^xsd:dateTime ;
+    fa:metricaUmbral "PSI bajo 0,10 estable, 0,10 a 0,25 revisar, sobre 0,25 recalibrar; mora de 9,5 % o menos; aprobación de 38 % o más; 98 % de registros válidos" ;
+    fa:perteneceAFuncion fa:MEASURE ;
+    fa:responsableTexto "Data scientist líder · Data custodian (Ingeniería de Datos)" ;
+    fa:resultadoEsperado "Funcionamiento y comportamiento monitoreados en producción" ;
+    fa:valorActual "Sin monitoreo" .
+
+fa:OrganismoRegulador a owl:Class ;
+    rdfs:label "Organismo regulador"@es ;
+    rdfs:subClassOf fa:ActorExterno .
+
+fa:OrganoColegiado a owl:Class ;
+    rdfs:label "Órgano colegiado"@es ;
+    rdfs:subClassOf fa:ActorInterno .
+
+fa:PorVerificar a owl:NamedIndividual,
+        fa:BaseDeLicitud ;
+    rdfs:label "Por verificar"@es .
+
+fa:ProveedorVerificacionIdentidad a owl:NamedIndividual,
+        fa:FuenteDeDatos,
+        fa:ProveedorExterno ;
+    rdfs:label "Proveedor de verificación de identidad"@es .
+
+fa:R13 a owl:NamedIndividual,
+        fa:Riesgo ;
+    rdfs:label "R13 Sobreendeudamiento de personas vulnerables"@es ;
+    fa:afectaA fa:GrupoComunasPerifericas,
+        fa:GrupoInformales ;
+    fa:afectadosTexto "los solicitantes de menores ingresos" ;
+    fa:causa "que el modelo optimiza la aprobación sin medir la carga financiera" ;
+    fa:consecuencia "sobreendeudamiento y cobranza" ;
+    fa:cubiertoPorPolitica fa:P01 ;
+    fa:evento "se aprueben créditos que la persona no puede pagar" ;
+    fa:identificador "R13" ;
+    fa:impacto 4 ;
+    fa:mitigadoPor fa:C_R13 ;
+    fa:nivelRiesgo 12 ;
+    fa:probabilidad 3 ;
+    fa:redaccionCompleta "Debido a que el modelo optimiza la aprobación sin medir la carga financiera, podría ocurrir que se aprueben créditos que la persona no puede pagar, lo que provocaría sobreendeudamiento y cobranza a los solicitantes de menores ingresos." ;
+    fa:seAbordaEn fa:MP_5_1 ;
+    fa:tensionaPrincipio fa:NoMaleficencia ;
+    fa:vulneraNorma fa:Ley19496 .
+
+fa:ResultadoVersion a owl:Class ;
+    rdfs:label "Resultado por versión"@es .
+
+fa:S_0001 a owl:NamedIndividual,
+        fa:Solicitante ;
+    rdfs:label "S-0001"@es ;
+    fa:comuna "Puente Alto" ;
+    fa:edad 49 ;
+    fa:estabilidadGeo 0.59 ;
+    fa:filaOrigen 2 ;
+    fa:gamaTelefono "Baja" ;
+    fa:grupoZona "Periférica" ;
+    fa:idOriginal "S-0001" ;
+    fa:impago12m false ;
+    fa:ingresoMensualCLP 713000 ;
+    fa:mesesHistorialBuro 0 ;
+    fa:montoUF 30.0 ;
+    fa:nacionalidad "Chilena" ;
+    fa:pctServiciosAlDia 0.724 ;
+    fa:perteneceAGrupo fa:GrupoInformales ;
+    fa:sexo "F" ;
+    fa:tiempoLlenadoMin 6.3 ;
+    fa:tieneEvaluacion fa:Ev_S_0001_v2_3,
+        fa:Ev_S_0001_v2_4 ;
+    fa:tipoIngreso "Informal" .
+
+fa:S_0004 a owl:NamedIndividual,
+        fa:Solicitante ;
+    rdfs:label "S-0004"@es ;
+    fa:comuna "Las Condes" ;
+    fa:edad 18 ;
+    fa:estabilidadGeo 0.58 ;
+    fa:filaOrigen 5 ;
+    fa:gamaTelefono "Alta" ;
+    fa:grupoZona "Central" ;
+    fa:idOriginal "S-0004" ;
+    fa:impago12m false ;
+    fa:ingresoMensualCLP 1785000 ;
+    fa:mesesHistorialBuro 97 ;
+    fa:montoUF 15.0 ;
+    fa:nacionalidad "Chilena" ;
+    fa:pctServiciosAlDia 0.965 ;
+    fa:perteneceAGrupo fa:GrupoMujeresIndependientes ;
+    fa:sexo "F" ;
+    fa:tiempoLlenadoMin 4.2 ;
+    fa:tieneEvaluacion fa:Ev_S_0004_v2_3,
+        fa:Ev_S_0004_v2_4 ;
+    fa:tipoIngreso "Independiente" .
+
+fa:S_0005 a owl:NamedIndividual,
+        fa:Solicitante ;
+    rdfs:label "S-0005"@es ;
+    fa:comuna "Santiago" ;
+    fa:edad 29 ;
+    fa:estabilidadGeo 0.66 ;
+    fa:filaOrigen 6 ;
+    fa:gamaTelefono "Media" ;
+    fa:grupoZona "Central" ;
+    fa:idOriginal "S-0005" ;
+    fa:impago12m true ;
+    fa:ingresoMensualCLP 769000 ;
+    fa:mesesHistorialBuro 118 ;
+    fa:montoUF 30.0 ;
+    fa:nacionalidad "Chilena" ;
+    fa:pctServiciosAlDia 0.685 ;
+    fa:perteneceAGrupo fa:GrupoInformales ;
+    fa:sexo "M" ;
+    fa:tiempoLlenadoMin 6.1 ;
+    fa:tieneEvaluacion fa:Ev_S_0005_v2_3,
+        fa:Ev_S_0005_v2_4 ;
+    fa:tipoIngreso "Informal" .
+
+fa:S_0006 a owl:NamedIndividual,
+        fa:Solicitante ;
+    rdfs:label "S-0006"@es ;
+    fa:comuna "Las Condes" ;
+    fa:edad 32 ;
+    fa:estabilidadGeo 0.62 ;
+    fa:filaOrigen 7 ;
+    fa:gamaTelefono "Media" ;
+    fa:grupoZona "Central" ;
+    fa:idOriginal "S-0006" ;
+    fa:impago12m true ;
+    fa:ingresoMensualCLP 414000 ;
+    fa:mesesHistorialBuro 68 ;
+    fa:montoUF 30.0 ;
+    fa:nacionalidad "Chilena" ;
+    fa:pctServiciosAlDia 0.471 ;
+    fa:perteneceAGrupo fa:GrupoInformales ;
+    fa:sexo "M" ;
+    fa:tiempoLlenadoMin 3.9 ;
+    fa:tieneEvaluacion fa:Ev_S_0006_v2_3,
+        fa:Ev_S_0006_v2_4 ;
+    fa:tipoIngreso "Informal" .
+
+fa:S_0007 a owl:NamedIndividual,
+        fa:Solicitante ;
+    rdfs:label "S-0007"@es ;
+    fa:comuna "Puente Alto" ;
+    fa:edad 25 ;
+    fa:estabilidadGeo 0.8 ;
+    fa:filaOrigen 8 ;
+    fa:gamaTelefono "Baja" ;
+    fa:grupoZona "Periférica" ;
+    fa:idOriginal "S-0007" ;
+    fa:impago12m false ;
+    fa:ingresoMensualCLP 1021000 ;
+    fa:mesesHistorialBuro 0 ;
+    fa:montoUF 10.0 ;
+    fa:nacionalidad "Chilena" ;
+    fa:pctServiciosAlDia 0.771 ;
+    fa:sexo "M" ;
+    fa:tiempoLlenadoMin 3.8 ;
+    fa:tieneEvaluacion fa:Ev_S_0007_v2_3,
+        fa:Ev_S_0007_v2_4 ;
+    fa:tipoIngreso "Dependiente" .
+
+fa:S_0008 a owl:NamedIndividual,
+        fa:Solicitante ;
+    rdfs:label "S-0008"@es ;
+    fa:comuna "Las Condes" ;
+    fa:edad 73 ;
+    fa:estabilidadGeo 0.57 ;
+    fa:filaOrigen 9 ;
+    fa:gamaTelefono "Media" ;
+    fa:grupoZona "Central" ;
+    fa:idOriginal "S-0008" ;
+    fa:impago12m false ;
+    fa:ingresoMensualCLP 1869000 ;
+    fa:mesesHistorialBuro 13 ;
+    fa:montoUF 5.0 ;
+    fa:nacionalidad "Chilena" ;
+    fa:pctServiciosAlDia 0.989 ;
+    fa:sexo "M" ;
+    fa:tiempoLlenadoMin 11.1 ;
+    fa:tieneEvaluacion fa:Ev_S_0008_v2_3,
+        fa:Ev_S_0008_v2_4 ;
+    fa:tipoIngreso "Independiente" .
+
+fa:S_0009 a owl:NamedIndividual,
+        fa:Solicitante ;
+    rdfs:label "S-0009"@es ;
+    fa:comuna "Las Condes" ;
+    fa:edad 48 ;
+    fa:estabilidadGeo 0.62 ;
+    fa:filaOrigen 10 ;
+    fa:gamaTelefono "Media" ;
+    fa:grupoZona "Central" ;
+    fa:idOriginal "S-0009" ;
+    fa:impago12m false ;
+    fa:ingresoMensualCLP 1103000 ;
+    fa:mesesHistorialBuro 17 ;
+    fa:montoUF 20.0 ;
+    fa:nacionalidad "Chilena" ;
+    fa:pctServiciosAlDia 0.865 ;
+    fa:sexo "F" ;
+    fa:tiempoLlenadoMin 5.5 ;
+    fa:tieneEvaluacion fa:Ev_S_0009_v2_3,
+        fa:Ev_S_0009_v2_4 ;
+    fa:tipoIngreso "Dependiente" .
+
+fa:S_0010 a owl:NamedIndividual,
+        fa:Solicitante ;
+    rdfs:label "S-0010"@es ;
+    fa:comuna "Maipú" ;
+    fa:edad 20 ;
+    fa:estabilidadGeo 0.69 ;
+    fa:filaOrigen 11 ;
+    fa:gamaTelefono "Baja" ;
+    fa:grupoZona "Periférica" ;
+    fa:idOriginal "S-0010" ;
+    fa:impago12m true ;
+    fa:ingresoMensualCLP 1085000 ;
+    fa:mesesHistorialBuro 0 ;
+    fa:montoUF 30.0 ;
+    fa:nacionalidad "Chilena" ;
+    fa:pctServiciosAlDia 0.563 ;
+    fa:perteneceAGrupo fa:GrupoInformales ;
+    fa:sexo "F" ;
+    fa:tiempoLlenadoMin 4.2 ;
+    fa:tieneEvaluacion fa:Ev_S_0010_v2_3,
+        fa:Ev_S_0010_v2_4 ;
+    fa:tipoIngreso "Informal" .
+
+fa:S_0015 a owl:NamedIndividual,
+        fa:Solicitante ;
+    rdfs:label "S-0015"@es ;
+    fa:comuna "Renca" ;
+    fa:edad 75 ;
+    fa:estabilidadGeo 0.49 ;
+    fa:filaOrigen 16 ;
+    fa:gamaTelefono "Baja" ;
+    fa:grupoZona "Periférica" ;
+    fa:idOriginal "S-0015" ;
+    fa:impago12m true ;
+    fa:ingresoMensualCLP 2569000 ;
+    fa:mesesHistorialBuro 0 ;
+    fa:montoUF 15.0 ;
+    fa:nacionalidad "Extranjera" ;
+    fa:pctServiciosAlDia 0.86 ;
+    fa:perteneceAGrupo fa:GrupoMigrantes,
+        fa:GrupoMujeresIndependientes ;
+    fa:sexo "F" ;
+    fa:tiempoLlenadoMin 13.9 ;
+    fa:tieneEvaluacion fa:Ev_S_0015_v2_3,
+        fa:Ev_S_0015_v2_4 ;
+    fa:tipoIngreso "Independiente" .
+
+fa:S_0016 a owl:NamedIndividual,
+        fa:Solicitante ;
+    rdfs:label "S-0016"@es ;
+    fa:comuna "Providencia" ;
+    fa:edad 68 ;
+    fa:estabilidadGeo 0.52 ;
+    fa:filaOrigen 17 ;
+    fa:gamaTelefono "Media" ;
+    fa:grupoZona "Central" ;
+    fa:idOriginal "S-0016" ;
+    fa:impago12m false ;
+    fa:ingresoMensualCLP 1443000 ;
+    fa:mesesHistorialBuro 0 ;
+    fa:montoUF 20.0 ;
+    fa:nacionalidad "Extranjera" ;
+    fa:pctServiciosAlDia 0.985 ;
+    fa:perteneceAGrupo fa:GrupoMigrantes ;
+    fa:sexo "M" ;
+    fa:tiempoLlenadoMin 7.8 ;
+    fa:tieneEvaluacion fa:Ev_S_0016_v2_3,
+        fa:Ev_S_0016_v2_4 ;
+    fa:tipoIngreso "Independiente" .
+
+fa:S_0018 a owl:NamedIndividual,
+        fa:Solicitante ;
+    rdfs:label "S-0018"@es ;
+    fa:comuna "San Bernardo" ;
+    fa:edad 47 ;
+    fa:estabilidadGeo 0.48 ;
+    fa:filaOrigen 19 ;
+    fa:gamaTelefono "Media" ;
+    fa:grupoZona "Periférica" ;
+    fa:idOriginal "S-0018" ;
+    fa:impago12m false ;
+    fa:ingresoMensualCLP 1026000 ;
+    fa:mesesHistorialBuro 0 ;
+    fa:montoUF 5.0 ;
+    fa:nacionalidad "Extranjera" ;
+    fa:pctServiciosAlDia 0.837 ;
+    fa:perteneceAGrupo fa:GrupoMigrantes,
+        fa:GrupoMujeresIndependientes ;
+    fa:sexo "F" ;
+    fa:tiempoLlenadoMin 6.1 ;
+    fa:tieneEvaluacion fa:Ev_S_0018_v2_3,
+        fa:Ev_S_0018_v2_4 ;
+    fa:tipoIngreso "Independiente" .
+
+fa:S_0025 a owl:NamedIndividual,
+        fa:Solicitante ;
+    rdfs:label "S-0025"@es ;
+    fa:comuna "Quilicura" ;
+    fa:edad 62 ;
+    fa:estabilidadGeo 0.66 ;
+    fa:filaOrigen 26 ;
+    fa:gamaTelefono "Media" ;
+    fa:grupoZona "Periférica" ;
+    fa:idOriginal "S-0025" ;
+    fa:impago12m false ;
+    fa:ingresoMensualCLP 701000 ;
+    fa:mesesHistorialBuro 0 ;
+    fa:montoUF 20.0 ;
+    fa:nacionalidad "Chilena" ;
+    fa:pctServiciosAlDia 0.837 ;
+    fa:perteneceAGrupo fa:GrupoMujeresIndependientes ;
+    fa:sexo "F" ;
+    fa:tiempoLlenadoMin 13.5 ;
+    fa:tieneEvaluacion fa:Ev_S_0025_v2_3,
+        fa:Ev_S_0025_v2_4 ;
+    fa:tipoIngreso "Independiente" .
+
+fa:S_0041 a owl:NamedIndividual,
+        fa:Solicitante ;
+    rdfs:label "S-0041"@es ;
+    fa:comuna "San Bernardo" ;
+    fa:edad 22 ;
+    fa:estabilidadGeo 0.51 ;
+    fa:filaOrigen 42 ;
+    fa:gamaTelefono "Baja" ;
+    fa:grupoZona "Periférica" ;
+    fa:idOriginal "S-0041" ;
+    fa:impago12m false ;
+    fa:ingresoMensualCLP 919000 ;
+    fa:mesesHistorialBuro 0 ;
+    fa:montoUF 50.0 ;
+    fa:nacionalidad "Extranjera" ;
+    fa:pctServiciosAlDia 0.678 ;
+    fa:perteneceAGrupo fa:GrupoInformales,
+        fa:GrupoMigrantes ;
+    fa:sexo "M" ;
+    fa:tiempoLlenadoMin 6.6 ;
+    fa:tieneEvaluacion fa:Ev_S_0041_v2_3,
+        fa:Ev_S_0041_v2_4 ;
+    fa:tipoIngreso "Informal" .
+
+fa:S_0061 a owl:NamedIndividual,
+        fa:Solicitante ;
+    rdfs:label "S-0061"@es ;
+    fa:comuna "Providencia" ;
+    fa:edad 43 ;
+    fa:estabilidadGeo 0.63 ;
+    fa:filaOrigen 62 ;
+    fa:gamaTelefono "Media" ;
+    fa:grupoZona "Central" ;
+    fa:idOriginal "S-0061" ;
+    fa:impago12m false ;
+    fa:ingresoMensualCLP 1176000 ;
+    fa:mesesHistorialBuro 101 ;
+    fa:montoUF 5.0 ;
+    fa:nacionalidad "Extranjera" ;
+    fa:pctServiciosAlDia 0.594 ;
+    fa:perteneceAGrupo fa:GrupoMigrantes,
+        fa:GrupoMujeresIndependientes ;
+    fa:sexo "F" ;
+    fa:tiempoLlenadoMin 4.4 ;
+    fa:tieneEvaluacion fa:Ev_S_0061_v2_3,
+        fa:Ev_S_0061_v2_4 ;
+    fa:tipoIngreso "Independiente" .
+
+fa:S_0064 a owl:NamedIndividual,
+        fa:Solicitante ;
+    rdfs:label "S-0064"@es ;
+    fa:comuna "Lo Espejo" ;
+    fa:edad 59 ;
+    fa:estabilidadGeo 0.58 ;
+    fa:filaOrigen 65 ;
+    fa:gamaTelefono "Alta" ;
+    fa:grupoZona "Periférica" ;
+    fa:idOriginal "S-0064" ;
+    fa:impago12m true ;
+    fa:ingresoMensualCLP 992000 ;
+    fa:mesesHistorialBuro 0 ;
+    fa:montoUF 10.0 ;
+    fa:nacionalidad "Chilena" ;
+    fa:pctServiciosAlDia 0.715 ;
+    fa:perteneceAGrupo fa:GrupoInformales ;
+    fa:sexo "M" ;
+    fa:tiempoLlenadoMin 4.3 ;
+    fa:tieneEvaluacion fa:Ev_S_0064_v2_3,
+        fa:Ev_S_0064_v2_4 ;
+    fa:tipoIngreso "Informal" .
+
+fa:S_0070 a owl:NamedIndividual,
+        fa:Solicitante ;
+    rdfs:label "S-0070"@es ;
+    fa:comuna "Cerro Navia" ;
+    fa:edad 26 ;
+    fa:estabilidadGeo 0.4 ;
+    fa:filaOrigen 71 ;
+    fa:gamaTelefono "Media" ;
+    fa:grupoZona "Periférica" ;
+    fa:idOriginal "S-0070" ;
+    fa:impago12m true ;
+    fa:ingresoMensualCLP 596000 ;
+    fa:mesesHistorialBuro 0 ;
+    fa:montoUF 20.0 ;
+    fa:nacionalidad "Extranjera" ;
+    fa:pctServiciosAlDia 0.693 ;
+    fa:perteneceAGrupo fa:GrupoInformales,
+        fa:GrupoMigrantes ;
+    fa:sexo "F" ;
+    fa:tiempoLlenadoMin 5.9 ;
+    fa:tieneEvaluacion fa:Ev_S_0070_v2_3,
+        fa:Ev_S_0070_v2_4 ;
+    fa:tipoIngreso "Informal" .
+
+fa:S_0143 a owl:NamedIndividual,
+        fa:Solicitante ;
+    rdfs:label "S-0143"@es ;
+    fa:comuna "Lo Espejo" ;
+    fa:edad 61 ;
+    fa:estabilidadGeo 0.56 ;
+    fa:filaOrigen 144 ;
+    fa:gamaTelefono "Baja" ;
+    fa:grupoZona "Periférica" ;
+    fa:idOriginal "S-0143" ;
+    fa:impago12m false ;
+    fa:ingresoMensualCLP 786000 ;
+    fa:mesesHistorialBuro 51 ;
+    fa:montoUF 5.0 ;
+    fa:nacionalidad "Extranjera" ;
+    fa:pctServiciosAlDia 0.949 ;
+    fa:perteneceAGrupo fa:GrupoMigrantes ;
+    fa:sexo "F" ;
+    fa:tiempoLlenadoMin 10.2 ;
+    fa:tieneEvaluacion fa:Ev_S_0143_v2_3,
+        fa:Ev_S_0143_v2_4 ;
+    fa:tipoIngreso "Pensionado" .
+
+fa:S_0236 a owl:NamedIndividual,
+        fa:Solicitante ;
+    rdfs:label "S-0236"@es ;
+    fa:comuna "La Reina" ;
+    fa:edad 21 ;
+    fa:estabilidadGeo 0.66 ;
+    fa:filaOrigen 237 ;
+    fa:gamaTelefono "Alta" ;
+    fa:grupoZona "Central" ;
+    fa:idOriginal "S-0236" ;
+    fa:impago12m true ;
+    fa:ingresoMensualCLP 1197000 ;
+    fa:mesesHistorialBuro 0 ;
+    fa:montoUF 50.0 ;
+    fa:nacionalidad "Extranjera" ;
+    fa:pctServiciosAlDia 0.517 ;
+    fa:perteneceAGrupo fa:GrupoInformales,
+        fa:GrupoMigrantes ;
+    fa:sexo "M" ;
+    fa:tiempoLlenadoMin 4.9 ;
+    fa:tieneEvaluacion fa:Ev_S_0236_v2_3,
+        fa:Ev_S_0236_v2_4 ;
+    fa:tipoIngreso "Informal" .
+
+fa:S_0240 a owl:NamedIndividual,
+        fa:Solicitante ;
+    rdfs:label "S-0240"@es ;
+    fa:comuna "La Reina" ;
+    fa:edad 19 ;
+    fa:estabilidadGeo 0.47 ;
+    fa:filaOrigen 241 ;
+    fa:gamaTelefono "Alta" ;
+    fa:grupoZona "Central" ;
+    fa:idOriginal "S-0240" ;
+    fa:impago12m false ;
+    fa:ingresoMensualCLP 981000 ;
+    fa:mesesHistorialBuro 0 ;
+    fa:montoUF 5.0 ;
+    fa:nacionalidad "Extranjera" ;
+    fa:pctServiciosAlDia 0.841 ;
+    fa:perteneceAGrupo fa:GrupoMigrantes ;
+    fa:sexo "M" ;
+    fa:tiempoLlenadoMin 5.5 ;
+    fa:tieneEvaluacion fa:Ev_S_0240_v2_3,
+        fa:Ev_S_0240_v2_4 ;
+    fa:tipoIngreso "Independiente" .
+
+fa:S_0245 a owl:NamedIndividual,
+        fa:Solicitante ;
+    rdfs:label "S-0245"@es ;
+    fa:comuna "Lo Espejo" ;
+    fa:edad 44 ;
+    fa:estabilidadGeo 0.51 ;
+    fa:filaOrigen 246 ;
+    fa:gamaTelefono "Media" ;
+    fa:grupoZona "Periférica" ;
+    fa:idOriginal "S-0245" ;
+    fa:impago12m true ;
+    fa:ingresoMensualCLP 462000 ;
+    fa:mesesHistorialBuro 100 ;
+    fa:montoUF 20.0 ;
+    fa:nacionalidad "Extranjera" ;
+    fa:pctServiciosAlDia 0.852 ;
+    fa:perteneceAGrupo fa:GrupoMigrantes ;
+    fa:sexo "M" ;
+    fa:tiempoLlenadoMin 5.4 ;
+    fa:tieneEvaluacion fa:Ev_S_0245_v2_3,
+        fa:Ev_S_0245_v2_4 ;
+    fa:tipoIngreso "Independiente" .
+
+fa:S_0248 a owl:NamedIndividual,
+        fa:Solicitante ;
+    rdfs:label "S-0248"@es ;
+    fa:comuna "Renca" ;
+    fa:edad 65 ;
+    fa:estabilidadGeo 0.65 ;
+    fa:filaOrigen 249 ;
+    fa:gamaTelefono "Media" ;
+    fa:grupoZona "Periférica" ;
+    fa:idOriginal "S-0248" ;
+    fa:impago12m true ;
+    fa:ingresoMensualCLP 511000 ;
+    fa:mesesHistorialBuro 21 ;
+    fa:montoUF 20.0 ;
+    fa:nacionalidad "Chilena" ;
+    fa:pctServiciosAlDia 0.845 ;
+    fa:sexo "F" ;
+    fa:tiempoLlenadoMin 13.5 ;
+    fa:tieneEvaluacion fa:Ev_S_0248_v2_3,
+        fa:Ev_S_0248_v2_4 ;
+    fa:tipoIngreso "Pensionado" .
+
+fa:S_0467 a owl:NamedIndividual,
+        fa:Solicitante ;
+    rdfs:label "S-0467"@es ;
+    fa:comuna "Ñuñoa" ;
+    fa:edad 71 ;
+    fa:estabilidadGeo 0.88 ;
+    fa:filaOrigen 468 ;
+    fa:gamaTelefono "Media" ;
+    fa:grupoZona "Central" ;
+    fa:idOriginal "S-0467" ;
+    fa:impago12m true ;
+    fa:ingresoMensualCLP 411000 ;
+    fa:mesesHistorialBuro 60 ;
+    fa:montoUF 20.0 ;
+    fa:nacionalidad "Chilena" ;
+    fa:pctServiciosAlDia 0.856 ;
+    fa:sexo "M" ;
+    fa:tiempoLlenadoMin 11.7 ;
+    fa:tieneEvaluacion fa:Ev_S_0467_v2_3,
+        fa:Ev_S_0467_v2_4 ;
+    fa:tipoIngreso "Pensionado" .
+
+fa:S_0488 a owl:NamedIndividual,
+        fa:Solicitante ;
+    rdfs:label "S-0488"@es ;
+    fa:comuna "La Reina" ;
+    fa:edad 46 ;
+    fa:estabilidadGeo 0.75 ;
+    fa:filaOrigen 489 ;
+    fa:gamaTelefono "Media" ;
+    fa:grupoZona "Central" ;
+    fa:idOriginal "S-0488" ;
+    fa:impago12m false ;
+    fa:ingresoMensualCLP 1258000 ;
+    fa:mesesHistorialBuro 0 ;
+    fa:montoUF 5.0 ;
+    fa:nacionalidad "Chilena" ;
+    fa:pctServiciosAlDia 0.803 ;
+    fa:sexo "F" ;
+    fa:tiempoLlenadoMin 5.3 ;
+    fa:tieneEvaluacion fa:Ev_S_0488_v2_3,
+        fa:Ev_S_0488_v2_4 ;
+    fa:tipoIngreso "Dependiente" .
+
+fa:S_0531 a owl:NamedIndividual,
+        fa:Solicitante ;
+    rdfs:label "S-0531"@es ;
+    fa:comuna "Vitacura" ;
+    fa:edad 38 ;
+    fa:estabilidadGeo 0.59 ;
+    fa:filaOrigen 532 ;
+    fa:gamaTelefono "Alta" ;
+    fa:grupoZona "Central" ;
+    fa:idOriginal "S-0531" ;
+    fa:impago12m true ;
+    fa:ingresoMensualCLP 650000 ;
+    fa:mesesHistorialBuro 0 ;
+    fa:montoUF 20.0 ;
+    fa:nacionalidad "Extranjera" ;
+    fa:pctServiciosAlDia 0.844 ;
+    fa:perteneceAGrupo fa:GrupoMigrantes ;
+    fa:sexo "M" ;
+    fa:tiempoLlenadoMin 8.3 ;
+    fa:tieneEvaluacion fa:Ev_S_0531_v2_3,
+        fa:Ev_S_0531_v2_4 ;
+    fa:tipoIngreso "Dependiente" .
+
+fa:S_0572 a owl:NamedIndividual,
+        fa:Solicitante ;
+    rdfs:label "S-0572"@es ;
+    fa:comuna "San Bernardo" ;
+    fa:edad 58 ;
+    fa:estabilidadGeo 0.69 ;
+    fa:filaOrigen 573 ;
+    fa:gamaTelefono "Media" ;
+    fa:grupoZona "Periférica" ;
+    fa:idOriginal "S-0572" ;
+    fa:impago12m true ;
+    fa:ingresoMensualCLP 403000 ;
+    fa:mesesHistorialBuro 97 ;
+    fa:montoUF 50.0 ;
+    fa:nacionalidad "Chilena" ;
+    fa:pctServiciosAlDia 0.788 ;
+    fa:perteneceAGrupo fa:GrupoInformales ;
+    fa:sexo "M" ;
+    fa:tiempoLlenadoMin 6.2 ;
+    fa:tieneEvaluacion fa:Ev_S_0572_v2_3,
+        fa:Ev_S_0572_v2_4 ;
+    fa:tipoIngreso "Informal" .
+
+fa:S_0976 a owl:NamedIndividual,
+        fa:Solicitante ;
+    rdfs:label "S-0976"@es ;
+    fa:comuna "Quilicura" ;
+    fa:edad 23 ;
+    fa:estabilidadGeo 0.55 ;
+    fa:filaOrigen 977 ;
+    fa:gamaTelefono "Media" ;
+    fa:grupoZona "Periférica" ;
+    fa:idOriginal "S-0976" ;
+    fa:impago12m false ;
+    fa:ingresoMensualCLP 992000 ;
+    fa:mesesHistorialBuro 0 ;
+    fa:montoUF 15.0 ;
+    fa:nacionalidad "Chilena" ;
+    fa:pctServiciosAlDia 0.869 ;
+    fa:sexo "M" ;
+    fa:tiempoLlenadoMin 7.8 ;
+    fa:tieneEvaluacion fa:Ev_S_0976_v2_3,
+        fa:Ev_S_0976_v2_4 ;
+    fa:tipoIngreso "Dependiente" .
+
+fa:UsoNoSeUsaEnModelo a owl:NamedIndividual,
+        fa:UsoDelDato ;
+    rdfs:label "No se usa en el modelo"@es .
+
+fa:esEntradaDe a owl:ObjectProperty ;
+    rdfs:label "es entrada de"@es ;
+    rdfs:domain fa:Dato ;
+    rdfs:range fa:VersionModelo .
+
+fa:Acceso a owl:Class ;
+    rdfs:label "Acceso a datos"@es .
+
+fa:Beneficencia a owl:NamedIndividual,
+        fa:PrincipioEtico ;
+    rdfs:label "Beneficencia"@es .
+
+fa:ControlDetectivo a owl:Class ;
+    rdfs:label "Control detectivo"@es ;
+    rdfs:subClassOf fa:Control .
+
+fa:D07 a owl:NamedIndividual,
+        fa:DatoPersonal ;
+    rdfs:label "D07 Deuda consolidada y morosidades"@es ;
+    fa:descripcion "Deuda vigente, morosidades y protestos" ;
+    fa:equivalenteHomeCredit "tabla bureau" ;
+    fa:identificador "D07" ;
+    fa:posibleProxy "No" ;
+    fa:provieneDe fa:BuroCredito ;
+    fa:retencion "Datos con antigüedad máxima de 30 días (SLA)" ;
+    fa:tieneBaseLicitud fa:Consentimiento ;
+    fa:tieneResponsable fa:GerenciaRiesgoCredito ;
+    fa:tieneUso fa:UsoEntrenamientoEInferencia ;
+    fa:titularDatos "Solicitante" .
+
+fa:DataScientistLider a owl:NamedIndividual,
+        fa:Cargo ;
+    rdfs:label "Data scientist líder"@es .
+
+fa:Dilema1 a owl:NamedIndividual,
+        fa:Dilema ;
+    rdfs:label "Dilema 1"@es ;
+    fa:generaRiesgo fa:R01,
+        fa:R06 ;
+    fa:involucraA fa:Directorio,
+        fa:EquipoDataScience,
+        fa:GrupoComunasPerifericas,
+        fa:GrupoMigrantes ;
+    fa:opcionA "Mantenerlas: gana la precisión del modelo y el directorio; pierden migrantes y comunas de bajos ingresos" ;
+    fa:opcionB "Eliminarlas: ganan los grupos afectados; se pierde algo de precisión" ;
+    fa:postura "Eliminar la geolocalización y reemplazar la comuna por zonas amplias, siempre que la razón de impacto dispar sea al menos 0,80" ;
+    fa:pregunta "¿Se justifica usar la comuna y la geolocalización, que mejoran la predicción de mora, si actúan como proxy de nivel socioeconómico y nacionalidad?" ;
+    fa:tensionaPrincipio fa:Beneficencia,
+        fa:Justicia .
+
+fa:Dilema2 a owl:NamedIndividual,
+        fa:Dilema ;
+    rdfs:label "Dilema 2"@es ;
+    fa:generaRiesgo fa:R07,
+        fa:R14 ;
+    fa:involucraA fa:AgenciaProteccionDatos,
+        fa:DPO,
+        fa:GrupoSolicitantes ;
+    fa:opcionA "No recolectarlos: gana la privacidad; pierde la capacidad de detectar discriminación" ;
+    fa:opcionB "Recolectarlos de forma voluntaria y aislada: gana la detección de sesgos; aumenta el riesgo de brecha" ;
+    fa:postura "Recolectarlos solo con consentimiento expreso, en un entorno separado y únicamente para auditoría" ;
+    fa:pregunta "¿Se justifica recolectar sexo, nacionalidad y pertenencia a pueblo originario para auditar la equidad si eso aumenta la exposición de datos personales y sensibles?" ;
+    fa:tensionaPrincipio fa:Autonomia,
+        fa:Justicia,
+        fa:NoMaleficencia .
+
+fa:Finalidad a owl:Class ;
+    rdfs:label "Finalidad del tratamiento"@es .
+
+fa:FuenteSDKApp a owl:NamedIndividual,
+        fa:FuenteDeDatos ;
+    rdfs:label "SDK de la app"@es .
+
+fa:GerenciaOperaciones a owl:NamedIndividual,
+        fa:AreaOrganizacional ;
+    rdfs:label "Gerencia de Operaciones"@es .
+
+fa:GrupoComunasCentrales a owl:NamedIndividual,
+        fa:GrupoDePersonas ;
+    rdfs:label "Comunas centrales (referencia)"@es .
+
+fa:Ley20609 a owl:NamedIndividual,
+        fa:LeyChilena ;
+    rdfs:label "Ley 20.609 contra la discriminación"@es ;
+    fa:clasificacionFinScore "Aplicable" ;
+    fa:obligaHoy true .
+
+fa:Lote a owl:Class ;
+    rdfs:label "Lote de solicitudes"@es .
+
+fa:MAP a owl:NamedIndividual,
+        fa:FuncionNIST ;
+    rdfs:label "MAP"@es .
+
+fa:MEASURE a owl:NamedIndividual,
+        fa:FuncionNIST ;
+    rdfs:label "MEASURE"@es .
+
+fa:Operador a owl:Class ;
+    rdfs:label "Operador"@es ;
+    rdfs:subClassOf fa:ParteInteresada .
+
+fa:ProveedorExterno a owl:Class ;
+    rdfs:label "Proveedor externo de datos"@es ;
+    rdfs:subClassOf fa:ActorExterno .
+
+fa:R08 a owl:NamedIndividual,
+        fa:Riesgo ;
+    rdfs:label "R08 Datos reales en ambientes de desarrollo"@es ;
+    fa:afectaA fa:GrupoSolicitantes ;
+    fa:afectadosTexto "los clientes y solicitantes" ;
+    fa:causa "que se copian datos de producción para entrenar y probar sin enmascararlos" ;
+    fa:consecuencia "una brecha de confidencialidad" ;
+    fa:cubiertoPorPolitica fa:P03 ;
+    fa:evento "datos de clientes queden expuestos fuera de producción" ;
+    fa:identificador "R08" ;
+    fa:impacto 4 ;
+    fa:mitigadoPor fa:C_R08 ;
+    fa:nivelRiesgo 12 ;
+    fa:probabilidad 3 ;
+    fa:redaccionCompleta "Debido a que se copian datos de producción para entrenar y probar sin enmascararlos, podría ocurrir que datos de clientes queden expuestos fuera de producción, lo que provocaría una brecha de confidencialidad a los clientes y solicitantes." ;
+    fa:seAbordaEn fa:GV_6_1 ;
+    fa:tensionaPrincipio fa:NoMaleficencia ;
+    fa:vulneraNorma fa:Ley21719 .
+
+fa:R15 a owl:NamedIndividual,
+        fa:Riesgo ;
+    rdfs:label "R15 Exclusión de quienes no usan la app"@es ;
+    fa:afectaA fa:GrupoMayores60,
+        fa:GrupoSinTelefonoInteligente ;
+    fa:afectadosTexto "personas mayores y de menores ingresos" ;
+    fa:causa "que la solicitud solo se puede hacer por la app en un teléfono inteligente" ;
+    fa:consecuencia "exclusión digital del crédito" ;
+    fa:evento "personas sin teléfono adecuado o sin datos móviles no puedan postular" ;
+    fa:identificador "R15" ;
+    fa:impacto 3 ;
+    fa:mitigadoPor fa:C_R15 ;
+    fa:nivelRiesgo 9 ;
+    fa:probabilidad 3 ;
+    fa:redaccionCompleta "Debido a que la solicitud solo se puede hacer por la app en un teléfono inteligente, podría ocurrir que personas sin teléfono adecuado o sin datos móviles no puedan postular, lo que provocaría exclusión digital del crédito a personas mayores y de menores ingresos." ;
+    fa:seAbordaEn fa:MP_5_2 ;
+    fa:tensionaPrincipio fa:Beneficencia,
+        fa:Justicia ;
+    fa:vulneraNorma fa:Ley19496 .
+
+fa:Regulador a owl:Class ;
+    rdfs:label "Regulador"@es ;
+    rdfs:subClassOf fa:ParteInteresada .
+
+fa:Revision a owl:Class ;
+    rdfs:label "Revisión"@es .
+
+fa:RolDAMA a owl:Class ;
+    rdfs:label "Rol DAMA"@es ;
+    rdfs:comment "Rol de gobernanza de datos según DAMA-DMBOK (2017)."@es ;
+    rdfs:subClassOf fa:Rol .
+
+fa:Zona a owl:Class ;
+    rdfs:label "Zona geográfica"@es .
+
+fa:edad a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "edad"@es ;
+    rdfs:domain fa:Solicitante ;
+    rdfs:range xsd:integer .
+
+fa:Afectado a owl:Class ;
+    rdfs:label "Afectado"@es ;
+    rdfs:subClassOf fa:ParteInteresada .
+
+fa:D09 a owl:NamedIndividual,
+        fa:DatoPersonal ;
+    rdfs:label "D09 Movimientos de cuenta (Open Finance)"@es ;
+    fa:descripcion "Ingresos recurrentes, saldo promedio y gastos de los últimos 6 meses" ;
+    fa:identificador "D09" ;
+    fa:posibleProxy "Revisar" ;
+    fa:provieneDe fa:ProveedorFinanzasAbiertas ;
+    fa:puedeRepresentarA fa:GrupoInformales ;
+    fa:retencion "Consentimiento específico y revocable; cifrado; retención 2 años" ;
+    fa:tieneBaseLicitud fa:Consentimiento ;
+    fa:tieneResponsable fa:GerenciaRiesgoCredito ;
+    fa:tieneUso fa:UsoEntrenamientoEInferencia ;
+    fa:titularDatos "Solicitante" .
+
+fa:Decision a owl:Class ;
+    rdfs:label "Decisión"@es .
+
+fa:GerenciaProductoDigital a owl:NamedIndividual,
+        fa:AreaOrganizacional ;
+    rdfs:label "Gerencia de Producto Digital"@es .
+
+fa:LeyChilena a owl:Class ;
+    rdfs:label "Ley chilena"@es ;
+    rdfs:subClassOf fa:Norma .
+
+fa:MS_2_11 a owl:NamedIndividual,
+        fa:SubcategoriaNIST ;
+    rdfs:label "MS 2.11"@es ;
+    fa:abordaRiesgo fa:R01,
+        fa:R02,
+        fa:R06,
+        fa:R09 ;
+    fa:accion "Prueba de paridad antes de cada versión y cada mes, por zona, nacionalidad, edad y sexo, en el entorno de auditoría separado (D03, D04, D16). Detalle en Checkin_Measure" ;
+    fa:brecha "Brecha media" ;
+    fa:estadoActual "Parcial" ;
+    fa:estadoObjetivo "Implementado" ;
+    fa:evidencia "Informe mensual de equidad firmado por un validador que no desarrolló el modelo (MS 1.3)" ;
+    fa:fechaObjetivo "2027-03-31T00:00:00"^^xsd:dateTime ;
+    fa:metricaUmbral "Razón de tasas de 0,80 o más (bloqueante); alerta entre 0,80 y 0,85; brecha entre buenos pagadores de 5 pp o menos" ;
+    fa:perteneceAFuncion fa:MEASURE ;
+    fa:responsableTexto "Data scientist líder calcula · validador independiente revisa" ;
+    fa:resultadoEsperado "Equidad y sesgo evaluados y resultados documentados" ;
+    fa:valorActual "Zona v2.3: 0.44 · v2.4: 0.71" .
+
+fa:UsoMonitoreoAuditoria a owl:NamedIndividual,
+        fa:UsoDelDato ;
+    rdfs:label "Monitoreo o auditoría"@es .
+
+fa:ActorInterno a owl:Class ;
+    rdfs:label "Actor interno de FinAndes"@es ;
+    rdfs:subClassOf fa:Agente .
+
+fa:Autonomia a owl:NamedIndividual,
+        fa:PrincipioEtico ;
+    rdfs:label "Autonomía"@es .
+
+fa:Cargo a owl:Class ;
+    rdfs:label "Cargo"@es ;
+    rdfs:subClassOf fa:ActorInterno .
+
+fa:FuenteFormularioApp a owl:NamedIndividual,
+        fa:FuenteDeDatos ;
+    rdfs:label "Formulario de solicitud (app)"@es .
+
+fa:FuncionNIST a owl:Class ;
+    rdfs:label "Función NIST AI RMF"@es .
+
+fa:GrupoMayores60 a owl:NamedIndividual,
+        fa:Afectado,
+        fa:GrupoVulnerable ;
+    rdfs:label "Personas de 60 años o más"@es ;
+    fa:cuadrante "Mantener informados" ;
+    fa:estrategiaRelacion "Informar y dar voz: canal asistido por teléfono" ;
+    fa:influencia "Baja" ;
+    fa:interes "Alto" ;
+    fa:queLeImporta "Castigo por velocidad de llenado o gama del teléfono" .
+
+fa:GrupoMujeresIndependientes a owl:NamedIndividual,
+        fa:Afectado,
+        fa:GrupoVulnerable ;
+    rdfs:label "Mujeres independientes"@es ;
+    fa:cuadrante "Mantener informados" ;
+    fa:estrategiaRelacion "Informar y dar voz: explicaciones claras y encuesta de experiencia" ;
+    fa:influencia "Baja" ;
+    fa:interes "Alto" .
+
+fa:Indicador a owl:Class ;
+    rdfs:label "Indicador"@es ;
+    rdfs:comment "Define la unidad y los límites de referencia. Cada medición conserva el valor observado para una versión concreta."@es .
+
+fa:NoMaleficencia a owl:NamedIndividual,
+        fa:PrincipioEtico ;
+    rdfs:label "No maleficencia"@es .
+
+fa:Organizacion a owl:Class ;
+    rdfs:label "Organización"@es ;
+    rdfs:subClassOf fa:Agente .
+
+fa:P03 a owl:NamedIndividual,
+        fa:Politica ;
+    rdfs:label "P03 Privacidad"@es ;
+    fa:automatizacion "Trazas y alertas. Evaluación y autorización humanas." ;
+    fa:cubreRiesgo fa:R05,
+        fa:R07,
+        fa:R10,
+        fa:R14 ;
+    fa:descripcion "Revisar finalidad y base de licitud por fuente. Restringir el acceso y separar los datos de auditoría." ;
+    fa:estableceControl fa:C_R05,
+        fa:C_R07,
+        fa:C_R08,
+        fa:C_R10,
+        fa:C_R14 ;
+    fa:evidencia "Inventario, registro de acceso y evaluación de impacto cuando corresponda." ;
+    fa:frecuencia "Antes de activar fuentes y trimestral" ;
+    fa:indicador "Fuentes activas con finalidad y base documentadas. Accesos sin autorización." ;
+    fa:responsableTexto "Data Owner responde. DPO revisa e Ingeniería ejecuta." ;
+    fa:tieneResponsable fa:GerenciaRiesgoCredito ;
+    fa:umbral "100 % de fuentes documentadas antes del uso. 0 accesos no autorizados tolerados." .
+
+fa:PrincipioEtico a owl:Class ;
+    rdfs:label "Principio ético"@es ;
+    rdfs:comment "Cinco principios de IA en sociedad (Floridi y Cowls, 2019)."@es .
+
+fa:R10 a owl:NamedIndividual,
+        fa:Riesgo ;
+    rdfs:label "R10 Uso de Open Finance para otros fines"@es ;
+    fa:afectaA fa:GrupoSolicitantes ;
+    fa:afectadosTexto "los clientes" ;
+    fa:causa "que no hay registro de finalidades ni control de acceso por propósito" ;
+    fa:consecuencia "el incumplimiento del principio de finalidad" ;
+    fa:cubiertoPorPolitica fa:P03 ;
+    fa:evento "los movimientos de cuenta se usen en campañas comerciales" ;
+    fa:identificador "R10" ;
+    fa:impacto 4 ;
+    fa:mitigadoPor fa:C_R10 ;
+    fa:nivelRiesgo 12 ;
+    fa:probabilidad 3 ;
+    fa:redaccionCompleta "Debido a que no hay registro de finalidades ni control de acceso por propósito, podría ocurrir que los movimientos de cuenta se usen en campañas comerciales, lo que provocaría el incumplimiento del principio de finalidad a los clientes." ;
+    fa:seAbordaEn fa:MP_1_1 ;
+    fa:surgeDeDilema fa:Dilema2 ;
+    fa:tensionaPrincipio fa:Autonomia ;
+    fa:usaDato fa:D09 ;
+    fa:vulneraNorma fa:Ley21521,
+        fa:Ley21719 .
+
+fa:UsoDelDato a owl:Class ;
+    rdfs:label "Uso del dato en el sistema"@es .
+
+fa:Consentimiento a owl:NamedIndividual,
+        fa:BaseDeLicitud ;
+    rdfs:label "Consentimiento"@es .
+
+fa:EjecucionDeContrato a owl:NamedIndividual,
+        fa:BaseDeLicitud ;
+    rdfs:label "Ejecución de contrato"@es .
+
+fa:P01 a owl:NamedIndividual,
+        fa:Politica ;
+    rdfs:label "P01 Uso responsable"@es ;
+    fa:automatizacion "Métricas y alertas. Revisión y decisión humanas." ;
+    fa:cubreRiesgo fa:R01,
+        fa:R02,
+        fa:R04,
+        fa:R06,
+        fa:R09 ;
+    fa:descripcion "Prueba de equidad por versión y mensual. Revisión independiente y decisión documentada." ;
+    fa:estableceControl fa:C_R01,
+        fa:C_R02,
+        fa:C_R03,
+        fa:C_R06,
+        fa:C_R12,
+        fa:C_R13 ;
+    fa:evidencia "Informe versionado, acta y tickets." ;
+    fa:frecuencia "Antes de versión y mensual" ;
+    fa:indicador "Razón periférica/central. Brecha territorial sin impago. Respuestas en 5 días hábiles." ;
+    fa:responsableTexto "Comité IA para despliegue. Jefatura de Crédito para solicitudes." ;
+    fa:tieneResponsable fa:ComiteIA ;
+    fa:umbral "Razón ≥0,80. Entre 0,80 y <0,85, revisión del Comité. Brecha objetivo ≤5 pp. ≥95 % de respuestas en plazo." .
+
+fa:R11 a owl:NamedIndividual,
+        fa:Riesgo ;
+    rdfs:label "R11 Datos de proveedores desactualizados"@es ;
+    fa:afectaA fa:GrupoSolicitantes ;
+    fa:afectadosTexto "los solicitantes" ;
+    fa:causa "que el buró y los proveedores no tienen acuerdos de calidad ni validación de entrada" ;
+    fa:consecuencia "rechazos injustos y reclamos" ;
+    fa:cubiertoPorPolitica fa:P02 ;
+    fa:evento "se rechace a personas por deudas ya pagadas o datos erróneos" ;
+    fa:identificador "R11" ;
+    fa:impacto 3 ;
+    fa:mitigadoPor fa:C_R11 ;
+    fa:nivelRiesgo 9 ;
+    fa:probabilidad 3 ;
+    fa:redaccionCompleta "Debido a que el buró y los proveedores no tienen acuerdos de calidad ni validación de entrada, podría ocurrir que se rechace a personas por deudas ya pagadas o datos erróneos, lo que provocaría rechazos injustos y reclamos a los solicitantes." ;
+    fa:seAbordaEn fa:GV_6_1 ;
+    fa:tensionaPrincipio fa:Justicia ;
+    fa:usaDato fa:D07 ;
+    fa:vulneraNorma fa:Ley21719 .
+
+fa:nivelRiesgo a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "nivel (P × I)"@es ;
+    rdfs:domain fa:Riesgo ;
+    rdfs:range xsd:integer .
+
+fa:R05 a owl:NamedIndividual,
+        fa:Riesgo ;
+    rdfs:label "R05 Captura de contactos sin base de licitud"@es ;
+    fa:afectaA fa:GrupoSolicitantes,
+        fa:GrupoTercerosContactos ;
+    fa:afectadosTexto "los solicitantes y las personas de su lista de contactos" ;
+    fa:causa "que el SDK de la versión piloto captura la lista de contactos del teléfono" ;
+    fa:consecuencia "un tratamiento ilícito y posibles sanciones" ;
+    fa:cubiertoPorPolitica fa:P03 ;
+    fa:evento "FinAndes trate datos de terceros que nunca consintieron" ;
+    fa:identificador "R05" ;
+    fa:impacto 4 ;
+    fa:mitigadoPor fa:C_R05 ;
+    fa:nivelRiesgo 12 ;
+    fa:probabilidad 3 ;
+    fa:redaccionCompleta "Debido a que el SDK de la versión piloto captura la lista de contactos del teléfono, podría ocurrir que FinAndes trate datos de terceros que nunca consintieron, lo que provocaría un tratamiento ilícito y posibles sanciones a los solicitantes y las personas de su lista de contactos." ;
+    fa:seAbordaEn fa:GV_1_1 ;
+    fa:surgeDeDilema fa:Dilema2 ;
+    fa:tensionaPrincipio fa:Autonomia,
+        fa:NoMaleficencia ;
+    fa:usaDato fa:D14 ;
+    fa:vulneraNorma fa:Ley21719 .
+
+fa:R07 a owl:NamedIndividual,
+        fa:Riesgo ;
+    rdfs:label "R07 Filtración de datos financieros"@es ;
+    fa:afectaA fa:GrupoSolicitantes ;
+    fa:afectadosTexto "los clientes y solicitantes" ;
+    fa:causa "que los movimientos de Open Finance se guardan sin seudonimizar y con accesos amplios" ;
+    fa:consecuencia "un daño grave a su privacidad y sanciones para FinAndes" ;
+    fa:cubiertoPorPolitica fa:P03 ;
+    fa:evento "se filtren los movimientos de cuenta de miles de clientes" ;
+    fa:identificador "R07" ;
+    fa:impacto 5 ;
+    fa:mitigadoPor fa:C_R07 ;
+    fa:nivelRiesgo 15 ;
+    fa:probabilidad 3 ;
+    fa:redaccionCompleta "Debido a que los movimientos de Open Finance se guardan sin seudonimizar y con accesos amplios, podría ocurrir que se filtren los movimientos de cuenta de miles de clientes, lo que provocaría un daño grave a su privacidad y sanciones para FinAndes a los clientes y solicitantes." ;
+    fa:seAbordaEn fa:MS_2_10 ;
+    fa:surgeDeDilema fa:Dilema2 ;
+    fa:tensionaPrincipio fa:NoMaleficencia ;
+    fa:usaDato fa:D09 ;
+    fa:vulneraNorma fa:Ley21719 .
+
+fa:R09 a owl:NamedIndividual,
+        fa:Riesgo ;
+    rdfs:label "R09 El modelo repite rechazos del pasado"@es ;
+    fa:afectaA fa:GrupoHistoricamenteRechazados ;
+    fa:afectadosTexto "los grupos históricamente rechazados" ;
+    fa:causa "que la etiqueta de impago solo existe para quienes fueron aprobados antes (sesgo de selección)" ;
+    fa:consecuencia "exclusión persistente de grupos rechazados en el pasado" ;
+    fa:evento "el modelo aprenda y perpetúe los rechazos históricos" ;
+    fa:identificador "R09" ;
+    fa:impacto 3 ;
+    fa:mitigadoPor fa:C_R09 ;
+    fa:nivelRiesgo 12 ;
+    fa:probabilidad 4 ;
+    fa:redaccionCompleta "Debido a que la etiqueta de impago solo existe para quienes fueron aprobados antes (sesgo de selección), podría ocurrir que el modelo aprenda y perpetúe los rechazos históricos, lo que provocaría exclusión persistente de grupos rechazados en el pasado a los grupos históricamente rechazados." ;
+    fa:seAbordaEn fa:MS_2_11 ;
+    fa:surgeDeDilema fa:Dilema1 ;
+    fa:tensionaPrincipio fa:Justicia ;
+    fa:usaDato fa:D08 ;
+    fa:vulneraNorma fa:Ley20609 .
+
+fa:R14 a owl:NamedIndividual,
+        fa:Riesgo ;
+    rdfs:label "R14 Consentimiento genérico para datos alternativos"@es ;
+    fa:afectaA fa:GrupoSolicitantes ;
+    fa:afectadosTexto "los solicitantes" ;
+    fa:causa "que se pide un solo consentimiento para todas las fuentes, en letra chica" ;
+    fa:consecuencia "un consentimiento no libre ni informado" ;
+    fa:cubiertoPorPolitica fa:P03 ;
+    fa:evento "las personas autoricen el uso de sus datos sin entender qué aceptan" ;
+    fa:identificador "R14" ;
+    fa:impacto 3 ;
+    fa:mitigadoPor fa:C_R14 ;
+    fa:nivelRiesgo 12 ;
+    fa:probabilidad 4 ;
+    fa:redaccionCompleta "Debido a que se pide un solo consentimiento para todas las fuentes, en letra chica, podría ocurrir que las personas autoricen el uso de sus datos sin entender qué aceptan, lo que provocaría un consentimiento no libre ni informado a los solicitantes." ;
+    fa:seAbordaEn fa:GV_1_1 ;
+    fa:surgeDeDilema fa:Dilema2 ;
+    fa:tensionaPrincipio fa:Autonomia ;
+    fa:usaDato fa:D09,
+        fa:D10,
+        fa:D13 ;
+    fa:vulneraNorma fa:Ley21719 .
+
+fa:Justicia a owl:NamedIndividual,
+        fa:PrincipioEtico ;
+    rdfs:label "Justicia"@es .
+
+fa:Medicion a owl:Class ;
+    rdfs:label "Medición"@es .
+
+fa:ParteInteresada a owl:Class ;
+    rdfs:label "Parte interesada"@es .
+
+fa:R03 a owl:NamedIndividual,
+        fa:Riesgo ;
+    rdfs:label "R03 Rechazos sin motivo comprensible"@es ;
+    fa:afectaA fa:GrupoSolicitantes ;
+    fa:afectadosTexto "los solicitantes rechazados" ;
+    fa:causa "que el modelo es de caja negra (XGBoost con ~400 variables) y el rechazo se comunica con un mensaje genérico" ;
+    fa:consecuencia "indefensión, reclamos y pérdida de confianza" ;
+    fa:cubiertoPorPolitica fa:P01 ;
+    fa:evento "el solicitante no sepa por qué fue rechazado ni qué puede corregir" ;
+    fa:identificador "R03" ;
+    fa:impacto 4 ;
+    fa:mitigadoPor fa:C_R03 ;
+    fa:nivelRiesgo 20 ;
+    fa:probabilidad 5 ;
+    fa:redaccionCompleta "Debido a que el modelo es de caja negra (XGBoost con ~400 variables) y el rechazo se comunica con un mensaje genérico, podría ocurrir que el solicitante no sepa por qué fue rechazado ni qué puede corregir, lo que provocaría indefensión, reclamos y pérdida de confianza a los solicitantes rechazados." ;
+    fa:seAbordaEn fa:MS_2_9 ;
+    fa:surgeDeDilema fa:Dilema3 ;
+    fa:tensionaPrincipio fa:Explicabilidad ;
+    fa:usaDato fa:D17 ;
+    fa:vulneraNorma fa:Ley19496,
+        fa:Ley21719 .
+
+fa:R04 a owl:NamedIndividual,
+        fa:Riesgo ;
+    rdfs:label "R04 Decisión automática sin revisión humana"@es ;
+    fa:afectaA fa:GrupoSolicitantes ;
+    fa:afectadosTexto "los solicitantes rechazados" ;
+    fa:causa "que FinScore aprueba o rechaza en 2 minutos sin intervención humana ni canal de impugnación" ;
+    fa:consecuencia "la vulneración del derecho a oponerse a decisiones automatizadas" ;
+    fa:evento "un rechazo erróneo quede firme sin que nadie lo revise" ;
+    fa:identificador "R04" ;
+    fa:impacto 4 ;
+    fa:mitigadoPor fa:C_R04 ;
+    fa:nivelRiesgo 16 ;
+    fa:probabilidad 4 ;
+    fa:redaccionCompleta "Debido a que FinScore aprueba o rechaza en 2 minutos sin intervención humana ni canal de impugnación, podría ocurrir que un rechazo erróneo quede firme sin que nadie lo revise, lo que provocaría la vulneración del derecho a oponerse a decisiones automatizadas a los solicitantes rechazados." ;
+    fa:seAbordaEn fa:MG_4_1 ;
+    fa:surgeDeDilema fa:Dilema3 ;
+    fa:tensionaPrincipio fa:Autonomia ;
+    fa:vulneraNorma fa:Ley21719 .
+
+fa:R12 a owl:NamedIndividual,
+        fa:Riesgo ;
+    rdfs:label "R12 Deriva del modelo sin monitoreo"@es ;
+    fa:afectaA fa:GrupoSolicitantes ;
+    fa:afectadosTexto "los solicitantes y FinAndes" ;
+    fa:causa "que no se monitorea la población ni la equidad en producción" ;
+    fa:consecuencia "decisiones cada vez más injustas o erróneas" ;
+    fa:cubiertoPorPolitica fa:P01 ;
+    fa:evento "la precisión y la equidad se deterioren sin que nadie lo note" ;
+    fa:identificador "R12" ;
+    fa:impacto 3 ;
+    fa:mitigadoPor fa:C_R12 ;
+    fa:nivelRiesgo 9 ;
+    fa:probabilidad 3 ;
+    fa:redaccionCompleta "Debido a que no se monitorea la población ni la equidad en producción, podría ocurrir que la precisión y la equidad se deterioren sin que nadie lo note, lo que provocaría decisiones cada vez más injustas o erróneas a los solicitantes y FinAndes." ;
+    fa:seAbordaEn fa:MS_2_4 ;
+    fa:tensionaPrincipio fa:NoMaleficencia ;
+    fa:vulneraNorma fa:NISTAIRMF .
+
+fa:ValidadorIndependiente a owl:NamedIndividual,
+        fa:Cargo ;
+    rdfs:label "Validador independiente"@es ;
+    fa:nivelModeloHibrido "Ejecución" .
+
+fa:BaseDeLicitud a owl:Class ;
+    rdfs:label "Base de licitud"@es ;
+    rdfs:comment "Fundamento del tratamiento según la Ley 21.719."@es .
+
+fa:DataStewardRiesgo a owl:NamedIndividual,
+        fa:Cargo ;
+    rdfs:label "Data steward de riesgo"@es ;
+    fa:cumpleRolDAMA fa:DataSteward ;
+    fa:nivelModeloHibrido "Ejecución" .
+
+fa:EquipoDataScience a owl:NamedIndividual,
+        fa:AreaOrganizacional,
+        fa:Operador ;
+    rdfs:label "Equipo de Data Science"@es ;
+    fa:cuadrante "Gestionar de cerca" ;
+    fa:estrategiaRelacion "Participa en el comité; metas de equidad en sus objetivos" ;
+    fa:influencia "Alta" ;
+    fa:integra fa:ComiteIA ;
+    fa:interes "Alto" ;
+    fa:nivelModeloHibrido "Ejecución" ;
+    fa:queLeImporta "Precisión, plazos de entrega, explicabilidad" .
+
+fa:HitoRegulatorio a owl:Class ;
+    rdfs:label "Hito regulatorio"@es .
+
+fa:IngenieriaDatos a owl:NamedIndividual,
+        fa:AreaOrganizacional ;
+    rdfs:label "Ingeniería de Datos"@es ;
+    fa:cumpleRolDAMA fa:DataCustodian ;
+    fa:nivelModeloHibrido "Ejecución" .
+
+fa:R01 a owl:NamedIndividual,
+        fa:Riesgo ;
+    rdfs:label "R01 Rechazo desproporcionado en comunas periféricas"@es ;
+    fa:afectaA fa:GrupoComunasPerifericas ;
+    fa:afectadosTexto "los solicitantes de comunas periféricas" ;
+    fa:causa "que la gama del teléfono y la estabilidad de geolocalización actúan como proxy de la zona de residencia (razón de tasas 0,44 en v2.3 y 0,71 en v2.4)" ;
+    fa:consecuencia "discriminación indirecta y exclusión del crédito" ;
+    fa:cubiertoPorPolitica fa:P01 ;
+    fa:evento "FinScore rechace con más frecuencia a solicitantes de comunas periféricas que tienen el mismo riesgo real de impago" ;
+    fa:identificador "R01" ;
+    fa:impacto 5 ;
+    fa:mitigadoPor fa:C_R01 ;
+    fa:nivelRiesgo 25 ;
+    fa:probabilidad 5 ;
+    fa:redaccionCompleta "Debido a que la gama del teléfono y la estabilidad de geolocalización actúan como proxy de la zona de residencia (razón de tasas 0,44 en v2.3 y 0,71 en v2.4), podría ocurrir que FinScore rechace con más frecuencia a solicitantes de comunas periféricas que tienen el mismo riesgo real de impago, lo que provocaría discriminación indirecta y exclusión del crédito a los solicitantes de comunas periféricas." ;
+    fa:seAbordaEn fa:MS_2_11 ;
+    fa:surgeDeDilema fa:Dilema1 ;
+    fa:tensionaPrincipio fa:Justicia ;
+    fa:usaDato fa:D05,
+        fa:D11,
+        fa:D13 ;
+    fa:vulneraNorma fa:Ley20609,
+        fa:Ley21719 .
+
+fa:R02 a owl:NamedIndividual,
+        fa:Riesgo ;
+    rdfs:label "R02 Exclusión de migrantes por falta de historial"@es ;
+    fa:afectaA fa:GrupoMigrantes ;
+    fa:afectadosTexto "los solicitantes migrantes y otras personas sin historial (thin file)" ;
+    fa:causa "que el modelo castiga no tener historial en el buró, situación del 57 % de los solicitantes extranjeros frente al 25 % de los chilenos" ;
+    fa:consecuencia "exclusión financiera de un grupo vulnerable" ;
+    fa:cubiertoPorPolitica fa:P01 ;
+    fa:evento "los solicitantes extranjeros sean rechazados por falta de datos y no por su riesgo (razón de tasas 0,47 en v2.3)" ;
+    fa:identificador "R02" ;
+    fa:impacto 4 ;
+    fa:mitigadoPor fa:C_R02 ;
+    fa:nivelRiesgo 20 ;
+    fa:probabilidad 5 ;
+    fa:redaccionCompleta "Debido a que el modelo castiga no tener historial en el buró, situación del 57 % de los solicitantes extranjeros frente al 25 % de los chilenos, podría ocurrir que los solicitantes extranjeros sean rechazados por falta de datos y no por su riesgo (razón de tasas 0,47 en v2.3), lo que provocaría exclusión financiera de un grupo vulnerable a los solicitantes migrantes y otras personas sin historial (thin file)." ;
+    fa:seAbordaEn fa:MS_2_11 ;
+    fa:surgeDeDilema fa:Dilema1 ;
+    fa:tensionaPrincipio fa:Beneficencia,
+        fa:Justicia ;
+    fa:usaDato fa:D07 ;
+    fa:vulneraNorma fa:Ley20609 .
+
+fa:UsoEntrenamientoEInferencia a owl:NamedIndividual,
+        fa:UsoDelDato ;
+    rdfs:label "Entrenamiento e inferencia"@es .
+
+fa:AreaOrganizacional a owl:Class ;
+    rdfs:label "Área organizacional"@es ;
+    rdfs:subClassOf fa:ActorInterno .
+
+fa:Dilema a owl:Class ;
+    rdfs:label "Dilema ético"@es .
+
+fa:GrupoSolicitantes a owl:NamedIndividual,
+        fa:GrupoDePersonas ;
+    rdfs:label "Solicitantes y clientes en general"@es .
+
+fa:GrupoVulnerable a owl:Class ;
+    rdfs:label "Grupo vulnerable"@es ;
+    rdfs:comment "Grupo que puede ser tratado de forma desigual por el sistema."@es ;
+    rdfs:subClassOf fa:GrupoDePersonas .
+
+fa:OficinaGobernanza a owl:NamedIndividual,
+        fa:AreaOrganizacional ;
+    rdfs:label "Oficina de Gobernanza de Datos e IA"@es ;
+    fa:nivelModeloHibrido "Coordinación" .
+
+fa:OperacionCredito a owl:NamedIndividual,
+        fa:AreaOrganizacional,
+        fa:Operador ;
+    rdfs:label "Operación de Crédito (analistas de crédito y atención)"@es ;
+    fa:nivelModeloHibrido "Ejecución" ;
+    fa:queLeImporta "Carga de trabajo; no saber explicar un rechazo" .
+
+fa:R06 a owl:NamedIndividual,
+        fa:Riesgo ;
+    rdfs:label "R06 Personas mayores penalizadas por cómo usan la app"@es ;
+    fa:afectaA fa:GrupoMayores60 ;
+    fa:afectadosTexto "los solicitantes de 60 años o más" ;
+    fa:causa "que el tiempo de llenado de la solicitud y la gama del teléfono entran al modelo" ;
+    fa:consecuencia "discriminación por edad sin relación con el riesgo" ;
+    fa:cubiertoPorPolitica fa:P01 ;
+    fa:evento "FinScore rechace más a personas de 60 años o más (razón de tasas 0,46 en v2.3)" ;
+    fa:identificador "R06" ;
+    fa:impacto 4 ;
+    fa:mitigadoPor fa:C_R06 ;
+    fa:nivelRiesgo 16 ;
+    fa:probabilidad 4 ;
+    fa:redaccionCompleta "Debido a que el tiempo de llenado de la solicitud y la gama del teléfono entran al modelo, podría ocurrir que FinScore rechace más a personas de 60 años o más (razón de tasas 0,46 en v2.3), lo que provocaría discriminación por edad sin relación con el riesgo a los solicitantes de 60 años o más." ;
+    fa:seAbordaEn fa:MS_2_11 ;
+    fa:surgeDeDilema fa:Dilema1 ;
+    fa:tensionaPrincipio fa:Justicia ;
+    fa:usaDato fa:D02,
+        fa:D11,
+        fa:D12 ;
+    fa:vulneraNorma fa:Ley20609 .
+
+fa:Control a owl:Class ;
+    rdfs:label "Control"@es ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty fa:mitiga ;
+            owl:someValuesFrom fa:Riesgo ] .
+
+fa:FuenteDeDatos a owl:Class ;
+    rdfs:label "Fuente de datos"@es ;
+    rdfs:subClassOf fa:Fuente .
+
+fa:GrupoComunasPerifericas a owl:NamedIndividual,
+        fa:GrupoVulnerable ;
+    rdfs:label "Comunas periféricas / nivel socioeconómico bajo"@es .
+
+fa:Norma a owl:Class ;
+    rdfs:label "Norma o marco"@es .
+
+fa:SistemaIA a owl:Class ;
+    rdfs:label "Sistema de IA"@es .
+
+fa:Agente a owl:Class ;
+    rdfs:label "Agente"@es ;
+    rdfs:comment "Persona, grupo u organización que actúa o es afectado en el caso."@es .
+
+fa:ControlPreventivo a owl:Class ;
+    rdfs:label "Control preventivo"@es ;
+    rdfs:subClassOf fa:Control .
+
+fa:DPO a owl:NamedIndividual,
+        fa:Cargo ;
+    rdfs:label "Delegado de protección de datos (DPO)"@es ;
+    fa:integra fa:ComiteIA ;
+    fa:nivelModeloHibrido "Ejecución" .
+
+fa:GrupoDePersonas a owl:Class ;
+    rdfs:label "Grupo de personas"@es ;
+    rdfs:subClassOf fa:Agente .
+
+fa:Ley21719 a owl:NamedIndividual,
+        fa:LeyChilena ;
+    rdfs:label "Ley 21.719 de protección de datos personales"@es ;
+    fa:clasificacionFinScore "Tratamiento de alto riesgo" ;
+    fa:obligaHoy true ;
+    fa:vigencia "2027-10-15T00:00:00"^^xsd:dateTime .
+
+fa:ZonaCentral a owl:NamedIndividual,
+        fa:Zona ;
+    rdfs:label "Central"@es .
+
+fa:AIAct a owl:NamedIndividual,
+        fa:ReglamentoUE ;
+    rdfs:label "Reglamento (UE) 2024/1689 (AI Act)"@es ;
+    fa:clasificacionFinScore "Alto riesgo" ;
+    fa:obligaHoy false ;
+    fa:vigencia "2027-12-02T00:00:00"^^xsd:dateTime .
+
+fa:DecisionCritica a owl:Class ;
+    rdfs:label "Decisión crítica (RACI)"@es ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass fa:Agente ;
+            owl:onProperty fa:rindeCuentas ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        fa:Decision .
+
+fa:GrupoInformales a owl:NamedIndividual,
+        fa:Afectado,
+        fa:GrupoVulnerable ;
+    rdfs:label "Trabajadores informales"@es ;
+    fa:cuadrante "Mantener informados" ;
+    fa:estrategiaRelacion "Informar y dar voz: explicaciones claras y encuesta de experiencia" ;
+    fa:influencia "Baja" ;
+    fa:interes "Alto" ;
+    fa:queLeImporta "Rechazos por ingresos no formales; trato desigual" .
+
+fa:ObligacionRegulatoria a owl:Class ;
+    rdfs:label "Obligación regulatoria"@es .
+
+fa:Politica a owl:Class ;
+    rdfs:label "Política"@es .
+
+fa:ZonaPeriferica a owl:NamedIndividual,
+        fa:Zona ;
+    rdfs:label "Periférica"@es .
+
+fa:ComiteIA a owl:NamedIndividual,
+        fa:OrganoColegiado ;
+    rdfs:label "Comité de IA"@es ;
+    fa:nivelModeloHibrido "Dirección" .
+
+fa:Evidencia a owl:Class ;
+    rdfs:label "Evidencia"@es .
+
+fa:DatoPersonal a owl:Class ;
+    rdfs:label "Dato personal"@es ;
+    rdfs:subClassOf fa:Dato .
+
+fa:GrupoMigrantes a owl:NamedIndividual,
+        fa:Afectado,
+        fa:GrupoVulnerable ;
+    rdfs:label "Solicitantes migrantes"@es ;
+    fa:cuadrante "Mantener informados" ;
+    fa:estrategiaRelacion "Informar y dar voz: canal de reclamo, revisión humana y consulta a organizaciones de migrantes" ;
+    fa:influencia "Baja" ;
+    fa:interes "Alto" ;
+    fa:queLeImporta "Exclusión por falta de historial y por proxies de nacionalidad" .
+
+fa:ResultadoEquidad a owl:Class ;
+    rdfs:label "Resultado de equidad"@es ;
+    rdfs:comment "Razón de tasas de aprobación de un grupo frente a su referencia (regla del 80 %)."@es ;
+    rdfs:subClassOf fa:Medicion .
+
+fa:VersionModelo a owl:Class ;
+    rdfs:label "Versión del modelo"@es .
+
+fa:Dato a owl:Class ;
+    rdfs:label "Dato inventariado"@es ;
+    rdfs:comment "Dato o atributo del inventario (pestaña «Inventario de datos»)."@es .
+
+fa:GerenciaRiesgoCredito a owl:NamedIndividual,
+        fa:AreaOrganizacional,
+        fa:DuenoOProveedorDeDatos ;
+    rdfs:label "Gerencia de Riesgo de Crédito"@es ;
+    fa:cuadrante "Gestionar de cerca" ;
+    fa:cumpleRolDAMA fa:DataOwner ;
+    fa:estrategiaRelacion "Dueña del modelo y de los datos; integra el comité" ;
+    fa:influencia "Alta" ;
+    fa:integra fa:ComiteIA ;
+    fa:interes "Alto" ;
+    fa:nivelModeloHibrido "Coordinación" ;
+    fa:queLeImporta "Calidad, linaje, acceso" .
+
+fa:LoteA2 a owl:NamedIndividual,
+        fa:Lote ;
+    rdfs:label "Datos sintéticos del Avance 2"@es .
+
+fa:SubcategoriaNIST a owl:Class ;
+    rdfs:label "Subcategoría NIST AI RMF"@es ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty fa:perteneceAFuncion ;
+            owl:someValuesFrom fa:FuncionNIST ] .
+
+fa:FinScore_v2_3 a owl:NamedIndividual,
+        fa:VersionModelo ;
+    rdfs:label "FinScore v2.3"@es ;
+    fa:estadoVersion "Producción" ;
+    fa:numeroVersion "v2.3" ;
+    fa:tasaAprobacion 0.380 ;
+    fa:tieneMedicion fa:Equidad_ZonaNormalizada_v2_3 ;
+    fa:usaComoEntrada fa:D02,
+        fa:D05,
+        fa:D06,
+        fa:D07,
+        fa:D09,
+        fa:D10,
+        fa:D11,
+        fa:D12,
+        fa:D13,
+        fa:D19 ;
+    fa:usaComoEtiqueta fa:D08 .
+
+fa:FinScore_v2_4 a owl:NamedIndividual,
+        fa:VersionModelo ;
+    rdfs:label "FinScore v2.4"@es ;
+    fa:estadoVersion "En validación" ;
+    fa:numeroVersion "v2.4" ;
+    fa:tasaAprobacion 0.383 ;
+    fa:tieneMedicion fa:Equidad_ZonaNormalizada_v2_4 ;
+    fa:usaComoEntrada fa:D06,
+        fa:D07,
+        fa:D09,
+        fa:D10,
+        fa:D19 ;
+    fa:usaComoEtiqueta fa:D08 .
+
+fa:Solicitud a owl:Class ;
+    rdfs:label "Solicitud de crédito"@es .
+
+fa:Riesgo a owl:Class ;
+    rdfs:label "Riesgo"@es ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty fa:mitigadoPor ;
+            owl:someValuesFrom fa:Control ] .
+
+fa:Solicitante a owl:Class ;
+    rdfs:label "Solicitante"@es ;
+    rdfs:comment "Persona que pide un microcrédito (registros sintéticos)."@es ;
+    rdfs:subClassOf fa:Agente .
+
+fa:Evaluacion a owl:Class ;
+    rdfs:label "Evaluación crediticia"@es ;
+    rdfs:comment "Puntaje y decisión de una versión del modelo para un solicitante."@es ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty fa:realizadaPor ;
+            owl:someValuesFrom fa:VersionModelo ],
+        fa:ResultadoVersion .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( fa:RiesgoCritico fa:RiesgoAlto fa:RiesgoMedio fa:RiesgoBajo ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( fa:ControlPreventivo fa:ControlDetectivo ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( fa:DatoPersonal fa:DatoAnonimizado fa:DatoNoPersonal ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( fa:EvaluacionRechazada fa:EvaluacionAprobada ) .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( fa:ComiteIA fa:Directorio fa:GerenciaGeneral fa:GerenciaRiesgoCredito fa:OficinaGobernanza fa:GerenciaOperaciones fa:GerenciaProductoDigital fa:GerenciaComercial fa:GerenciaExperienciaCliente fa:EquipoDataScience fa:IngenieriaDatos fa:OperacionCredito fa:Legal fa:DataScientistLider fa:DataStewardRiesgo fa:ValidadorIndependiente fa:DPO fa:CISO fa:JefaturaAnalisisCredito fa:AgenciaProteccionDatos fa:SERNAC fa:CMF fa:BuroCredito fa:ProveedorFinanzasAbiertas fa:ServiciosYTelcos fa:ProveedorVerificacionIdentidad ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( fa:Afectado fa:Operador fa:Regulador ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( fa:Acceso fa:Control fa:Dato fa:Decision fa:Evidencia fa:Finalidad fa:Fuente fa:Indicador fa:Lote fa:Medicion fa:Politica fa:ResultadoVersion fa:Revision fa:Riesgo fa:Rol fa:SistemaIA fa:Solicitud fa:VersionModelo fa:Zona ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( fa:Acta fa:InformeEquidad fa:RegistroAcceso ) .
+
